@@ -9,9 +9,15 @@
 /**
  * Lista kutija za padajući meni. Za novu kutiju dodajte red:
  *   { id: 'jedinstveni-id', name: 'Naziv u meniju', model: '/putanja/do/modela.glb' }
+ * Opciono po kutiji:
+ *   view:      smer iz kog kamera gleda na model [x, y, z] u three.js osama (Y je gore). Podrazumevano [-0.9, 0.65, 1]
+ *              (isto kao početni pogled u Blenderu: spreda-levo-gore). Promenite znak ili redosled da zarotirate pogled.
+ *   rotationY: dodatna rotacija samog modela oko vertikale, u stepenima (0, 90, 180, 270)
  * Prva u nizu je izabrana pri učitavanju. Svaki model treba da ima animaciju otvaranja/zatvaranja (slajder).
  */
-const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija', model: '/box.glb' }];
+const boxes = [
+  { id: 'transportna-ameriken', name: 'Transportna ameriken kutija', model: '/ameriken-box.glb' },
+] as { id: string; name: string; model: string; view?: [number, number, number]; rotationY?: number }[];
 ---
 
 <div class='box-viewer' data-box-viewer>
@@ -37,7 +43,14 @@ const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija'
     </button>
     <ul class='box-select-list' id='box-select-list' role='listbox' tabindex='-1' aria-labelledby='box-select-label'>
       {boxes.map((b, i) => (
-        <li role='option' id={`box-opt-${b.id}`} data-url={b.model} aria-selected={i === 0 ? 'true' : 'false'}>
+        <li
+          role='option'
+          id={`box-opt-${b.id}`}
+          data-url={b.model}
+          data-view={(b.view ?? [-0.9, 0.65, 1]).join(',')}
+          data-rot={b.rotationY ?? 0}
+          aria-selected={i === 0 ? 'true' : 'false'}
+        >
           {b.name}
         </li>
       ))}
@@ -83,6 +96,8 @@ const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija'
   // 'always' = točkić uvek zumira (ali "hvata" skrol stranice dok je kursor na kutiji)
   const WHEEL_ZOOM: 'ctrl' | 'always' = 'ctrl';
   const ZOOM_STEP = 0.8; // svaki klik na + množi razdaljinu kamere sa 0.8 (na - deli)
+  const INITIAL_ZOOM_STEPS = 2; // za koliko "koraka zuma" je početni prikaz uvećan (0 = ceo model tačno u kadru, može i 0.5, 2...)
+  const INITIAL_ZOOM = ZOOM_STEP ** INITIAL_ZOOM_STEPS;
 
   const container = document.querySelector<HTMLElement>('[data-box-viewer]');
   const canvas = container?.querySelector<HTMLCanvasElement>('.box-canvas');
@@ -194,10 +209,11 @@ const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija'
 
   async function init() {
     try {
-      const [THREE, { GLTFLoader }, { OrbitControls }] = await Promise.all([
+      const [THREE, { GLTFLoader }, { OrbitControls }, { RoomEnvironment }] = await Promise.all([
         import('three'),
         import('three/addons/loaders/GLTFLoader.js'),
         import('three/addons/controls/OrbitControls.js'),
+        import('three/addons/environments/RoomEnvironment.js'),
       ]);
 
       const scene = new THREE.Scene();
@@ -214,25 +230,39 @@ const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija'
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-      scene.add(new THREE.HemisphereLight(0xfff8ee, 0x5c4d3c, 2.5));
+      /* ---------- Svetlo: prirodno i svetlo ----------
+       * Studijsko okruženje daje mekano, ravnomerno osvetljenje (bez crnih senki), jedno glavno svetlo
+       * daje senku, a dva slabija svetla iz suprotnih strana ističu ivice. Sve je neutralno bela.
+       * Vrednosti u LIGHT se slobodno podešavaju (env = ukupna svetlost, key = jačina senke/kontrasta). */
+      const LIGHT = { env: 0.9, key: 2.0, fill: 0.6, back: 0.5, shadow: 0.28 };
 
-      const keyLight = new THREE.DirectionalLight(0xfff1dc, 3.8);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new RoomEnvironment(renderer);
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      (envScene as any).dispose?.();
+      pmrem.dispose();
+      (scene as any).environmentIntensity = LIGHT.env; // three r163+; za starije se koristi envMapIntensity na materijalima
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d2c7, 0.3)); // blag ambijent da senke ne budu crne
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, LIGHT.key);
       keyLight.castShadow = true;
-      keyLight.shadow.mapSize.set(1024, 1024);
-      keyLight.shadow.bias = -0.0004;
-      keyLight.shadow.normalBias = 0.02;
-      scene.add(keyLight);
+      keyLight.shadow.mapSize.set(2048, 2048);
+      keyLight.shadow.bias = -0.0003;
+      keyLight.shadow.normalBias = 0.03;
+      scene.add(keyLight, keyLight.target);
 
-      const fillLight = new THREE.DirectionalLight(0xffbd69, 2.0);
+      const fillLight = new THREE.DirectionalLight(0xffffff, LIGHT.fill);
       scene.add(fillLight);
+      const backLight = new THREE.DirectionalLight(0xffffff, LIGHT.back);
+      scene.add(backLight);
 
-      const rimLight = new THREE.DirectionalLight(0xff8c42, 2.6);
-      scene.add(rimLight);
-
-      const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: 0.5 }));
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: LIGHT.shadow }));
       ground.rotation.x = -Math.PI / 2;
       ground.receiveShadow = true;
       scene.add(ground);
+
+      const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = !reduceMotion;
@@ -270,6 +300,7 @@ const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija'
           }
         }
         controls.update(); // šalje 'change' (pa i sledeći frame) samo dok ima kretanja/prigušenja
+        syncLights();
         renderer.render(scene, camera);
       };
       invalidate = () => {
@@ -295,12 +326,13 @@ const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija'
         mixer: import('three').AnimationMixer | null;
         action: import('three').AnimationAction | null;
         duration: number;
+        bounds: import('three').Box3; // unija svih poza: kadar se ne menja sa slajdera
+        centers: import('three').Vector3[]; // centar kutije u uzorkovanim pozama (za tačku rotacije)
+        view: import('three').Vector3; // smer kamere (jedinični vektor)
       }
       const loader = new GLTFLoader();
       const cache = new Map<string, Entry>();
-      const defaultDir = new THREE.Vector3(0.9, 0.65, 1).normalize();
       let current: Entry | null = null;
-      let framed = false;
       let loadToken = 0;
       let shownUrl = currentUrl;
 
@@ -308,17 +340,24 @@ const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija'
         const hit = cache.get(url);
         if (hit) return hit;
 
+        const opt = options.find((o) => o.dataset.url === url);
+        const view = new THREE.Vector3(...((opt?.dataset.view ?? '-0.9,0.65,1').split(',').map(Number) as [number, number, number])).normalize();
+        const rotY = Number(opt?.dataset.rot ?? 0);
+
         const gltf = await loader.loadAsync(url);
         const model = gltf.scene;
-
-        const box = new THREE.Box3().setFromObject(model);
-        model.position.sub(box.getCenter(new THREE.Vector3()));
-        model.position.y -= new THREE.Box3().setFromObject(model).min.y;
+        model.rotation.y = THREE.MathUtils.degToRad(rotY);
 
         model.traverse((o) => {
-          if (o instanceof THREE.Mesh) {
-            o.castShadow = true;
-            o.receiveShadow = true;
+          if (!(o instanceof THREE.Mesh)) return;
+          o.castShadow = true;
+          o.receiveShadow = true;
+          for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+            if ('envMapIntensity' in m) (m as any).envMapIntensity = LIGHT.env;
+            for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap'] as const) {
+              const tex = (m as any)[key];
+              if (tex) tex.anisotropy = maxAniso; // oštrija tekstura pod kosim uglom
+            }
           }
         });
 
@@ -335,10 +374,85 @@ const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija'
           action.paused = true;
           duration = clip.duration;
         }
+        const setPose = (t: number) => {
+          if (!mixer || !action) return;
+          action.paused = false;
+          mixer.setTime(t);
+          action.paused = true;
+        };
 
-        const entry: Entry = { model, mixer, action, duration };
+        // centriraj po X/Z i spusti na pod, merenjem u otvorenoj pozi (početak animacije).
+        // setFromObject(..., true) meri stvarne vrhove (uključujući kosti/morph), ne samo početni oblik.
+        setPose(0);
+        model.updateMatrixWorld(true);
+        const b0 = new THREE.Box3().setFromObject(model, true);
+        const c0 = b0.getCenter(new THREE.Vector3());
+        model.position.x -= c0.x;
+        model.position.z -= c0.z;
+        model.position.y -= b0.min.y;
+
+        // uzorkuj celu animaciju: tačne granice i centar kutije u svakoj pozi
+        const SAMPLES = duration > 0 ? 20 : 0;
+        const bounds = new THREE.Box3();
+        const centers: import('three').Vector3[] = [];
+        const sample = (t: number) => {
+          setPose(t);
+          model.updateMatrixWorld(true);
+          const b = new THREE.Box3().setFromObject(model, true);
+          bounds.union(b);
+          centers.push(b.getCenter(new THREE.Vector3()));
+        };
+        if (SAMPLES === 0) sample(0);
+        else {
+          for (let k = 0; k <= SAMPLES; k++) sample((duration * k) / SAMPLES);
+          setPose(0);
+        }
+
+        const entry: Entry = { model, mixer, action, duration, bounds, centers, view };
         cache.set(url, entry);
         return entry;
+      }
+
+      /* Tačka oko koje se rotira = centar kutije u TRENUTNOJ pozi (ne unije svih poza), pa kutija
+       * stoji u mestu i vrti se. Kad slajder promeni oblik kutije, pivot i kamera se zajedno pomere. */
+      const _center = new THREE.Vector3();
+      const _delta = new THREE.Vector3();
+      let framed = false;
+
+      /* Centar kutije za zadati položaj slajdera: interpolacija između uzorkovanih poza (bez merenja pri svakom pomeranju) */
+      function poseCenter(e: Entry, p: number, out: import('three').Vector3) {
+        const n = e.centers.length - 1;
+        if (n <= 0) return out.copy(e.centers[0]);
+        const f = THREE.MathUtils.clamp(p, 0, 1) * n;
+        const i = Math.min(Math.floor(f), n - 1);
+        return out.lerpVectors(e.centers[i], e.centers[i + 1], f - i);
+      }
+
+      function recenterPivot(e: Entry) {
+        if (!framed) return;
+        poseCenter(e, progress, _center);
+        _delta.subVectors(_center, controls.target);
+        if (_delta.lengthSq() < 1e-12) return;
+        controls.target.add(_delta);
+        camera.position.add(_delta); // ista orijentacija i kadar, samo pomereno
+      }
+
+      /* Svetla prate kameru po horizontali: osvetljenje ostaje isto u odnosu na gledaoca dok se kutija vrti
+       * (kao na okretnom postolju), umesto da svetlo stoji u prostoru a kutija menja osvetljenje. */
+      const Y_AXIS = new THREE.Vector3(0, 1, 0);
+      const lightCenter = new THREE.Vector3();
+      const keyOff = new THREE.Vector3();
+      const fillOff = new THREE.Vector3();
+      const backOff = new THREE.Vector3();
+      const _o = new THREE.Vector3();
+      let azimuth0 = 0;
+      const azimuth = () => Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
+
+      function syncLights() {
+        const a = azimuth() - azimuth0;
+        keyLight.position.copy(lightCenter).add(_o.copy(keyOff).applyAxisAngle(Y_AXIS, a));
+        fillLight.position.copy(lightCenter).add(_o.copy(fillOff).applyAxisAngle(Y_AXIS, a));
+        backLight.position.copy(lightCenter).add(_o.copy(backOff).applyAxisAngle(Y_AXIS, a));
       }
 
       applyProgress = () => {
@@ -347,37 +461,84 @@ const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija'
         e.action.paused = false;
         e.mixer.setTime(progress * e.duration);
         e.action.paused = true;
+        recenterPivot(e);
         invalidate();
       };
 
-      /* Razmere se računaju iz modela, ne iz fiksnih brojeva */
-      function frameModel(model: Entry['model']) {
-        const size = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3());
-        const maxDim = Math.max(size.x, size.y, size.z);
-        const distance = maxDim * 2.5;
+      /* Razdaljina kamere tako da ceo model (obe poze) stane u kadar, uz poštovanje odnosa stranica ekrana */
+      const _right = new THREE.Vector3();
+      const _up = new THREE.Vector3();
+      const _rel = new THREE.Vector3();
+      function fitDistance(bounds: Entry['bounds'], dir: Entry['view'], target: Entry['view']) {
+        camera.aspect = container!.clientWidth / container!.clientHeight || 1;
+        const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+        const tanH = tanV * camera.aspect;
+        _right.crossVectors(camera.up, dir).normalize(); // desno u pogledu kamere
+        _up.crossVectors(dir, _right);
+        let d = 0;
+        for (let i = 0; i < 8; i++) {
+          _rel.set(i & 1 ? bounds.max.x : bounds.min.x, i & 2 ? bounds.max.y : bounds.min.y, i & 4 ? bounds.max.z : bounds.min.z).sub(target);
+          const x = Math.abs(_rel.dot(_right));
+          const y = Math.abs(_rel.dot(_up));
+          const z = _rel.dot(dir); // pozitivno = bliže kameri
+          d = Math.max(d, z + Math.max(x / tanH, y / tanV));
+        }
+        return d * 1.12 * INITIAL_ZOOM; // malo vazduha oko modela, pa početno uvećanje
+      }
 
-        keyLight.position.set(4, 6, 5).normalize().multiplyScalar(maxDim * 5);
-        fillLight.position.set(-4, 3, 2).normalize().multiplyScalar(maxDim * 5);
-        rimLight.position.set(-2, 3, -5).normalize().multiplyScalar(maxDim * 5);
+      function setLimits(distance: number) {
+        const full = distance / INITIAL_ZOOM; // razdaljina na kojoj ceo model stane u kadar
+        controls.minDistance = full * 0.3;
+        controls.maxDistance = full * 1.6;
+        camera.near = distance * 0.02;
+        camera.far = distance * 30;
+        camera.updateProjectionMatrix();
+      }
 
-        const s = maxDim * 1.6;
-        Object.assign(keyLight.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: 0.1, far: maxDim * 12 });
+      /* Razmere i svetla se računaju iz modela, ne iz fiksnih brojeva */
+      function frameModel(entry: Entry) {
+        const { bounds, view } = entry;
+        const center = bounds.getCenter(new THREE.Vector3()); // centar unije poza: za svetla, senku i pod
+        const r = bounds.getBoundingSphere(new THREE.Sphere()).radius;
+
+        // glavno svetlo visoko iznad modela: senka je kratka i ispod kutije, ne daleko iza nje
+        lightCenter.copy(center);
+        keyOff.set(-2, 6, 3).normalize().multiplyScalar(r * 4);
+        fillOff.set(3, 2, 2.5).normalize().multiplyScalar(r * 4);
+        backOff.set(1, 3, -4).normalize().multiplyScalar(r * 4);
+        keyLight.target.position.copy(center);
+
+        const s = r * 1.15; // senka pokriva ceo model u obe poze
+        Object.assign(keyLight.shadow.camera, { left: -s, right: s, top: s, bottom: -s, near: r * 0.5, far: r * 8 });
         keyLight.shadow.camera.updateProjectionMatrix();
 
-        ground.scale.setScalar(Math.max(maxDim * 0.5, 0.5));
-        ground.position.y = -maxDim * 0.002;
+        ground.scale.setScalar(Math.max(r * 0.5, 0.5));
+        ground.position.y = bounds.min.y - r * 0.002;
 
-        controls.minDistance = distance * 0.5;
-        controls.maxDistance = distance * 1.6;
-        controls.target.set(0, maxDim * 0.35, 0);
-
-        // pri promeni kutije zadrži ugao posmatranja, a razdaljinu prilagodi novom modelu
-        const dir = framed ? camera.position.clone().sub(controls.target).normalize() : defaultDir;
-        homeDistance = distance * 1.494;
-        camera.position.copy(controls.target).addScaledVector(dir, homeDistance);
+        // pivot rotacije = centar kutije u trenutnoj pozi; kadar se računa tako da stanu sve poze
+        const pivot = poseCenter(entry, progress, new THREE.Vector3());
+        controls.target.copy(pivot);
+        homeDistance = fitDistance(bounds, view, pivot);
+        setLimits(homeDistance);
+        camera.position.copy(pivot).addScaledVector(view, homeDistance);
         zoomGoal = null;
         controls.update();
+
+        azimuth0 = azimuth();
+        syncLights();
         framed = true;
+      }
+
+      /* Pri promeni veličine prozora: dok korisnik nije dirao scenu, kadar se sam prilagođava */
+      function refit() {
+        if (!current) return;
+        const dir = camera.position.clone().sub(controls.target).normalize();
+        homeDistance = fitDistance(current.bounds, dir, controls.target);
+        setLimits(homeDistance);
+        if (!container!.classList.contains('is-touched')) {
+          setCamDistance(homeDistance);
+          zoomGoal = null;
+        }
       }
 
       function show(entry: Entry) {
@@ -386,7 +547,7 @@ const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija'
         scene.add(entry.model);
         container!.classList.toggle('no-anim', !entry.action);
         applyProgress?.(); // pozicija slajdera važi i za novu kutiju
-        frameModel(entry.model);
+        frameModel(entry);
         invalidate();
       }
 
@@ -421,6 +582,7 @@ const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija'
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
+        refit();
         invalidate();
       };
       const resizeObserver = new ResizeObserver(resize);
@@ -906,9 +1068,6 @@ const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija'
     .box-zoom-hint {
       display: none; /* wheel događaja nema na telefonu */
     }
-    .box-zoom-btn {
-      display: none
-    }
     .box-select {
       top: var(--space-400);
       left: var(--space-400);
@@ -916,7 +1075,7 @@ const boxes = [{ id: 'transportna-ameriken', name: 'Transportna ameriken kutija'
     }
 
     .box-viewer::before {
-      display: none; 
+      display: none; /* bez registarskih oznaka u uglovima na telefonu */
     }
 
     .box-controls {
