@@ -16,7 +16,7 @@
  * Prva u nizu je izabrana pri učitavanju. Svaki model treba da ima animaciju otvaranja/zatvaranja (slajder).
  */
 const boxes = [
-  { id: 'transportna-ameriken', name: 'Transportna ameriken kutija', model: '/ameriken-box1.glb' },
+  { id: 'transportna-ameriken', name: 'Transportna ameriken kutija', model: '/ameriken-box.glb' },
 ] as { id: string; name: string; model: string; view?: [number, number, number]; rotationY?: number }[];
 ---
 
@@ -67,6 +67,9 @@ const boxes = [
     <button type='button' class='box-zoom-btn' data-zoom='out' aria-label='Umanji'>
       <svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path d='M3 8h10' /></svg>
     </button>
+    <!-- <button type='button' class='box-zoom-btn' data-zoom='flip' aria-label='Pogled odozdo'>
+      <svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path d='M3 6.5a5 5 0 0 1 9-1.5M12 1.5V5H8.5M13 9.5a5 5 0 0 1-9 1.5M4 14.5V11h3.5' /></svg>
+    </button> -->
     <button type='button' class='box-zoom-btn' data-zoom='reset' aria-label='Vrati početni prikaz'>
       <svg viewBox='0 0 16 16' width='16' height='16' aria-hidden='true'><path d='M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4' /></svg>
     </button>
@@ -96,7 +99,7 @@ const boxes = [
   // 'always' = točkić uvek zumira (ali "hvata" skrol stranice dok je kursor na kutiji)
   const WHEEL_ZOOM: 'ctrl' | 'always' = 'ctrl';
   const ZOOM_STEP = 0.8; // svaki klik na + množi razdaljinu kamere sa 0.8 (na - deli)
-  const INITIAL_ZOOM_STEPS = 2; // za koliko "koraka zuma" je početni prikaz uvećan (0 = ceo model tačno u kadru, može i 0.5, 2...)
+  const INITIAL_ZOOM_STEPS = 1; // za koliko "koraka zuma" je početni prikaz uvećan (0 = ceo model tačno u kadru, može i 0.5, 2...)
   const INITIAL_ZOOM = ZOOM_STEP ** INITIAL_ZOOM_STEPS;
 
   const container = document.querySelector<HTMLElement>('[data-box-viewer]');
@@ -206,6 +209,7 @@ const boxes = [
   let invalidate: () => void = () => {};
   let zoomBy: ((factor: number) => void) | null = null;
   let zoomReset: (() => void) | null = null;
+  let flipView: (() => boolean) | null = null;
 
   async function init() {
     try {
@@ -269,16 +273,23 @@ const boxes = [
       controls.dampingFactor = 0.08;
       controls.enablePan = false;
       controls.enableZoom = true; // točkić/pinch; točkić se po potrebi filtrira ispod
-      controls.minPolarAngle = THREE.MathUtils.degToRad(10);
-      controls.maxPolarAngle = THREE.MathUtils.degToRad(85);
-      // jedan prst vertikalno skroluje stranicu, horizontalno rotira kutiju
+      controls.minPolarAngle = 0; // puna rotacija: od pogleda tačno odozgo...
+      controls.maxPolarAngle = Math.PI; // ...do pogleda tačno odozdo (vidi se i dno kutije)
+      // jedan prst vertikalno skroluje stranicu, horizontalno rotira kutiju (dno na telefonu: dugme za okretanje)
       canvas!.style.touchAction = 'pan-y';
 
       /* ---------- Frame scheduler ---------- */
       let raf = 0;
       /* ---------- Zum dugmad: glatko pomeranje kamere ka cilju (uklapa se u render po potrebi) ---------- */
       let zoomGoal: number | null = null;
+      let polarGoal: number | null = null;
+      let azimuthGoal: number | null = null;
       let homeDistance = 1;
+      let homePhi = Math.PI / 3;
+      let homeTheta = 0;
+      const BOTTOM_PHI = THREE.MathUtils.degToRad(145); // pogled odozdo (35° ispod horizonta)
+      const sph = new THREE.Spherical();
+      const _off = new THREE.Vector3();
       const camDistance = () => camera.position.distanceTo(controls.target);
       const setCamDistance = (d: number) => {
         const dir = camera.position.clone().sub(controls.target).normalize();
@@ -288,16 +299,28 @@ const boxes = [
       const frame = () => {
         raf = 0;
         if (!visible) return;
-        if (zoomGoal !== null) {
-          const d = camDistance();
-          const diff = zoomGoal - d;
-          if (Math.abs(diff) < d * 0.002) {
-            setCamDistance(zoomGoal);
-            zoomGoal = null;
-          } else {
-            setCamDistance(d + diff * 0.2);
-            invalidate();
+        if (zoomGoal !== null || polarGoal !== null || azimuthGoal !== null) {
+          // glatko vodi kameru ka cilju (razdaljina, ugao odozgo/odozdo, ugao oko kutije)
+          sph.setFromVector3(_off.subVectors(camera.position, controls.target));
+          let busy = false;
+          if (zoomGoal !== null) {
+            const diff = zoomGoal - sph.radius;
+            if (Math.abs(diff) < sph.radius * 0.002) { sph.radius = zoomGoal; zoomGoal = null; }
+            else { sph.radius += diff * 0.2; busy = true; }
           }
+          if (polarGoal !== null) {
+            const diff = polarGoal - sph.phi;
+            if (Math.abs(diff) < 0.002) { sph.phi = polarGoal; polarGoal = null; }
+            else { sph.phi += diff * 0.15; busy = true; }
+          }
+          if (azimuthGoal !== null) {
+            const diff = Math.atan2(Math.sin(azimuthGoal - sph.theta), Math.cos(azimuthGoal - sph.theta)); // najkraći put
+            if (Math.abs(diff) < 0.002) { sph.theta = azimuthGoal; azimuthGoal = null; }
+            else { sph.theta += diff * 0.15; busy = true; }
+          }
+          sph.makeSafe();
+          camera.position.copy(controls.target).add(_off.setFromSpherical(sph));
+          if (busy) invalidate();
         }
         controls.update(); // šalje 'change' (pa i sledeći frame) samo dok ima kretanja/prigušenja
         syncLights();
@@ -308,7 +331,9 @@ const boxes = [
       };
       controls.addEventListener('change', invalidate);
       controls.addEventListener('start', () => container!.classList.add('is-touched'), { once: true });
-      controls.addEventListener('start', () => (zoomGoal = null)); // korisnik preuzima kontrolu
+      controls.addEventListener('start', () => {
+        zoomGoal = polarGoal = azimuthGoal = null; // korisnik preuzima kontrolu
+      });
 
       zoomBy = (factor) => {
         const base = zoomGoal ?? camDistance();
@@ -316,8 +341,19 @@ const boxes = [
         invalidate();
       };
       zoomReset = () => {
+        // vraća početni prikaz: razdaljinu, ugao odozgo/odozdo i ugao oko kutije
         zoomGoal = THREE.MathUtils.clamp(homeDistance, controls.minDistance, controls.maxDistance);
+        polarGoal = homePhi;
+        azimuthGoal = homeTheta;
         invalidate();
+      };
+      /** Prebacuje pogled odozgo <-> odozdo. Vraća true ako se ide ka pogledu odozdo. */
+      flipView = () => {
+        const phi = sph.setFromVector3(_off.subVectors(camera.position, controls.target)).phi;
+        const toBottom = phi < Math.PI / 2 + 0.05;
+        polarGoal = toBottom ? BOTTOM_PHI : homePhi;
+        invalidate();
+        return toBottom;
       };
 
       /* ---------- Modeli: učitavanje, keš i prebacivanje ---------- */
@@ -437,22 +473,20 @@ const boxes = [
         camera.position.add(_delta); // ista orijentacija i kadar, samo pomereno
       }
 
-      /* Svetla prate kameru po horizontali: osvetljenje ostaje isto u odnosu na gledaoca dok se kutija vrti
-       * (kao na okretnom postolju), umesto da svetlo stoji u prostoru a kutija menja osvetljenje. */
-      const Y_AXIS = new THREE.Vector3(0, 1, 0);
+      /* Svetla prate kameru u svim pravcima (i odozgo i odozdo): osvetljenje ostaje isto u odnosu na gledaoca dok se
+       * kutija vrti, pa je i dno kutije osvetljeno kad ga gledate. Pomaci svetala se čuvaju u prostoru kamere. */
       const lightCenter = new THREE.Vector3();
       const keyOff = new THREE.Vector3();
       const fillOff = new THREE.Vector3();
       const backOff = new THREE.Vector3();
       const _o = new THREE.Vector3();
-      let azimuth0 = 0;
-      const azimuth = () => Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
+      const _qi = new THREE.Quaternion();
 
       function syncLights() {
-        const a = azimuth() - azimuth0;
-        keyLight.position.copy(lightCenter).add(_o.copy(keyOff).applyAxisAngle(Y_AXIS, a));
-        fillLight.position.copy(lightCenter).add(_o.copy(fillOff).applyAxisAngle(Y_AXIS, a));
-        backLight.position.copy(lightCenter).add(_o.copy(backOff).applyAxisAngle(Y_AXIS, a));
+        const q = camera.quaternion;
+        keyLight.position.copy(lightCenter).add(_o.copy(keyOff).applyQuaternion(q));
+        fillLight.position.copy(lightCenter).add(_o.copy(fillOff).applyQuaternion(q));
+        backLight.position.copy(lightCenter).add(_o.copy(backOff).applyQuaternion(q));
       }
 
       applyProgress = () => {
@@ -524,8 +558,16 @@ const boxes = [
         zoomGoal = null;
         controls.update();
 
-        azimuth0 = azimuth();
+        // svetla: pomake iz sveta prevedi u prostor kamere (da je prate)
+        _qi.copy(camera.quaternion).invert();
+        keyOff.applyQuaternion(_qi);
+        fillOff.applyQuaternion(_qi);
+        backOff.applyQuaternion(_qi);
         syncLights();
+
+        sph.setFromVector3(_off.subVectors(camera.position, controls.target));
+        homePhi = sph.phi;
+        homeTheta = sph.theta;
         framed = true;
       }
 
@@ -626,7 +668,13 @@ const boxes = [
     const kind = btn.dataset.zoom;
     if (kind === 'in') zoomBy?.(ZOOM_STEP);
     else if (kind === 'out') zoomBy?.(1 / ZOOM_STEP);
-    else zoomReset?.();
+    else if (kind === 'flip') {
+      const toBottom = flipView?.();
+      if (toBottom !== undefined) btn.setAttribute('aria-label', toBottom ? 'Pogled odozgo' : 'Pogled odozdo');
+    } else {
+      zoomReset?.();
+      container.querySelector('[data-zoom="flip"]')?.setAttribute('aria-label', 'Pogled odozdo');
+    }
   });
 
   /* Učitaj tek kad se sekcija približi ekranu; renderuj samo dok je vidljiva */
