@@ -3,28 +3,84 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Dieline from '../components/Dieline.astro';
 import BoxViewer from '../components/BoxViewer.astro';
-import kutije from '../assets/img/kutije.webp';
-import ploce from '../assets/img/ploce.jpg';
-import stancanje from '../assets/img/stancanje.webp';
-import sundjer from '../assets/img/sundjer.webp';
-import cnc from '../assets/img/cnc.jpg';
+import kutije from '../assets/gallery/samosklopive/samosklopive-kutije-hero.jpg';
+import transport from '../assets/gallery/transportne_kutije/transportne-kutije-naslovna.webp';
+import ploce from '../assets/gallery/ploce/kartonske-ploce-hero.webp';
+import stancanje from '../assets/gallery/stanc/stanc-hero.webp';
+import sundjer from '../assets/gallery/sundjeri/sundjeri-hero.webp';
+import cnc from '../assets/gallery/cnc-hero.webp';
 
-const titleLines = [['Kutije', 'krojene'], ['po', 'vašoj', 'meri.']];
+const titleLines = [['Kartonske', 'kutije'], ['po', 'vašoj', 'meri.']];
 let wi = 0;
 
 const range = [
-  { k: 'a', t: 'Kartonske kutije', img: kutije, alt: 'Kartonske kutije različitih dimenzija i tipova', pos: 'center', widths: [640, 960, 1280, 1600], sizes: '(max-width: 1024px) 100vw, 66vw', p: 'Po meri i u serijama - od lakih kutija za sitne proizvode do čvrstih transportnih pakovanja. Svaka dimenzija, svaki tip.' },
-  { k: 'b', t: 'Kartonske ploče', img: ploce, alt: 'Složene kartonske ploče', pos: 'center', widths: [480, 720, 960], sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw', p: 'Ploče različitih debljina, sečene na format koji vam treba.' },
-  { k: 'c', t: 'Alati za štancanje', img: stancanje, alt: 'Kalup za štancanje kutija', pos: 'center', widths: [480, 720, 960], sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw', p: 'Kalupi za štancanje kutija - čist rez i tačan preklop iz serije u seriju.' },
-  { k: 'd', t: 'Proizvodi od sunđera', img: sundjer, alt: 'Proizvodi od sunđera za zaštitu pakovanja', pos: 'center', widths: [480, 720, 960, 1280], sizes: '(max-width: 640px) 100vw, 50vw', p: 'Sunđer sečen po obliku proizvoda: štiti ga u transportu i drži na mestu u kutiji.' },
-  { k: 'e', t: 'CNC lasersko sečenje drveta', img: cnc, alt: 'CNC lasersko sečenje', pos: 'center', widths: [480, 720, 960, 1280], sizes: '(max-width: 640px) 100vw, 50vw', p: 'Precizni konturni rezovi i gravura u drvetu, plastici ili aluminijumu - od jednog komada do serije.' },
+  {
+    k: 'a',
+    t: 'Transportne kartonske kutije',
+    img: transport,
+    alt: 'Transportne kartonske kutije različitih dimenzija',
+    pos: 'center',
+    widths: [640, 960, 1280, 1600],
+    sizes: '(max-width: 1024px) 100vw, 66vw',
+    p: 'Troslojne i petoslojne kartonske kutije za pakovanje, skladištenje i transport. Izrada po meri, od manjih do velikih serijskih narudžbina.'
+  },
+  {
+    k: 'b',
+    t: 'Samosklopive i štancane kutije',
+    img: kutije,
+    alt: 'Kartonske kutije spremne za sklapanje',
+    pos: 'center',
+    widths: [480, 720, 960],
+    sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw',
+    p: 'Praktične kartonske kutije po meri i obliku proizvoda. Samosklopiva rešenja za jednostavno pakovanje i profesionalan izgled.'
+  },
+  {
+    k: 'c',
+    t: 'Alati za štancanje',
+    img: stancanje,
+    alt: 'Alat odnosno kalup za štancanje kartonske ambalaže',
+    pos: 'center',
+    widths: [480, 720, 960],
+    sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw',
+    p: 'Projektovanje i izrada štanc alata prema obliku i zahtevima ambalaže od kartona, sunđera, gume i drugih materijala.'
+  },
+  {
+    k: 'd',
+    t: 'Kartonske ploče',
+    img: ploce,
+    alt: 'Kartonske ploče od troslojnog i petoslojnog valovitog kartona',
+    pos: 'center',
+    widths: [480, 720, 960],
+    sizes: '(max-width: 640px) 100vw, 50vw',
+    p: 'Troslojne i petoslojne kartonske ploče od valovitog papira, izrađene i sečene na dimenzije prema vašim potrebama.'
+  },
+  {
+    k: 'e',
+    t: 'Proizvodi od sunđera',
+    img: sundjer,
+    alt: 'Proizvodi od sunđera za zaštitu i pakovanje',
+    pos: 'center',
+    widths: [480, 720, 960, 1280],
+    sizes: '(max-width: 640px) 100vw, 50vw',
+    p: 'Proizvodi od sunđera prilagođeni industriji, proizvodnji i svakodnevnoj upotrebi – od zaštitnih elemenata za pakovanje do sportskih proizvoda.'
+  },
+  {
+    k: 'f',
+    t: 'CNC lasersko sečenje',
+    img: cnc,
+    alt: 'Precizna CNC laserska obrada i sečenje',
+    pos: 'center',
+    widths: [480, 720, 960, 1280],
+    sizes: '(max-width: 640px) 100vw, 50vw',
+    p: 'Precizna CNC laserska obrada i sečenje prema vašem crtežu, obliku i zahtevima.'
+  }
 ];
 ---
 
 <Layout
-  title='Lass Projekt - kartonske kutije, kalupi za štancanje, sunđer i CNC sečenje'
-  metaDescription='Lass Projekt: proizvodnja kartonskih kutija po meri, kartonskih ploča, alata za štancanje, proizvoda od sunđera i CNC laserskog sečenja.'
-  ogTitle='Lass Projekt - kartonska ambalaža'
+  title='Kartonske kutije po meri | Lass Projekt – ambalaža i CNC usluge'
+  metaDescription='Kartonske kutije po meri, transportne i samosklopive kutije, kartonske ploče, štanc alati i proizvodi od sunđera. CNC lasersko sečenje i isporuka širom Srbije.'
+  ogTitle='Lass Projekt – kartonske kutije i ambalaža po meri'
   canonical='https://lassprojekt.netlify.app'
 >
   <!-- ================= HERO ================= -->
@@ -48,8 +104,9 @@ const range = [
         ))}
       </h1>
       <p class='lead'>
-        Kartonske kutije i ploče, alati za štancanje, sunđer za zaštitu pakovanja i CNC lasersko sečenje - iz jedne proizvodnje.
+        Proizvodimo transportne i samosklopive kartonske kutije po meri, kartonske ploče, štanc alate i proizvode od sunđera. Od pojedinačnih narudžbina do velikih serijskih proizvodnji U ponudi su i usluge CNC laserskog sečenja.
       </p>
+      <p class='hero-proof'>Više od 200.000 kutija mesečno. Isporuka širom Srbije.</p>
       <div class='cta'>
         <a class='btn btn-primary' href='#ponuda'>Zatražite ponudu</a>
         <a class='btn btn-ghost' href='#asortiman'>Pogledajte asortiman</a>
@@ -68,15 +125,19 @@ const range = [
   </section>
 
   <!-- ================= 3D KUTIJA (prazno, za Blender) ================= -->
-  <section class='box-sec' id='kutija' aria-label='Interaktivni prikaz kutije'>
+  <section class='box-sec' id='kutija' aria-labelledby='box-title'>
+    <div class='box-intro'>
+      <h2 id='box-title'>Izaberite model kartonske kutije</h2>
+      <p>Pregledajte modele i isprobajte 3D simulaciju sklapanja kutije.</p>
+    </div>
     <BoxViewer />
   </section>
 
   <!-- ================= ASORTIMAN ================= -->
   <section class='range' id='asortiman' aria-labelledby='range-title'>
     <header class='range-head'>
-      <h2 id='range-title'>Sve za pakovanje, iz jedne proizvodnje.</h2>
-      <p>Od kutije do alata kojim se ona štancuje. Proizvodimo i ono što pakovanje čini sigurnim i preciznim.</p>
+      <h2 id='range-title'>Kartonska ambalaža i prateće usluge</h2>
+      <p>Od transportnih i samosklopivih kutija do štanc alata, kartonskih ploča i zaštitnih proizvoda od sunđera – rešenja za pakovanje i proizvodnju na jednom mestu.</p>
     </header>
  
     <div class='bento' data-bento>
@@ -91,6 +152,29 @@ const range = [
         </article>
       ))}
     </div>
+  </section>
+
+  <!-- ================= ZAŠTO LASS PROJEKT ================= -->
+  <section class='proof' aria-labelledby='proof-title'>
+    <div class='proof-copy'>
+      <p class='eyebrow'>Lass Projekt</p>
+      <h2 id='proof-title'>Pouzdana ambalaža za siguran transport vaših proizvoda.</h2>
+      <p>Od projektovanja i izrade štanc alata do gotove kartonske kutije - pratimo potrebe vašeg proizvoda i proizvodnje. Kao porodična firma sa višegodišnjim iskustvom, gradimo dugoročnu saradnju zasnovanu na kvalitetu i pouzdanoj izradi.</p>
+    </div>
+    <ul class='proof-points'>
+      <li><strong>200.000+</strong><span>kartonskih kutija mesečno</span></li>
+      <li><strong>Po meri</strong><span>izrada prema dimenzijama i zahtevima</span></li>
+      <li><strong>Srbija</strong><span>isporuka širom zemlje</span></li>
+      <li><strong>Od alata do kutije</strong><span>više usluga iz jedne proizvodnje</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= KONTAKT ================= -->
+  <section class='contact' id='ponuda' aria-labelledby='contact-title'>
+    <p class='eyebrow'>Zatražite ponudu</p>
+    <h2 id='contact-title'>Pošaljite dimenzije. Mi pravimo ostalo.</h2>
+    <p>Pošaljite nam dimenzije, oblik ili zahtev za ambalažu. Pomoći ćemo vam da odaberete odgovarajuće rešenje – od štanc alata do gotove kartonske kutije po meri.</p>
+    <a class='btn btn-primary' href='tel:+381655803973'>Pozovite nas: 065 580 39 73</a>
   </section>
 </Layout>
 
@@ -404,7 +488,7 @@ const range = [
   /* ================= 3D SEKCIJA ================= */
   .box-sec {
     padding: var(--section-padding);
-    padding-top: 0 !important;
+    padding-top: 0 !important;    
     background: linear-gradient(180deg, var(--bg), var(--bg-raised) 35%, var(--bg));
   }
   .stage {
@@ -490,8 +574,9 @@ const range = [
     grid-column: span 2;
   }
   .card--d,
-  .card--e {
-    grid-column: span 3;
+  .card--e,
+  .card--f {
+    grid-column: span 2;
   }
  
   .card::before {
@@ -584,8 +669,107 @@ const range = [
     }
   }
  
+  .hero-proof {
+    margin-top: var(--space-400);
+    color: var(--text-600);
+    font-size: var(--fs-200);
+    font-weight: 600;
+    animation: fade 1s var(--ease) 1.4s both;
+  }
+
+  .box-intro {
+    padding-bottom: var(--space-500);
+  }
+
+  .box-intro h2,
+  .proof h2,
+  .contact h2 {
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .box-intro p,
+  .proof-copy > p:not(.eyebrow),
+  .contact > p:not(.eyebrow) {
+    margin-top: var(--space-300);
+    color: var(--text-600);
+    font-size: var(--fs-300);
+  }
+
+  .proof {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-800);
+    align-items: center;
+    padding: var(--section-padding);
+    background: var(--bg-raised);
+  }
+
+  .proof-copy {
+    max-width: 44rem;
+  }
+
+  .eyebrow {
+    margin-bottom: var(--space-300);
+    color: var(--gold);
+    font-size: var(--fs-100);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .proof-points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-400);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .proof-points li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-100);
+    padding: var(--space-400);
+    border: 1px solid var(--line);
+    border-radius: var(--rounded-2xl);
+  }
+
+  .proof-points strong {
+    font-size: var(--fs-500);
+    color: var(--text-header);
+  }
+
+  .proof-points span {
+    color: var(--text-600);
+    font-size: var(--fs-100);
+  }
+
+  .contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--section-padding);
+    background:
+      radial-gradient(70% 100% at 100% 100%, rgba(255, 106, 20, 0.13), transparent 70%),
+      var(--bg);
+  }
+
+  .contact h2 {
+    max-width: 18ch;
+  }
+
+  .contact > p:not(.eyebrow) {
+    max-width: 42rem;
+    margin-bottom: var(--space-600);
+  }
+
   /* ================= RESPONSIVE ================= */
   @media (max-width: 1024px) {
+    .proof {
+      grid-template-columns: 1fr;
+    }
     .range-head {
       grid-template-columns: 1fr;
     }
@@ -599,10 +783,11 @@ const range = [
     }
     .card--b,
     .card--c,
-    .card--d {
+    .card--d,
+    .card--e {
       grid-column: span 1;
     }
-    .card--e {
+    .card--f {
       grid-column: span 2;
     }
   }
@@ -614,7 +799,8 @@ const range = [
     .card--b,
     .card--c,
     .card--d,
-    .card--e {
+    .card--e,
+    .card--f {
       grid-column: auto;
     }
   }

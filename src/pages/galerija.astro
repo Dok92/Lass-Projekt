@@ -7,8 +7,8 @@ import Layout from '../layouts/Layout.astro';
  * Stavite fotografije u src/assets/gallery/ — učitaće se sve, redom po imenu fajla (1.jpg, 2.jpg, ...).
  * Dok je taj folder prazan, privremeno se koriste slike iz src/assets/img/ da bi se video izgled.
  */
-const gallery = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.{jpg,jpeg,png,webp,avif}', { eager: true });
-const fallback = import.meta.glob<{ default: ImageMetadata }>('../assets/img/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const gallery = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/**/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const fallback = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.{jpg,jpeg,png,webp,avif}', { eager: true });
 const source = Object.keys(gallery).length ? gallery : fallback;
 
 // Opisi (alt) po imenu fajla. Ono što nije navedeno dobija opšti opis.

@@ -4,15 +4,14 @@ const year = new Date().getFullYear();
 
 const phones = [
   { label: 'Telefon', value: '065 5 803 973', href: 'tel:+381655803973' },
-  { label: 'Telefon', value: '063 800 26 82', href: 'tel:+381638002682' },
 ];
 const email = 'lassprojekt@gmail.com';
 const address = 'Cara Dušana 215, Vojka';
 const mapHref = 'https://www.google.com/maps/place/Lass+Projekt/@44.9529766,20.1563857,21z/data=!4m15!1m8!3m7!1s0x475a599e810ef923:0xfb096d8bce265a5c!2z0KbQsNGA0LAg0JTRg9GI0LDQvdCwIDIxNSwg0JLQvtGY0LrQsCAyMjMxMw!3b1!8m2!3d44.9530877!4d20.1564659!16s%2Fg%2F11y34dbsyh!3m5!1s0x475a599e80fc7cf5:0xe4b96b0a247eae72!8m2!3d44.9530707!4d20.1565503!16s%2Fg%2F11rbfnwj2_?entry=ttu&g_ep=EgoyMDI2MTEwOS4wIKXMDSoASAFQAw%3D%3D';
 
 const services = [
+  { t: 'Kartonske kutije za pakovanje i odlaganje', d: 'Svih vrsta — E, B i C talas' },
   { t: 'Izrada noževa i alata za štancanje', d: 'Za kartonsku ambalažu, PET foliju, sunđerasti materijal i gumu' },
-  { t: 'Kartonske kutije po meri', d: 'Svih vrsta — E, B i C talas' },
   { t: 'Prosecanje na štancni i presi', d: 'Čist rez, tačan preklop' },
   { t: 'Kaširanje kartona i papira', d: 'Spajanje slojeva po želji' },
   { t: 'Obrada drveta na CNC mašinama', d: 'Lasersko sečenje i gravura' },
@@ -29,10 +28,10 @@ const services = [
           U prilici smo da vam ponudimo veliki izbor usluga — od noža za štancanje do gotove kutije po meri.
           Porodična firma sa višegodišnjim iskustvom i kvalitetom koji nas izdvaja na tržištu.
         </p>
-        <div class='pitch-actions'>
+        <!-- <div class='pitch-actions'>
           <a class='btn btn-primary' href={phones[0].href}>Pozovite nas</a>
           <a class='btn btn-ghost' href={`mailto:${email}`}>Pošaljite upit</a>
-        </div>
+        </div> -->
       </div>
 
       <address class='contact'>
@@ -81,7 +80,7 @@ const services = [
       <nav class='f-links' aria-labelledby='f-links-title'>
         <h3 id='f-links-title'>Na stranici</h3>
         <ul>
-          <li><a href='#kutija'>Kutija</a></li>
+          <li><a href='#kutija'>3D Kutije</a></li>
           <li><a href='#asortiman'>Asortiman</a></li>
           <li><a href='#ponuda'>Ponuda i kontakt</a></li>
         </ul>
@@ -128,7 +127,7 @@ const services = [
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: var(--space-700) var(--space-800);
-    align-items: center;
+    align-items: start;
   }
   .pitch h2 {
     font-size: var(--fs-600);
@@ -152,6 +151,7 @@ const services = [
     display: grid;
     gap: var(--space-300);
     font-style: normal;
+    padding: 0;
   }
   .tile {
     position: relative;
@@ -368,6 +368,8 @@ const services = [
 
   /* ---------- Veliki wordmark na dnu ---------- */
   .wordmark {
+    position: relative;
+    z-index: -1;
     margin-top: -1rem;
     padding-top: 1rem;
     padding-bottom: 0.3em; /* mesta za rep slova "j" da ne bude odsečen */

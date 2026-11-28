@@ -145,7 +145,7 @@ const { title, metaDescription, ogTitle, canonical } = Astro.props;
     --fs-700: clamp(2.25rem, 7vw + 0.75rem, 3.5rem);
     --fs-800: clamp(2.75rem, 8.5vw + 0.75rem, 4.25rem);
     --fs-900: clamp(3rem, 10vw + 1rem, 5rem);
-    --fs-display: clamp(2.6rem, 8.6vw, 8rem); /* hero naslov */
+    --fs-display: clamp(2.3rem, 8vw, 7rem); /* hero naslov */
 
     /* ---------- Spacing/Padding Scale ---------- */
     --space-100: clamp(0.25rem, 0.5vw, 0.5rem);
@@ -227,6 +227,8 @@ const { title, metaDescription, ogTitle, canonical } = Astro.props;
     width: fit-content;
     max-width: 100%;
     margin: 0;
+    /* padding-bottom: 1rem;
+    margin-bottom: -1rem; */
     font-family: var(--ff-heading);
     line-height: 1.15;
     letter-spacing: -0.025em;

@@ -1,0 +1,1371 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import hero from '../assets/gallery/cnc-hero.webp';
+
+/* Ažuriraj datum kad menjaš sadržaj strane (prikazuje se čitaocima) */
+const updated = { iso: '2026-11-26', label: '26. novembar 2026.' };
+
+const base = Astro.site ?? Astro.url.origin;
+const canonical = new URL(Astro.url.pathname, base).href;
+const home = new URL('/', base).href;
+
+const title = 'CNC obrada drveta i plastike, alati za vakumiranje | Lass Projekt';
+const description =
+  'CNC obrada drveta, plastike i aluminijuma po meri: krivolinijsko i 3D sečenje, precizno bušenje i alati za vakumiranje. Porodična firma Lass Projekt, isporuka širom Srbije.';
+
+/* ---------- Sadržaj ---------- */
+const facts = [
+  ['Usluga', 'CNC obrada po meri'],
+  ['Materijali', 'Drvo, plastika, aluminijum'],
+  ['Obrada', 'Krivolinijsko i 3D sečenje, oblikovanje, bušenje'],
+  ['Alati', 'Alati za vakumiranje'],
+  ['Polazna tačka', 'Crtež, skica ili uzorak'],
+  ['Količine', 'Od pojedinačnog komada do serije'],
+  ['Proizvođač', 'Lass Projekt, porodična firma'],
+];
+
+/* SVG ikonice (viewBox 0 0 120 90). "bit" je glodalo koje prati putanju. */
+const curve = 'M12 62 C30 18 50 18 60 46 S90 76 108 28';
+const pocket = 'M34 32H86Q92 32 92 38V52Q92 58 86 58H34Q28 58 28 52V38Q28 32 34 32Z';
+const holes = [[30, 28], [60, 28], [90, 28], [30, 62], [60, 62], [90, 62]];
+const layers = [
+  { cy: 70, rx: 48, ry: 14 },
+  { cy: 57, rx: 38, ry: 11 },
+  { cy: 45, rx: 28, ry: 8 },
+  { cy: 34, rx: 18, ry: 5 },
+];
+
+const ops = [
+  {
+    t: 'Krivolinijsko sečenje',
+    p: 'Sečenje po svakoj krivini iz vašeg crteža: zaobljeni uglovi, otvori nepravilnog oblika, šabloni i obrisi. Alat prati putanju bez ručnog vođenja, pa se isti oblik ponavlja na svakom komadu.',
+    svg: `<path class="dash" d="${curve}"/><circle class="bit" cx="0" cy="0" r="3.5" style="offset-path:path('${curve}')"/>`,
+  },
+  {
+    t: '3D sečenje i oblikovanje',
+    p: 'Glodanje u više nivoa daje reljefne i zaobljene površine: modele, forme i kalupe. Oblikovanje drveta i plastike u tri dimenzije osnova je za izradu alata za vakumiranje.',
+    svg: layers
+      .map((l, i) => `<ellipse class="ly" style="animation-delay:${i * -0.5}s" cx="60" cy="${l.cy}" rx="${l.rx}" ry="${l.ry}"/>`)
+      .join(''),
+  },
+  {
+    t: 'Precizno bušenje',
+    p: 'Rupe tačno na zadatom mestu i dubini: nizovi otvora, otvori za spojeve i vođice. Preciznim bušenjem svaki komad dobija isti raspored, što olakšava sklapanje.',
+    svg:
+      `<path class="ln" d="M10 12H110V78H10Z"/>` +
+      holes.map(([x, y], i) => `<circle class="hole" style="animation-delay:${i * -0.4}s" cx="${x}" cy="${y}" r="6"/>`).join(''),
+  },
+  {
+    t: 'Glodanje kontura i džepova',
+    p: 'Izrada udubljenja, žlebova i ležišta u koje proizvod tačno naleže. Koristi se za nosače, šablone i uloške, a moguće je i na aluminijumu.',
+    svg: `<path class="ln" d="M12 14H108V76H12Z"/><path class="dash" d="${pocket}"/><circle class="bit" cx="0" cy="0" r="3.5" style="offset-path:path('${pocket}')"/>`,
+  },
+];
+
+const materials = [
+  ['Drvo', 'Modeli, kalupi, šabloni, nosači, table i dekorativni elementi', 'Obrada drveta po svakoj vašoj zamisli, uključujući krivolinijsko sečenje. Vrstu ploče ili drveta biramo prema nameni.'],
+  ['Plastika', 'Kalupi, modeli, nosači, ploče sečene po meri', 'Obrada plastike na CNC mašini daje čiste ivice i tačne mere. Vrsta plastike zavisi od namene, a savetujemo vas pri izboru.'],
+  ['Aluminijum', 'Trajniji alati, nosači i delovi po crtežu', 'CNC obrada aluminijuma je pravi izbor kada je alat izložen većem opterećenju ili se koristi duže.'],
+];
+
+const vacSteps = [
+  ['Kalup', 'Na CNC mašini izglodamo kalup prema vašem proizvodu.'],
+  ['Zagrevanje', 'Plastična folija se zagreva dok ne omekša.'],
+  ['Vakumiranje', 'Vakuum navlači foliju na kalup i ona preuzima njegov oblik.'],
+];
+
+const uses = [
+  { t: 'Alati za vakumiranje i ambalažu', p: 'Kalupi za vakumiranje blistera, uložaka i posuda, kao i pomoćni alati za štancanje i pakovanje.' },
+  { t: 'Prototipovi i modeli', p: 'Model ili probni komad pre serijske proizvodnje: lako proverite oblik i mere, pa ispravke radite pre veće investicije.' },
+  { t: 'Industrija i radionice', p: 'Nosači, šabloni, vođice i delovi od plastike i aluminijuma po crtežu, pojedinačno ili u serijama.' },
+  { t: 'Reklama, enterijer i dekor', p: 'Obrada drveta za table, logotipe, stalke i dekorativne elemente nepravilnog oblika, uz krivolinijsko sečenje.' },
+];
+
+const howTo = [
+  ['Odaberite materijal', 'Drvo, plastika ili aluminijum. Ako niste sigurni, opišite nam namenu komada i mi predlažemo odgovarajući materijal.'],
+  ['Pripremite crtež ili uzorak', 'Najbrže radimo po tehničkom crtežu (DXF, DWG ili STEP), ali dovoljna je i skica sa merama ili fizički uzorak.'],
+  ['Navedite mere i debljinu', 'Dužina, širina i debljina u milimetrima, kao i dubine glodanja i prečnike rupa, ako ih ima.'],
+  ['Opišite namenu', 'Da li je komad alat za vakumiranje, nosač ili dekor, i koliko će biti opterećen. Od toga zavisi izbor materijala.'],
+  ['Javite količinu', 'Pojedinačni komad ili serija: količina utiče na izbor materijala i na cenu po komadu.'],
+];
+
+const why = [
+  ['Izrada po meri', 'Radimo po vašem crtežu, uzorku ili zamisli, bez ograničenja na standardne oblike.'],
+  ['Višedecenijsko iskustvo', 'Dugogodišnje iskustvo u izradi alata za štancanje i oblikovanju materijala.'],
+  ['Savremene mašine', 'Radionica opremljena savremenim mašinama za jednostavne i za zahtevnije radove.'],
+  ['Više materijala', 'Drvo, plastika i aluminijum obrađuju se na jednom mestu.'],
+  ['Sve na jednom mestu', 'Uz CNC obradu radimo alate za štancanje, prosecanje, kaširanje i kartonske kutije po meri.'],
+  ['Isporuka širom Srbije', 'Dostupni smo kupcima na celoj teritoriji Srbije.'],
+];
+
+const steps = [
+  ['Pošaljete zahtev', 'Crtež, skica ili uzorak, materijal i količina.'],
+  ['Predlažemo rešenje', 'Materijal, način obrade i dogovor o roku.'],
+  ['CNC obrada', 'Izrađujemo vaše komade ili alat za vakumiranje.'],
+  ['Isporuka širom Srbije', 'Rok i način isporuke dogovaramo unapred.'],
+];
+
+const faq = [
+  { q: 'Šta radite na CNC mašinama?', a: 'Na CNC mašinama radimo obradu drveta, plastike i aluminijuma po meri: krivolinijsko i 3D sečenje, oblikovanje, glodanje kontura i džepova i precizno bušenje. Takođe izrađujemo alate za vakumiranje.' },
+  { q: 'Koje materijale obrađujete?', a: 'Obrađujemo drvo, plastiku i aluminijum. Vrstu materijala biramo prema nameni i opterećenju komada, pa nam javite čemu komad služi, a mi predlažemo odgovarajuće rešenje.' },
+  { q: 'Šta su alati za vakumiranje?', a: 'Alati za vakumiranje su kalupi na koje se vakuumom navlači zagrejana plastična folija, pa ona preuzima njihov oblik. Tako nastaju vakumirana ambalaža, blisteri, ulošci i posude. Što je kalup precizniji, to je precizniji i gotov komad.' },
+  { q: 'Od čega se prave alati za vakumiranje?', a: 'Alate za vakumiranje izrađujemo CNC obradom drveta, plastike ili aluminijuma. Drvo i plastika su pogodni za prototipove i manje serije, a aluminijum kada je alat izložen većem opterećenju. Pomoći ćemo vam da izaberete.' },
+  { q: 'Šta mi je potrebno za ponudu za CNC obradu?', a: 'Dovoljan je crtež (DXF, DWG ili STEP), skica sa merama ili uzorak, uz podatak o materijalu, debljini i količini. Ako nemate crtež, opišite nam komad i predložićemo rešenje.' },
+  { q: 'Da li radite pojedinačne komade?', a: 'Da. CNC obradu radimo po vašoj zamisli, od pojedinačnog komada i prototipa do većih količina. Količina utiče na izbor materijala i cenu po komadu.' },
+  { q: 'Šta je krivolinijsko i 3D sečenje?', a: 'Krivolinijsko sečenje je sečenje po zakrivljenim linijama i obrisima iz crteža, a 3D sečenje je glodanje u više nivoa kojim se dobijaju reljefne i zaobljene površine. Oba služe za izradu modela, formi i kalupa.' },
+  { q: 'Da li radite i kartonske kutije i alate za štancanje?', a: 'Da. Pored CNC obrade, izrađujemo kartonske kutije po meri, alate za štancanje kartonske ambalaže, pet folije, sunđera i gume, prosecanje na štancni i kaširanje kartona i papira.' },
+  { q: 'Da li isporučujete širom Srbije?', a: 'Da. Dostupni smo kupcima na celoj teritoriji Srbije. Rok i način isporuke dogovaramo unapred.' },
+];
+
+/* ---------- Strukturirani podaci (FAQ se renderuje iz istog niza) ---------- */
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Početna', item: home },
+      { '@type': 'ListItem', position: 2, name: 'CNC obrada drveta, plastike i aluminijuma', item: canonical },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'CNC obrada drveta, plastike i aluminijuma, alati za vakumiranje',
+    serviceType: 'CNC obrada',
+    description,
+    url: canonical,
+    areaServed: { '@type': 'Country', name: 'Srbija' },
+    provider: { '@type': 'Organization', name: 'Lass Projekt', url: home },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Layout title={title} metaDescription={description} ogTitle='CNC obrada drveta, plastike i aluminijuma - Lass Projekt' canonical={canonical}>
+  <script type='application/ld+json' set:html={JSON.stringify(ld)} is:inline />
+
+  <!-- ================= HERO ================= -->
+  <section class='hero' aria-labelledby='cnc-title'>
+    <div class='hero-bg' aria-hidden='true'>
+      <i class='orb orb-a'></i>
+      <i class='orb orb-b'></i>
+      <svg class='path-bg' viewBox='0 0 1200 600' preserveAspectRatio='xMidYMid slice'>
+        <path d='M-20 480 C200 380 260 120 480 180 S700 520 900 380 S1120 140 1240 220' />
+        <path d='M-20 540 C220 450 300 200 500 250 S720 570 920 440 S1140 220 1240 290' />
+      </svg>
+    </div>
+
+    <div class='wrap hero-grid'>
+      <div class='hero-copy'>
+        <h1 id='cnc-title' class='tk-title'>
+          <span class='l1'>CNC obrada drveta,</span>
+          <span class='l2'>plastike i aluminijuma</span>
+        </h1>
+        <p class='lead'>
+          CNC obrada po vašem crtežu ili zamisli: krivolinijsko i 3D sečenje, oblikovanje, precizno bušenje i izrada
+          alata za vakumiranje. Porodična firma Lass Projekt, sa višedecenijskim iskustvom u izradi alata.
+        </p>
+        <div class='cta'>
+          <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
+          <a class='btn btn-ghost' href='#sta-radimo'>Šta radimo</a>
+        </div>
+      </div>
+
+      <div class='visual'>
+        <div class='frame'>
+          <div class='frame-in'>
+            <Image
+              src={hero}
+              alt='CNC obrada drveta i plastike - Lass Projekt'
+              widths={[480, 720, 960, 1200]}
+              sizes='(max-width: 900px) 100vw, 46vw'
+              format='webp'
+              quality={78}
+              loading='eager'
+              fetchpriority='high'
+              decoding='async'
+            />
+          </div>
+        </div>
+        <ul class='chips' aria-label='Ključne osobine'>
+          <li>Drvo, plastika, aluminijum</li>
+          <li>Krivolinijsko i 3D sečenje</li>
+          <li>Izrada po vašoj meri</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class='flute' aria-hidden='true'></div>
+
+  <!-- ================= ODGOVOR (AI snippet) ================= -->
+  <section class='sec' aria-labelledby='sta-je'>
+    <div class='wrap'>
+      <div class='answer reveal'>
+        <div>
+          <span class='eyebrow'>Ukratko</span>
+          <h2 id='sta-je'>Šta je CNC obrada?</h2>
+          <p class='big-p'>
+            CNC obrada je izrada komada na <strong>mašini kojom upravlja računar</strong>: alat se kreće tačno po
+            zadatoj putanji i uklanja materijal dok ne dobije oblik iz crteža. Zato CNC obrada drveta, plastike i
+            aluminijuma daje ponovljive i tačne komade, bilo da je reč o jednom prototipu ili o seriji. Lass Projekt
+            koristi CNC mašine za izradu alata za vakumiranje i za obradu drveta, plastike i aluminijuma po meri, uz
+            krivolinijsko i 3D sečenje i precizno bušenje.
+          </p>
+          <p class='big-p'>
+            Pored toga, već decenijama izrađujemo alate za štancanje kartonske ambalaže, pa dobro poznajemo šta znači
+            kada se mera mora poklopiti do kraja.
+          </p>
+        </div>
+        <dl class='facts'>
+          {facts.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ŠTA RADIMO ================= -->
+  <section class='sec' id='sta-radimo' aria-labelledby='radimo-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Mogućnosti</span>
+        <h2 id='radimo-title'>Šta sve radimo na CNC mašinama</h2>
+        <p>
+          Četiri osnovne operacije pokrivaju većinu zahteva. Svaka može da stoji sama ili da se kombinuje na istom
+          komadu, a rezultat je komad izrađen po meri.
+        </p>
+      </header>
+
+      <div class='two'>
+        {ops.map((o) => (
+          <article class='card reveal'>
+            <svg class='section-svg' viewBox='0 0 120 90' aria-hidden='true' set:html={o.svg} />
+            <h3>{o.t}</h3>
+            <p>{o.p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MATERIJALI ================= -->
+  <section class='sec' aria-labelledby='mat-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Materijali</span>
+        <h2 id='mat-title'>CNC obrada drveta, plastike i aluminijuma</h2>
+        <p>
+          Materijal biramo prema nameni komada, a ne obrnuto. Evo kako se tri osnovna materijala koja obrađujemo
+          razlikuju u primeni.
+        </p>
+      </header>
+
+      <div class='table-wrap reveal'>
+        <table>
+          <caption>Materijali za CNC obradu: poređenje</caption>
+          <thead>
+            <tr><th scope='col'>Materijal</th><th scope='col'>Šta izrađujemo</th><th scope='col'>Napomena</th></tr>
+          </thead>
+          <tbody>
+            {materials.map(([a, b, c]) => (
+              <tr><th scope='row'>{a}</th><td>{b}</td><td>{c}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class='after reveal'>
+        <p>
+          Obrada plastike na CNC mašini traži drugačiji pristup od obrade drveta: brzina i alat podešavaju se prema
+          vrsti materijala, kako bi ivice ostale čiste, a mere tačne. Isto važi i za CNC obradu aluminijuma, gde je
+          važna stabilnost komada tokom glodanja. Zato nam je uvek najvažnije da znamo čemu komad služi.
+        </p>
+        <p>
+          Izrada po meri kod nas nije samo obrada po gotovom crtežu. Ako imate samo ideju ili uzorak, pomažemo da se
+          od njih dobije komad koji se može izraditi, bilo da je reč o nosaču, šablonu ili o alatima za vakumiranje
+          vaše ambalaže.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ALATI ZA VAKUMIRANJE ================= -->
+  <section class='sec' id='vakumiranje' aria-labelledby='vak-title'>
+    <div class='wrap'>
+      <div class='vac'>
+        <div class='vac-copy reveal'>
+          <span class='eyebrow'>Alati za vakumiranje</span>
+          <h2 id='vak-title'>Alati za vakumiranje po vašem proizvodu</h2>
+          <p>
+            Vakumiranje je postupak u kojem se zagrejana plastična folija vakuumom navlači na kalup i dobija njegov
+            oblik. Tako nastaju vakumirana ambalaža, blisteri, ulošci i posude. Kvalitet gotovog komada zavisi od
+            kalupa: svaki detalj na alatu prenosi se na foliju, pa su tačne mere i glatke površine presudne.
+          </p>
+          <p>
+            Zato alate za vakumiranje izrađujemo CNC obradom, glodanjem drveta, plastike ili aluminijuma, prema vašem
+            crtežu, uzorku ili samom proizvodu. Materijal alata biramo prema tiražu: drvo i plastika za prototipove i
+            manje serije, a aluminijum kada je alat izložen većem opterećenju.
+          </p>
+          <p>
+            Kao proizvođač alata za štancanje vakumirane ambalaže, pet folije, sunđera i gume, poznajemo ceo put
+            ambalaže: od oblika proizvoda i kalupa za vakumiranje do noža kojim se gotov komad štanca. Sve rešavate na
+            jednom mestu, što štedi vreme.
+          </p>
+        </div>
+
+        <aside class='card vac-card reveal'>
+          <svg class='vac-svg' viewBox='0 0 240 90' aria-hidden='true'>
+            <path class='ln' d='M10 78H230' />
+            <path class='ln' d='M70 78V58Q70 48 80 48H160Q170 48 170 58V78' />
+            <path class='dash' d='M10 28H58C70 28 72 46 82 46H158C168 46 170 28 182 28H230' />
+            <path class='tick' d='M30 42v12m-5-5 5 5 5-5M210 42v12m-5-5 5 5 5-5' />
+          </svg>
+          <h3>Kako nastaje vakumirana ambalaža</h3>
+          <ol class='mini'>
+            {vacSteps.map(([t, d]) => (
+              <li>
+                <strong>{t}</strong>
+                <span>{d}</span>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class='flute' aria-hidden='true'></div>
+
+  <!-- ================= PRIMENA ================= -->
+  <section class='sec' aria-labelledby='primena-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Primena</span>
+        <h2 id='primena-title'>Gde se koristi CNC obrada po meri</h2>
+        <p>
+          Od kalupa za ambalažu do dekora za enterijer: izrada po meri znači da komad prilagođavamo vama, a ne
+          obrnuto.
+        </p>
+      </header>
+
+      <div class='uses'>
+        {uses.map((u, i) => (
+          <article class='use reveal'>
+            <span class='use-n' aria-hidden='true'>0{i + 1}</span>
+            <h3>{u.t}</h3>
+            <p>{u.p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SAVET (HOW-TO) ================= -->
+  <section class='sec' aria-labelledby='savet-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Stručni savet</span>
+        <h2 id='savet-title'>Kako pripremiti zahtev za CNC obradu u 5 koraka</h2>
+        <p>
+          Savet proizvodnog tima Lass Projekt, koji svakodnevno radi alate i obradu materijala po meri. Ažurirano:
+          <time datetime={updated.iso}>{updated.label}</time>
+        </p>
+      </header>
+      <ol class='howto'>
+        {howTo.map(([t, d]) => (
+          <li class='reveal'>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= ZAŠTO MI ================= -->
+  <section class='sec' aria-labelledby='zasto-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Zašto Lass Projekt</span>
+        <h2 id='zasto-title'>Zašto odabrati Lass Projekt?</h2>
+        <p>
+          Dobra CNC obrada počinje dobrim crtežom i završava se tačnim komadom. Između je iskustvo, a njega nam
+          ne nedostaje.
+        </p>
+      </header>
+
+      <div class='why six'>
+        {why.map(([t, d]) => (
+          <article class='reveal'>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </article>
+        ))}
+      </div>
+
+      <ol class='steps'>
+        {steps.map(([t, d], i) => (
+          <li class='reveal'>
+            <span class='step-n' aria-hidden='true'>{i + 1}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class='sec' aria-labelledby='faq-title'>
+    <div class='wrap narrow'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Česta pitanja</span>
+        <h2 id='faq-title'>Pitanja o CNC obradi i alatima za vakumiranje</h2>
+      </header>
+      <div class='faq'>
+        {faq.map((f) => (
+          <details name='faq' class='reveal'>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class='sec last' aria-labelledby='cta-title'>
+    <div class='wrap'>
+      <div class='final reveal'>
+        <h2 id='cta-title'>Treba vam CNC obrada po meri?</h2>
+        <p>
+          Pošaljite crtež, skicu ili uzorak, uz materijal i količinu. Javićemo vam se sa predlogom obrade drveta,
+          plastike ili aluminijuma, odnosno alata za vakumiranje.
+        </p>
+        <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  @property --tfold {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 14px;
+  }
+  @keyframes cnc-travel {
+    from {
+      offset-distance: 0%;
+    }
+    to {
+      offset-distance: 100%;
+    }
+  }
+  @keyframes cnc-pulse {
+    50% {
+      transform: scale(0.55);
+      opacity: 0.55;
+    }
+  }
+  @keyframes cnc-lift {
+    50% {
+      transform: translate3d(0, -4px, 0);
+    }
+  }
+  @keyframes cnc-dash {
+    to {
+      stroke-dashoffset: -11;
+    }
+  }
+  /* period = 6 + 9 = 15, pa se petlja bez skoka */
+  @keyframes cnc-dash-bg {
+    to {
+      stroke-dashoffset: -15;
+    }
+  }
+</style>
+
+<style>
+  .wrap {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: var(--x-pad);
+  }
+  .wrap.narrow {
+    max-width: 960px;
+  }
+  .sec {
+    padding-block: var(--section-spacing-lg) 0;
+  }
+  .sec.last {
+    padding-bottom: var(--section-spacing-lg);
+  }
+  strong {
+    color: var(--text-900);
+    font-weight: 600;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: var(--space-300);
+    font: 500 0.75rem / 1 var(--ff-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--gradient-brand);
+  }
+  .head {
+    display: grid;
+    gap: var(--space-300);
+    max-width: 52rem;
+    margin-bottom: var(--space-600);
+  }
+  .head .eyebrow {
+    margin: 0;
+  }
+  .head p {
+    font-size: var(--fs-300);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: calc(var(--header-h) + var(--space-600)) 0 var(--section-spacing-md);
+    background: var(--bg);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    opacity: 0.06;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .orb-a {
+    width: 60vmax;
+    height: 60vmax;
+    right: -20vmax;
+    top: -10vmax;
+    background: radial-gradient(closest-side, rgba(255, 106, 20, 0.4), transparent);
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+  .orb-b {
+    width: 50vmax;
+    height: 50vmax;
+    left: -22vmax;
+    bottom: -26vmax;
+    background: radial-gradient(closest-side, rgba(255, 196, 80, 0.15), transparent);
+    animation: drift 22s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes drift {
+    to {
+      transform: translate3d(-5vmax, -3vmax, 0) scale(1.1);
+    }
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--space-700);
+    align-items: center;
+  }
+  .tk-title {
+    margin: 0 0 var(--space-400);
+    font-size: clamp(2.3rem, 5.4vw, 4.6rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    background: none;
+  }
+  .tk-title span {
+    display: block;
+    width: fit-content;
+    padding-bottom: 0.08em;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: rise 1.1s var(--ease) both;
+  }
+  .l1 {
+    background-image: linear-gradient(180deg, #ffffff 15%, #ffe2a8 95%);
+    animation-delay: 0.35s !important;
+  }
+  .l2 {
+    background-image: linear-gradient(180deg, #ffd27a 5%, #ff8a1a 55%, #ff5a14 100%);
+    animation-delay: 0.5s !important;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 40px, 0);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+  }
+  .lead {
+    max-width: 36rem;
+    font-size: var(--fs-300);
+    animation: fade 1s var(--ease) 0.9s both;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-400);
+    margin-top: var(--space-600);
+    animation: fade 1s var(--ease) 1.1s both;
+  }
+
+  /* Dugmad (kao u index.astro) */
+  .btn {
+    --tfold: 14px;
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    padding: 1.1rem 2.1rem;
+    font: 600 var(--fs-200) / 1 var(--ff-heading);
+    transition: --tfold 0.5s var(--ease);
+  }
+  .btn:focus-visible {
+    outline-offset: -6px;
+  }
+  .btn-primary {
+    color: #000;
+    background:
+      repeating-linear-gradient(90deg, rgba(70, 25, 0, 0.1) 0 2px, transparent 2px 7px),
+      var(--gradient-brand);
+    clip-path: polygon(0 0, calc(100% - var(--tfold)) 0, 100% var(--tfold), 100% 100%, 0 100%);
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--tfold);
+    height: var(--tfold);
+    background: linear-gradient(135deg, #fff0c9, #e8861a);
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+  }
+  .btn-primary:hover {
+    --tfold: 32px;
+  }
+  .btn-primary:active {
+    --tfold: 0px;
+    transition-duration: 0.12s;
+  }
+  .btn-primary:focus-visible {
+    outline-color: var(--bg);
+  }
+  .btn-ghost {
+    color: var(--text-header);
+    border: 1px dashed var(--line-strong);
+    transition: border-color 0.3s ease;
+  }
+  .btn-ghost::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(255, 190, 100, 0.22), rgba(255, 190, 100, 0.05));
+    transform-origin: 50% 0;
+    transform: perspective(420px) rotateX(-90deg);
+    transition: transform 0.65s var(--ease);
+  }
+  .btn-ghost:hover {
+    border-color: var(--gold);
+  }
+  .btn-ghost:hover::before {
+    transform: perspective(420px) rotateX(0);
+  }
+
+  /* Hero slika: okvir sa preklopljenim uglom + sjaj */
+  .visual {
+    position: relative;
+    animation: fade 1.2s var(--ease) 0.5s both;
+  }
+  .visual::before {
+    content: '';
+    position: absolute;
+    inset: 8% 4% -6%;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(255, 120, 30, 0.35), transparent);
+    filter: blur(30px);
+  }
+  .frame {
+    --cut: clamp(28px, 4vw, 48px);
+    padding: 1px;
+    background: linear-gradient(140deg, var(--gold), rgba(255, 154, 31, 0.25) 40%, var(--ember));
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  }
+  .frame-in {
+    position: relative;
+    background: var(--bg-raised);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  }
+  .frame-in::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 60%, rgba(5, 4, 3, 0.55));
+  }
+  .frame-in :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .chips {
+    position: absolute;
+    left: calc(var(--space-400) * -1);
+    bottom: var(--space-500);
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chips li {
+    width: fit-content;
+    padding: 0.55rem 0.9rem;
+    font: 500 0.75rem / 1 var(--ff-body);
+    letter-spacing: 0.04em;
+    color: var(--text-900);
+    border: 1px solid var(--line-strong);
+    background: rgba(12, 9, 6, 0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    animation: float 6s ease-in-out infinite alternate;
+  }
+  .chips li:nth-child(2) {
+    margin-left: 1.5rem;
+    animation-delay: -2s;
+  }
+  .chips li:nth-child(3) {
+    margin-left: 0.5rem;
+    animation-delay: -4s;
+  }
+  @keyframes float {
+    to {
+      transform: translate3d(0, -6px, 0);
+    }
+  }
+
+  /* ---------- Odgovor ---------- */
+  .answer {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: var(--space-600);
+    padding: var(--space-600);
+    border: 1px solid var(--line-strong);
+    background:
+      radial-gradient(90% 120% at 0% 0%, rgba(255, 154, 31, 0.12), transparent 60%),
+      var(--bg-raised);
+  }
+  .answer h2 {
+    margin-bottom: var(--space-400);
+  }
+  .big-p {
+    font-size: var(--fs-300);
+    color: var(--text-800);
+  }
+  .facts {
+    margin: 0;
+    align-self: center;
+  }
+  .facts div {
+    display: grid;
+    gap: 0.25rem;
+    padding: var(--space-300) 0;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .facts div:first-child {
+    padding-top: 0;
+  }
+  .facts div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .facts dt {
+    font: 500 0.6875rem / 1 var(--ff-body);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .facts dd {
+    margin: 0;
+    font-size: var(--fs-200);
+    color: var(--text-900);
+  }
+
+  /* ---------- Tipovi kartona ---------- */
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-500);
+  }
+  .card {
+    position: relative;
+    display: grid;
+    gap: var(--space-300);
+    align-content: start;
+    padding: var(--space-600);
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, var(--bg-elevated), var(--bg-raised));
+    transition:
+      border-color 0.4s ease,
+      transform 0.6s var(--ease);
+  }
+  .card:hover {
+    border-color: var(--line-strong);
+    transform: translate3d(0, -4px, 0);
+  }
+  .section-svg {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    margin-bottom: var(--space-200);
+    overflow: hidden;
+  }
+  .section-svg .ln,
+  .section-svg .wv {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .section-svg .wv {
+    stroke: var(--amber);
+    animation: flow 2.4s linear infinite;
+  }
+  @keyframes flow {
+    to {
+      transform: translate3d(20px, 0, 0);
+    }
+  }
+  .table-wrap {
+    margin-top: var(--space-500);
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+  }
+  table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: var(--fs-200);
+  }
+  caption {
+    padding: var(--space-300) var(--space-400);
+    text-align: left;
+    font: 500 0.75rem / 1 var(--ff-body);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-600);
+  }
+  th,
+  td {
+    padding: var(--space-300) var(--space-400);
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px dashed var(--line-strong);
+  }
+  thead th {
+    font: 500 0.75rem / 1 var(--ff-body);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  tbody th {
+    color: var(--gold);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ---------- Galerija: bela pozadina slika se stapa u "papir" ---------- */
+
+  /* ---------- Primena ---------- */
+  .uses {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-500);
+  }
+  .use {
+    position: relative;
+    display: grid;
+    gap: var(--space-200);
+    padding: var(--space-500) 0 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .use::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 3.5rem;
+    height: 2px;
+    background: var(--gradient-brand);
+    transition: width 0.7s var(--ease);
+  }
+  .use:hover::before {
+    width: 100%;
+  }
+  .use-n {
+    font: 400 var(--fs-500) / 1 var(--ff-heading);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--amber);
+  }
+
+  /* ---------- How-to ---------- */
+  .howto {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: h;
+  }
+  .howto li {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    padding: var(--space-500) 0 var(--space-500) clamp(3.5rem, 8vw, 5.5rem);
+    border-top: 1px dashed var(--line-strong);
+    counter-increment: h;
+  }
+  .howto li:last-child {
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .howto li::before {
+    content: counter(h);
+    position: absolute;
+    left: 0;
+    top: var(--space-500);
+    font: 400 var(--fs-600) / 1 var(--ff-heading);
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .howto p {
+    max-width: 52rem;
+  }
+
+  /* ---------- Zašto mi ---------- */
+  .why {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-400);
+  }
+  .why article {
+    display: grid;
+    gap: var(--space-200);
+    align-content: start;
+    padding: var(--space-500);
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, var(--bg-elevated), var(--bg-raised));
+    transition: border-color 0.4s ease;
+  }
+  .why article:hover {
+    border-color: var(--line-strong);
+  }
+  .related {
+    margin-top: var(--space-500);
+    font-size: var(--fs-200);
+  }
+  .related a {
+    color: var(--gold);
+    border-bottom: 1px solid var(--line-strong);
+    transition: border-color 0.3s ease;
+  }
+  .related a:hover {
+    border-color: var(--gold);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-400);
+    margin: var(--space-700) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    position: relative;
+    display: grid;
+    gap: var(--space-200);
+    align-content: start;
+    padding-top: var(--space-500);
+  }
+  .steps li::before {
+    /* "crease" linija između koraka */
+    content: '';
+    position: absolute;
+    top: 1.25rem;
+    left: 3.25rem;
+    right: 0;
+    border-top: 1px dashed var(--line-strong);
+  }
+  .steps li:last-child::before {
+    display: none;
+  }
+  .step-n {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font: 600 var(--fs-200) / 1 var(--ff-heading);
+    color: #000;
+    background: var(--gradient-brand);
+    clip-path: polygon(0 0, 70% 0, 100% 30%, 100% 100%, 0 100%);
+  }
+  .steps h3 {
+    margin-top: var(--space-400);
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq {
+    border-top: 1px dashed var(--line-strong);
+  }
+  details {
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  summary {
+    position: relative;
+    padding: var(--space-400) 3rem var(--space-400) 0;
+    font: 500 var(--fs-300) / 1.4 var(--ff-body);
+    color: var(--text-900);
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.3s ease;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    color: var(--gold);
+  }
+  summary::before,
+  summary::after {
+    content: '';
+    position: absolute;
+    right: 0.4rem;
+    top: 50%;
+    width: 14px;
+    height: 2px;
+    background: var(--gradient-brand);
+    transition: transform 0.5s var(--ease);
+  }
+  summary::after {
+    transform: rotate(90deg);
+  }
+  details[open] summary::after {
+    transform: rotate(0);
+  }
+  details[open] summary {
+    color: var(--gold);
+  }
+  details p {
+    max-width: 46rem;
+    padding-bottom: var(--space-400);
+    animation: fade 0.6s var(--ease) both;
+  }
+  summary:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* ---------- Završni CTA ---------- */
+  .final {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    justify-items: start;
+    gap: var(--space-400);
+    padding: var(--space-700) var(--space-600);
+    border: 1px solid var(--line-strong);
+    background:
+      radial-gradient(70% 140% at 100% 100%, rgba(255, 106, 20, 0.35), transparent 70%),
+      radial-gradient(50% 100% at 0% 0%, rgba(255, 196, 80, 0.14), transparent 70%),
+      var(--bg-raised);
+  }
+  .final::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: repeating-linear-gradient(90deg, rgba(255, 190, 100, 0.03) 0 2px, transparent 2px 9px);
+  }
+  .final p {
+    max-width: 38rem;
+    font-size: var(--fs-300);
+  }
+
+  /* ---------- Skrol-vođeno otkrivanje ---------- */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 32px, 0);
+      }
+    }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    .why,
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+    .steps li::before {
+      display: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .hero-grid,
+    .answer,
+    .two {
+      grid-template-columns: 1fr;
+    }
+    .chips {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: var(--space-400);
+    }
+    .chips li,
+    .chips li:nth-child(n) {
+      margin-left: 0;
+      animation: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .uses,
+    .why,
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .answer,
+    .card,
+    .final {
+      padding: var(--space-500) var(--space-400);
+    }
+    .cta .btn {
+      flex: 1 1 100%;
+      text-align: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* ---------- Samo za ovu stranu ---------- */
+  .why.six {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .answer .big-p + .big-p {
+    margin-top: var(--space-300);
+    font-size: var(--fs-200);
+    color: var(--text-700);
+  }
+  /* "drvene žice": fine vertikalne linije kao godovi na panelu */
+  .answer {
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 190, 100, 0.025) 0 1px, transparent 1px 11px),
+      radial-gradient(90% 120% at 0% 0%, rgba(255, 154, 31, 0.12), transparent 60%),
+      var(--bg-raised);
+  }
+
+  /* Putanja alata u pozadini hero sekcije */
+  .path-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.55;
+  }
+  .path-bg path {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 9;
+    animation: cnc-dash-bg 2.2s linear infinite;
+  }
+
+  /* Talasasti karton u preseku: liner, talas, liner */
+  .flute {
+    height: 18px;
+    margin-top: var(--section-spacing-md);
+    border-block: 1px solid var(--line-strong);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cpath d='M0 8Q7 -2 14 8T28 8' fill='none' stroke='%23ff9a1f' stroke-opacity='.55' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x center / 28px 16px;
+  }
+  .hero + .flute {
+    margin-top: 0;
+  }
+
+  /* SVG ikonice (ubacuju se preko set:html, pa su selektori global) */
+  .section-svg :global(.ln),
+  .vac-svg .ln {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .section-svg :global(.dash),
+  .vac-svg .dash {
+    fill: none;
+    stroke: var(--amber);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 5 6;
+    animation: cnc-dash 1.4s linear infinite;
+  }
+  .vac-svg .tick {
+    fill: none;
+    stroke: var(--ember);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .section-svg :global(.bit) {
+    fill: var(--ember);
+    offset-rotate: 0deg;
+    animation: cnc-travel 5s linear infinite;
+  }
+  .section-svg :global(.ly) {
+    fill: var(--bg-elevated);
+    stroke: var(--gold);
+    stroke-width: 2;
+    animation: cnc-lift 3s ease-in-out infinite;
+  }
+  .section-svg :global(.hole) {
+    fill: none;
+    stroke: var(--amber);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cnc-pulse 2.4s ease-in-out infinite;
+  }
+
+  .after {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-500);
+    margin-top: var(--space-500);
+  }
+  @media (max-width: 900px) {
+    .after {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Alati za vakumiranje */
+  .vac {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-600);
+    align-items: start;
+  }
+  .vac-copy {
+    display: grid;
+    gap: var(--space-300);
+  }
+  .vac-copy .eyebrow {
+    margin: 0;
+  }
+  .vac-svg {
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+  .mini {
+    display: grid;
+    gap: var(--space-300);
+    margin: var(--space-200) 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: m;
+  }
+  .mini li {
+    position: relative;
+    display: grid;
+    gap: 0.15rem;
+    padding: 0 0 0 2.4rem;
+    counter-increment: m;
+    font-size: var(--fs-200);
+  }
+  .mini li::before {
+    content: counter(m);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font: 400 var(--fs-400) / 1 var(--ff-heading);
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (max-width: 1024px) {
+    .why.six {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .why.six {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

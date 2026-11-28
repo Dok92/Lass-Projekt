@@ -1,0 +1,1736 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import hero from '../assets/gallery/ploce/kartonske-ploce-hero.webp';
+import p1 from '../assets/gallery/ploce/kartonske-ploce-1.webp';
+import p2 from '../assets/gallery/ploce/kartonske-ploce-2.webp';
+import p3 from '../assets/gallery/ploce/kartonske-ploce-3.webp';
+import p4 from '../assets/gallery/ploce/kartonske-ploce-4.webp';
+import p5 from '../assets/gallery/ploce/kartonske-ploce-5.webp';
+import p6 from '../assets/gallery/ploce/kartonske-ploce-6.webp';
+
+/* Ažuriraj datum kad menjaš sadržaj strane (prikazuje se čitaocima) */
+const updated = { iso: '2026-11-27', label: '27. novembar 2026.' };
+
+const base = Astro.site ?? Astro.url.origin;
+const canonical = new URL(Astro.url.pathname, base).href;
+const home = new URL('/', base).href;
+
+const title = 'Kartonske ploče po meri, troslojni i petoslojni karton | Lass Projekt';
+const description =
+  'Kartonske ploče po meri od troslojnog i petoslojnog valovitog kartona: talasi E, B, C, EB i BC, ploče do 2.500 × 3.600 mm, kontrola ECT, Cobb i BST. Isporuka širom Srbije.';
+
+/* ---------- Sadržaj ---------- */
+const facts = [
+  ['Proizvod', 'Kartonske ploče po meri'],
+  ['Struktura', 'Troslojni i petoslojni valoviti karton'],
+  ['Talasi', 'E, B, C (troslojni); EB, BC (petoslojni)'],
+  ['Ravni papiri', 'Kraftliner i testliner, 125–200 g/m²'],
+  ['Fluting papir', '100–150 g/m²'],
+  ['Najveći format', '2.500 × 3.600 mm'],
+  ['Tolerancija sečenja', '±2 mm'],
+  ['Kupci', 'Proizvođači ambalaže, industrija, distributeri'],
+];
+
+/* ---------- Šematski preseci kartona (generisani) ---------- */
+const X0 = 10;
+const X1 = 230;
+const LINER = 6;
+function wave(x0, x1, yTop, yBot, pitch) {
+  const a = (yBot - yTop) / 2;
+  const mid = (yTop + yBot) / 2;
+  let d = '';
+  for (let x = x0; x <= x1 + 0.01; x += 2) {
+    const y = mid - a * Math.cos((2 * Math.PI * (x - x0)) / pitch);
+    d += `${d ? 'L' : 'M'}${x} ${y.toFixed(2)}`;
+  }
+  return d;
+}
+/* sloj: ['liner'] ili ['flute', visina, broj perioda] */
+function section(seq, vbH = 110) {
+  const total = seq.reduce((s, l) => s + (l[0] === 'liner' ? LINER : l[1]), 0);
+  let y = (vbH - total) / 2;
+  return seq.map((l) => {
+    if (l[0] === 'liner') {
+      const o = { type: 'liner', y };
+      y += LINER;
+      return o;
+    }
+    const o = { type: 'flute', y, d: wave(X0, X1, y, y + l[1], (X1 - X0) / l[2]), h: l[1] };
+    y += l[1];
+    return o;
+  });
+}
+const ply3 = section([['liner'], ['flute', 22, 11], ['liner']]);
+const ply5 = section([['liner'], ['flute', 22, 11], ['liner'], ['flute', 30, 8], ['liner']]);
+
+const plies = [
+  {
+    key: 'ply3',
+    t: 'Troslojni valoviti karton',
+    tag: '2 ravna sloja + 1 talasasti',
+    layers: ply3,
+    p: 'Dva ravna papirna sloja i jedan talasasti sloj između njih. Koristi se za transportne kutije, zaštitne umetke, pregrade i ambalažu za proizvode srednje mase. Nudimo talase E, B i C.',
+  },
+  {
+    key: 'ply5',
+    t: 'Petoslojni valoviti karton',
+    tag: '3 ravna sloja + 2 talasasta',
+    layers: ply5,
+    p: 'Tri ravna papirna sloja i dva talasasta sloja. Kombinovanjem različitih profila dobija se ploča veće ukupne debljine i čvrstoće. Izrađujemo konstrukcije EB i BC.',
+  },
+];
+
+/* mali profili talasa E, B, C - šematski, u istoj razmeri */
+function profile(h, pitch) {
+  const yTop = 12;
+  const yBot = yTop + h;
+  return { d: wave(4, 116, yTop, yBot, pitch), top: yTop - LINER + 1, bot: yBot - 1, h };
+}
+const profiles = [
+  { k: 'E', t: 'Tanji profil', ...profile(11, 24) },
+  { k: 'B', t: 'Univerzalan profil', ...profile(20, 45) },
+  { k: 'C', t: 'Deblji profil', ...profile(26, 56) },
+];
+
+const flutes = [
+  ['E', 'Troslojni', 'Tanji profil', 'Manje kutije, lakša ambalaža i elementi kod kojih je važna uredna površina za štampu.'],
+  ['B', 'Troslojni', 'Univerzalan', 'Transportna ambalaža, pregrade i štancani elementi.'],
+  ['C', 'Troslojni', 'Deblji profil', 'Standardne transportne kutije i pakovanje kod kog je potrebna veća otpornost na slaganje.'],
+  ['EB', 'Petoslojni', 'Tanji i grublji talas', 'Ambalaža kojoj je potrebna veća ukupna debljina i čvrstoća nego kod troslojnih ploča.'],
+  ['BC', 'Petoslojni', 'Kombinacija B i C', 'Zahtevnija transportna ambalaža, teži proizvodi i slaganje robe na palete.'],
+];
+
+const papers = [
+  ['Kraftliner', 'Za ravne slojeve kada je potrebna čvršća površina i bolja otpornost u zahtevnijim uslovima.'],
+  ['Testliner', 'Za ravne slojeve kada se traže ekonomičnije konstrukcije. Omogućava veći izbor kombinacija.'],
+  ['Fluting papir', 'Od njega se formira talas. Talas razdvaja ravne slojeve i daje ploči krutost.'],
+];
+
+const gsm = [
+  { label: 'Ravni papiri (kraftliner, testliner)', from: 125, to: 200 },
+  { label: 'Fluting papir', from: 100, to: 150 },
+];
+const ticks = [0, 50, 100, 150, 200];
+
+const gallery = [
+  { img: p1, alt: 'Kartonske ploče po meri od valovitog kartona - primer 1' },
+  { img: p2, alt: 'Troslojne i petoslojne kartonske ploče - primer 2' },
+  { img: p3, alt: 'Kartonske ploče za proizvodnju ambalaže - primer 3' },
+  { img: p4, alt: 'Valoviti karton u pločama za zaštitu i transport - primer 4' },
+  { img: p5, alt: 'Kartonske ploče iz proizvodnje Lass Projekt - primer 5' },
+  { img: p6, alt: 'Gotove kartonske ploče spremne za isporuku - primer 6' },
+];
+
+const flow = [
+  ['Rolne papira', 'Rolne se postavljaju na proizvodnu liniju.', ''],
+  ['Talasanje', 'Fluting papir prolazi kroz profilisane valjke koji formiraju talase.', 'Single Facer'],
+  ['Lepljenje', 'Skrobni lepak se nanosi na vrhove talasa. Nanošenje se kontroliše.', 'Kontrola lepka'],
+  ['Spajanje slojeva', 'Ravni sloj se spaja sa talasastim papirom, pa se dodaju ostali slojevi, zavisno od toga da li se izrađuje troslojni ili petoslojni karton.', 'Double Backer'],
+  ['Stabilizacija spoja', 'Grejna sekcija učvršćuje spoj. Kontrolišu se temperatura, vlažnost i zatezanje papirnih traka, da ploče ostanu ravne, bez izraženog uvijanja.', 'Grejna sekcija'],
+  ['Sečenje i slaganje', 'Traka se seče po dužini i širini, pa poprečnim nožem na zadatu dužinu. Ploče se automatski slažu u pakete.', 'Slitter-Scorer'],
+];
+
+const stats = [
+  ['2.500', 'mm', 'najveća širina ploče'],
+  ['3.600', 'mm', 'najveća dužina ploče'],
+  ['±2', 'mm', 'tolerancija sečenja'],
+];
+
+const tests = [
+  ['ECT (Edge Crush Test)', 'Otpornost kartona na pritisak sa ivice. Pokazuje čvrstoću ploče i transportne ambalaže.'],
+  ['Cobb test', 'Količina vode koju papir ili karton upije u zadatim uslovima.'],
+  ['BST (Bursting Strength Test)', 'Otpornost na proboj, odnosno pucanje usled pritiska.'],
+  ['Ispitivanje lepljenja slojeva', 'Kvalitet veze između ravnih i talasastih papira.'],
+];
+
+const uses = [
+  { t: 'Proizvodnja kartonskih kutija', p: 'Ploče za dalju preradu, štampu, štancovanje i formiranje transportne ambalaže.' },
+  { t: 'Zaštita proizvoda', p: 'Ravne ploče za oblaganje, umotavanje i odvajanje robe u transportnoj ambalaži.' },
+  { t: 'Paletiranje i skladištenje', p: 'Podložne ploče između slojeva proizvoda, razdvajanje robe i zaštita od oštećenja.' },
+  { t: 'Industrijsko pakovanje', p: 'Zaštitne pregrade, umeci, razdelnici i elementi za stabilizaciju proizvoda.' },
+  { t: 'Dalja prerada', p: 'Materijal za izradu štancanih delova, separatora i drugih kartonskih elemenata.' },
+];
+
+const howTo = [
+  ['Proizvod i masa', 'Navedite šta pakujete i koliko proizvod teži. Od mase zavisi izbor broja slojeva i profila talasa.'],
+  ['Dimenzije', 'Dimenzije proizvoda i željeni format ploče, u milimetrima.'],
+  ['Slaganje i skladištenje', 'Koliko se redova robe slaže i u kakvim uslovima se skladišti.'],
+  ['Vaše mašine', 'Ako ploče prerađujete sami, navedite mašine za štampu, sečenje, štancovanje ili formiranje kutija, da format bude kompatibilan.'],
+  ['Struktura i količina', 'Broj slojeva, profil talasa, vrsta papira i okvirna količina. Ako strukturu niste odredili, opišite kako se gotova ambalaža koristi.'],
+];
+
+const why = [
+  ['Kombinacije profila talasa', 'E, B i C kod troslojnog, EB i BC kod petoslojnog kartona, u jednoj ponudi.'],
+  ['Gramatura po sloju', 'Ravni papiri od 125 do 200 g/m², fluting od 100 do 150 g/m². Svaki sloj se bira posebno.'],
+  ['Format do 2.500 × 3.600 mm', 'Standardni formati ili dimenzije prilagođene radnoj širini vaših mašina.'],
+  ['Kontrola ravnosti i čvrstoće', 'ECT, Cobb, BST i ispitivanje lepljenja slojeva, uz kontrolu dimenzija i debljine.'],
+  ['Konstrukcija po zadatku', 'Umesto jedne univerzalne ploče, dobijate konstrukciju odabranu prema vašoj nameni.'],
+  ['Sve na jednom mestu', 'Uz kartonske ploče radimo kartonske kutije po meri, alate za štancanje, prosecanje i kaširanje.'],
+];
+
+const steps = [
+  ['Pošaljete zahtev', 'Dimenzije, broj slojeva, profil talasa i količina.'],
+  ['Proveravamo konstrukciju', 'Papir, gramatura i talas, prema nameni ploče.'],
+  ['Proizvodnja i kontrola', 'Izrada ploča, provera ravnosti i čvrstoće.'],
+  ['Isporuka širom Srbije', 'Rok i način isporuke dogovaramo unapred.'],
+];
+
+const faq = [
+  { q: 'Šta su kartonske ploče?', a: 'Kartonske ploče su ravni listovi valovitog kartona zadatog formata. Koriste se kao materijal za izradu ambalaže ili kao gotovi zaštitni elementi. Sastoje se od ravnih papirnih slojeva i talasastog sloja između njih.' },
+  { q: 'Koja je razlika između troslojnog i petoslojnog kartona?', a: 'Troslojni karton ima dva ravna i jedan talasasti sloj. Petoslojni ima tri ravna i dva talasasta sloja, pa je deblji i čvršći. Broj slojeva i raspored talasa utiču na nosivost i otpornost na pritisak.' },
+  { q: 'Koji talas da izaberem: E, B ili C?', a: 'E je tanji profil za manje kutije i lakšu ambalažu sa uređenom površinom za štampu. B je univerzalan za transportnu ambalažu, pregrade i štancane elemente. C je deblji i koristi se za standardne transportne kutije kod kojih je važna otpornost na slaganje.' },
+  { q: 'Šta znače oznake EB i BC?', a: 'To su petoslojne konstrukcije sa dva različita talasa. EB kombinuje tanji i grublji talas. BC je namenjen zahtevnijoj transportnoj ambalaži, težim proizvodima i slaganju robe na palete.' },
+  { q: 'Koje gramature papira nudite?', a: 'Ravni papiri (kraftliner i testliner) imaju gramaturu od 125 do 200 g/m², a fluting papir od 100 do 150 g/m². Gramatura se određuje za svaki sloj posebno.' },
+  { q: 'Koje su najveće dimenzije kartonskih ploča?', a: 'Izrađujemo ploče širine do 2.500 mm i dužine do 3.600 mm, uz toleranciju sečenja od ±2 mm. Mogu se naručiti standardni formati ili dimenzije prilagođene radnoj širini vaših mašina.' },
+  { q: 'Šta je ECT i zašto je važan?', a: 'ECT (Edge Crush Test) meri otpornost kartona na pritisak sa ivice. Važan je za procenu čvrstoće ploče i transportne ambalaže. Za posebne zahteve može se definisati ciljna ECT vrednost.' },
+  { q: 'Koji podaci su mi potrebni za ponudu?', a: 'Dimenzije ploče, broj slojeva, profil talasa i okvirna količina. Ako struktura nije određena, navedite šta pakujete, masu i dimenzije proizvoda, način slaganja i uslove skladištenja, pa predlažemo odgovarajuću kombinaciju.' },
+  { q: 'Da li radite i kartonske kutije po meri?', a: 'Da. Pored kartonskih ploča izrađujemo kartonske kutije po meri, alate za štancanje, prosecanje na štancni, kaširanje kartona i papira i CNC obradu.' },
+  { q: 'Da li isporučujete širom Srbije?', a: 'Da. Dostupni smo kupcima na celoj teritoriji Srbije. Rok i način isporuke dogovaramo unapred.' },
+];
+
+/* ---------- Strukturirani podaci (FAQ se renderuje iz istog niza) ---------- */
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Početna', item: home },
+      { '@type': 'ListItem', position: 2, name: 'Kartonske ploče po meri', item: canonical },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Kartonske ploče po meri, troslojni i petoslojni valoviti karton',
+    serviceType: 'Proizvodnja kartonskih ploča',
+    description,
+    url: canonical,
+    areaServed: { '@type': 'Country', name: 'Srbija' },
+    provider: { '@type': 'Organization', name: 'Lass Projekt', url: home },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Layout title={title} metaDescription={description} ogTitle='Kartonske ploče po meri - Lass Projekt' canonical={canonical}>
+  <script type='application/ld+json' set:html={JSON.stringify(ld)} is:inline />
+
+  <!-- ================= HERO ================= -->
+  <section class='hero' aria-labelledby='ploce-title'>
+    <div class='hero-bg' aria-hidden='true'>
+      <i class='orb orb-a'></i>
+      <i class='orb orb-b'></i>
+      <div class='flutes'></div>
+    </div>
+
+    <div class='wrap hero-grid'>
+      <div class='hero-copy'>
+        <h1 id='ploce-title' class='tk-title'>
+          <span class='l1'>Kartonske ploče </span>
+          <span class='l2'>po meri</span>
+        </h1>
+        <p class='lead'>
+          Proizvodimo kartonske ploče od troslojnog i petoslojnog valovitog kartona za proizvođače ambalaže,
+          industriju, distributere i sve kojima je potrebna zaštita i transport robe. Debljinu, profil talasa, vrstu
+          papira i format određujete vi.
+        </p>
+        <div class='cta'>
+          <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
+          <a class='btn btn-ghost' href='#vrste'>Vrste ploča</a>
+        </div>
+      </div>
+
+      <div class='visual'>
+        <div class='frame'>
+          <div class='frame-in'>
+            <Image
+              src={hero}
+              alt='Kartonske ploče po meri od valovitog kartona - Lass Projekt'
+              widths={[480, 720, 960, 1200]}
+              sizes='(max-width: 900px) 100vw, 46vw'
+              format='webp'
+              quality={78}
+              loading='eager'
+              fetchpriority='high'
+              decoding='async'
+            />
+          </div>
+        </div>
+        <ul class='chips' aria-label='Ključne osobine'>
+          <li>Troslojni i petoslojni karton</li>
+          <li>Talasi E, B, C, EB, BC</li>
+          <li>Do 2.500 × 3.600 mm</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- <div class='flute' aria-hidden='true'></div> -->
+
+  <!-- ================= ODGOVOR (AI snippet) ================= -->
+  <section class='sec' aria-labelledby='sta-je'>
+    <div class='wrap'>
+      <div class='answer reveal'>
+        <div>
+          <span class='eyebrow'>Ukratko</span>
+          <h2 id='sta-je'>Šta su kartonske ploče?</h2>
+          <p class='big-p'>
+            Kartonske ploče su <strong>ravni listovi valovitog kartona zadatog formata</strong>, namenjeni daljoj
+            preradi ili direktnoj zaštiti robe. Čine ih ravni papirni slojevi i talasasti sloj između njih. Lass
+            Projekt izrađuje kartonske ploče po meri: troslojne i petoslojne, u različitim dimenzijama, gramaturama i
+            profilima talasa, prema opterećenju i načinu dalje prerade.
+          </p>
+          <p class='big-p'>
+            Struktura se bira prema proizvodu koji se pakuje: njegovoj masi, dimenzijama, načinu slaganja i uslovima
+            skladištenja. Zato umesto jedne ploče za sve primene dobijate konstrukciju za vaš zadatak.
+          </p>
+        </div>
+        <dl class='facts'>
+          {facts.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TROSLOJNI / PETOSLOJNI ================= -->
+  <section class='sec' id='vrste' aria-labelledby='vrste-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Konstrukcija</span>
+        <h2 id='vrste-title'>Troslojne i petoslojne kartonske ploče</h2>
+        <p>
+          Razlika nije samo u debljini. Broj slojeva i raspored talasa utiču na nosivost, otpornost na pritisak i
+          ponašanje kartona tokom transporta i skladištenja.
+        </p>
+      </header>
+
+      <div class='two'>
+        {plies.map((p) => (
+          <article class={`card ply reveal ${p.key}`}>
+            <svg class='ply-svg' viewBox='0 0 240 110' role='img' aria-label={`Šematski presek: ${p.t}`}>
+              {p.layers.map((l, i) =>
+                l.type === 'liner' ? (
+                  <rect class={`layer liner l${i}`} x={X0} y={l.y} width={X1 - X0} height={LINER} rx='1.5' />
+                ) : (
+                  <path class={`layer wv l${i}`} d={l.d} />
+                )
+              )}
+            </svg>
+            <span class='ply-tag'>{p.tag}</span>
+            <h3>{p.t}</h3>
+            <p>{p.p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TALASI ================= -->
+  <section class='sec' aria-labelledby='talasi-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Profili talasa</span>
+        <h2 id='talasi-title'>Talasi E, B, C, EB i BC: koji izabrati</h2>
+        <p>
+          Profil talasa određuje debljinu, krutost i površinu ploče. Troslojni karton nudimo u talasima E, B i C, a
+          petoslojni u konstrukcijama EB i BC.
+        </p>
+      </header>
+
+      <ul class='profiles reveal' aria-label='Šematski prikaz profila talasa E, B i C'>
+        {profiles.map((p) => (
+          <li>
+            <svg viewBox='0 0 120 52' aria-hidden='true'>
+              <rect class='liner' x='4' y={p.top} width='112' height={LINER} rx='1.5' />
+              <path class='wv' d={p.d} />
+              <rect class='liner' x='4' y={p.bot} width='112' height={LINER} rx='1.5' />
+            </svg>
+            <strong>{p.k} talas</strong>
+            <span>{p.t}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class='table-wrap reveal'>
+        <table>
+          <caption>Profili talasa kod kartonskih ploča</caption>
+          <thead>
+            <tr><th scope='col'>Talas</th><th scope='col'>Karton</th><th scope='col'>Profil</th><th scope='col'>Primena</th></tr>
+          </thead>
+          <tbody>
+            {flutes.map(([a, b, c, d]) => (
+              <tr><th scope='row'>{a}</th><td>{b}</td><td>{c}</td><td>{d}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAPIR I GRAMATURA ================= -->
+  <section class='sec' aria-labelledby='papir-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Papir i gramatura</span>
+        <h2 id='papir-title'>Izbor papira, gramature i strukture</h2>
+        <p>
+          Čvrstoća kartonske ploče ne zavisi samo od broja slojeva. Važni su kvalitet papira, njegova gramatura i
+          raspored slojeva u konstrukciji.
+        </p>
+      </header>
+
+      <div class='why six papers'>
+        {papers.map(([t, d]) => (
+          <article class='reveal'>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class='gsm reveal'>
+        <h3>Raspon gramatura, g/m²</h3>
+        {gsm.map((g) => (
+          <div class='gsm-row'>
+            <span class='gsm-label'>{g.label}</span>
+            <div class='gsm-track' role='img' aria-label={`${g.label}: od ${g.from} do ${g.to} g/m²`}>
+              <i style={`left:${(g.from / 200) * 100}%;width:${((g.to - g.from) / 200) * 100}%`}></i>
+              <b style={`left:${(g.from / 200) * 100}%`}>{g.from}</b>
+              <b class='to' style={`left:${(g.to / 200) * 100}%`}>{g.to}</b>
+            </div>
+          </div>
+        ))}
+        <div class='gsm-axis' aria-hidden='true'>
+          {ticks.map((t) => (<span>{t}</span>))}
+        </div>
+        <p class='gsm-note'>
+          Gramatura se određuje za svaki papirni sloj posebno. Tako se struktura prilagođava masi proizvoda,
+          dimenzijama ambalaže, uslovima skladištenja i potrebnoj otpornosti na pritisak. Primeri su troslojna ploča sa
+          spoljnim kraftlinerom od 175 g/m² i petoslojna BC ploča sa ojačanim spoljnim i srednjim slojem.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALERIJA ================= -->
+  <section class='sec' aria-labelledby='gal-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Primeri</span>
+        <h2 id='gal-title'>Kartonske ploče iz naše proizvodnje</h2>
+        <p>Troslojne i petoslojne ploče od valovitog kartona, izrađene prema zahtevima naših kupaca.</p>
+      </header>
+
+      <div class='gallery'>
+        {gallery.map((g, i) => (
+          <figure class='tile reveal'>
+            <Image
+              src={g.img}
+              alt={g.alt}
+              widths={[320, 480, 720, 960]}
+              sizes='(max-width: 700px) 50vw, 33vw'
+              format='webp'
+              quality={78}
+              loading='lazy'
+              decoding='async'
+            />
+            <span class='no' aria-hidden='true'>0{i + 1}</span>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class='flute' aria-hidden='true'></div>
+
+  <!-- ================= PROIZVODNJA ================= -->
+  <section class='sec' aria-labelledby='proizv-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Proizvodnja</span>
+        <h2 id='proizv-title'>Proizvodnja i formatiranje kartonskih ploča</h2>
+        <p>
+          Kartonske ploče izrađujemo na automatskoj liniji sa jedinicama Single Facer i Double Backer, sistemom za
+          kontrolu nanošenja lepka i grejnom sekcijom za stabilizaciju spoja.
+        </p>
+      </header>
+
+      <ol class='flow'>
+        {flow.map(([t, d, m], i) => (
+          <li class='reveal'>
+            <span class='flow-n' aria-hidden='true'>0{i + 1}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+            {m && <span class='flow-m'>{m}</span>}
+          </li>
+        ))}
+      </ol>
+
+      <div class='stats reveal'>
+        {stats.map(([n, u, l]) => (
+          <div>
+            <strong>{n}<small>{u}</small></strong>
+            <span>{l}</span>
+          </div>
+        ))}
+      </div>
+      <p class='after-p reveal'>
+        Možete naručiti standardne formate ili dimenzije prilagođene radnoj širini mašina na kojima prerađujete
+        kartonske ploče.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= KONTROLA ================= -->
+  <section class='sec' aria-labelledby='kontrola-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Kontrola kvaliteta</span>
+        <h2 id='kontrola-title'>Kontrola ravnosti, debljine i čvrstoće</h2>
+        <p>
+          Ploča koja se uvija ili ima neujednačenu površinu otežava štampu, štancovanje, lepljenje i automatsko
+          uvlačenje materijala u mašinu. Zato je ravnost jedan od prvih parametara koje proveravamo.
+        </p>
+      </header>
+
+      <p class='lead-p reveal'>
+        Kontrola se sprovodi tokom proizvodnje i nakon sečenja. Proveravamo dimenzije, debljinu, izgled slojeva,
+        ravnost i čvrstoću spoja između papira. Mehanička svojstva proveravamo laboratorijskim ispitivanjima:
+      </p>
+
+      <div class='why four'>
+        {tests.map(([t, d]) => (
+          <article class='reveal'>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </article>
+        ))}
+      </div>
+      <p class='after-p reveal'>
+        Rezultati pokazuju da li proizvedena ploča odgovara zadatoj konstrukciji i nameni. Za posebne zahteve možete
+        definisati ciljnu ECT vrednost ili druge parametre koje materijal treba da ispuni.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= PRIMENA ================= -->
+  <section class='sec' aria-labelledby='primena-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Primena</span>
+        <h2 id='primena-title'>Kartonske ploče za proizvodnju, zaštitu i transport</h2>
+        <p>
+          Kartonske ploče su osnovni materijal za izradu ambalaže, ali i gotovi zaštitni elementi u različitim
+          industrijama.
+        </p>
+      </header>
+
+      <div class='uses'>
+        {uses.map((u, i) => (
+          <article class='use reveal'>
+            <span class='use-n' aria-hidden='true'>0{i + 1}</span>
+            <h3>{u.t}</h3>
+            <p>{u.p}</p>
+          </article>
+        ))}
+      </div>
+
+      <p class='after-p reveal'>
+        Kod robe koja se slaže u više redova važan je pravac pružanja talasa i način na koji se opterećenje prenosi
+        kroz ploču. Zato konstrukciju biramo prema dimenzijama proizvoda, načinu pakovanja i uslovima transporta, a ne
+        samo prema debljini.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= SAVET (HOW-TO) ================= -->
+  <section class='sec' aria-labelledby='savet-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Stručni savet</span>
+        <h2 id='savet-title'>Kako da definišete zahtev za kartonske ploče u 5 koraka</h2>
+        <p>
+          Savet proizvodnog tima Lass Projekt. Pre ponude razmatramo dimenzije, strukturu, vrstu papira i namenu.
+          Ažurirano: <time datetime={updated.iso}>{updated.label}</time>
+        </p>
+      </header>
+      <ol class='howto'>
+        {howTo.map(([t, d]) => (
+          <li class='reveal'>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= ZAŠTO MI ================= -->
+  <section class='sec' aria-labelledby='zasto-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Zašto Lass Projekt</span>
+        <h2 id='zasto-title'>Zašto naše kartonske ploče?</h2>
+        <p>
+          Kombinujemo više profila talasa, gramatura papira i dimenzija ploča, uz kontrolu ravnosti i mehaničkih
+          karakteristika.
+        </p>
+      </header>
+
+      <div class='why six'>
+        {why.map(([t, d]) => (
+          <article class='reveal'>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </article>
+        ))}
+      </div>
+
+      <ol class='steps'>
+        {steps.map(([t, d], i) => (
+          <li class='reveal'>
+            <span class='step-n' aria-hidden='true'>{i + 1}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class='sec' aria-labelledby='faq-title'>
+    <div class='wrap narrow'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Česta pitanja</span>
+        <h2 id='faq-title'>Pitanja o kartonskim pločama</h2>
+      </header>
+      <div class='faq'>
+        {faq.map((f) => (
+          <details name='faq' class='reveal'>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class='sec last' aria-labelledby='cta-title'>
+    <div class='wrap'>
+      <div class='final reveal'>
+        <h2 id='cta-title'>Zatražite ponudu za kartonske ploče</h2>
+        <p>
+          Pošaljite željene dimenzije, broj slojeva, profil talasa i okvirnu količinu. Ako strukturu još niste
+          odredili, navedite šta pakujete i kako se gotova ambalaža koristi. Na osnovu toga predlažemo materijal i
+          pripremamo ponudu.
+        </p>
+        <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .wrap {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: var(--x-pad);
+  }
+  .wrap.narrow {
+    max-width: 960px;
+  }
+  .sec {
+    padding-block: var(--section-spacing-lg) 0;
+  }
+  .sec.last {
+    padding-bottom: var(--section-spacing-lg);
+  }
+  strong {
+    color: var(--text-900);
+    font-weight: 600;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: var(--space-300);
+    font: 500 0.75rem / 1 var(--ff-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--gradient-brand);
+  }
+  .head {
+    display: grid;
+    gap: var(--space-300);
+    max-width: 52rem;
+    margin-bottom: var(--space-600);
+  }
+  .head .eyebrow {
+    margin: 0;
+  }
+  .head p {
+    font-size: var(--fs-300);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: calc(var(--header-h) + var(--space-600)) 0 var(--section-spacing-xl);
+    background: var(--bg);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    opacity: 0.06;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .orb-a {
+    width: 60vmax;
+    height: 60vmax;
+    right: -20vmax;
+    top: -10vmax;
+    background: radial-gradient(closest-side, rgba(255, 106, 20, 0.4), transparent);
+    animation: drift 16s ease-in-out infinite alternate;
+  }
+  .orb-b {
+    width: 50vmax;
+    height: 50vmax;
+    left: -22vmax;
+    bottom: -26vmax;
+    background: radial-gradient(closest-side, rgba(255, 196, 80, 0.15), transparent);
+    animation: drift 22s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes drift {
+    to {
+      transform: translate3d(-5vmax, -3vmax, 0) scale(1.1);
+    }
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: var(--space-700);
+    align-items: center;
+  }
+  .tk-title {
+    margin: 0 0 var(--space-400);
+    font-size: clamp(2.3rem, 5.4vw, 4.6rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    background: none;
+  }
+  .tk-title span {
+    display: block;
+    width: fit-content;
+    padding-bottom: 0.08em;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: rise 1.1s var(--ease) both;
+  }
+  .l1 {
+    background-image: linear-gradient(180deg, #ffffff 15%, #ffe2a8 95%);
+    animation-delay: 0.35s !important;
+  }
+  .l2 {
+    background-image: linear-gradient(180deg, #ffd27a 5%, #ff8a1a 55%, #ff5a14 100%);
+    animation-delay: 0.5s !important;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 40px, 0);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+  }
+  .lead {
+    max-width: 36rem;
+    font-size: var(--fs-300);
+    animation: fade 1s var(--ease) 0.9s both;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-400);
+    margin-top: var(--space-600);
+    animation: fade 1s var(--ease) 1.1s both;
+  }
+
+  /* Dugmad (kao u index.astro) */
+  .btn {
+    --tfold: 14px;
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    padding: 1.1rem 2.1rem;
+    font: 600 var(--fs-200) / 1 var(--ff-heading);
+    transition: --tfold 0.5s var(--ease);
+  }
+  .btn:focus-visible {
+    outline-offset: -6px;
+  }
+  .btn-primary {
+    color: #000;
+    background:
+      repeating-linear-gradient(90deg, rgba(70, 25, 0, 0.1) 0 2px, transparent 2px 7px),
+      var(--gradient-brand);
+    clip-path: polygon(0 0, calc(100% - var(--tfold)) 0, 100% var(--tfold), 100% 100%, 0 100%);
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--tfold);
+    height: var(--tfold);
+    background: linear-gradient(135deg, #fff0c9, #e8861a);
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+  }
+  .btn-primary:hover {
+    --tfold: 32px;
+  }
+  .btn-primary:active {
+    --tfold: 0px;
+    transition-duration: 0.12s;
+  }
+  .btn-primary:focus-visible {
+    outline-color: var(--bg);
+  }
+  .btn-ghost {
+    color: var(--text-header);
+    border: 1px dashed var(--line-strong);
+    transition: border-color 0.3s ease;
+  }
+  .btn-ghost::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(255, 190, 100, 0.22), rgba(255, 190, 100, 0.05));
+    transform-origin: 50% 0;
+    transform: perspective(420px) rotateX(-90deg);
+    transition: transform 0.65s var(--ease);
+  }
+  .btn-ghost:hover {
+    border-color: var(--gold);
+  }
+  .btn-ghost:hover::before {
+    transform: perspective(420px) rotateX(0);
+  }
+
+  /* Hero slika: okvir sa preklopljenim uglom + sjaj */
+  .visual {
+    position: relative;
+    animation: fade 1.2s var(--ease) 0.5s both;
+  }
+  .visual::before {
+    content: '';
+    position: absolute;
+    inset: 8% 4% -6%;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(255, 120, 30, 0.35), transparent);
+    filter: blur(30px);
+  }
+  .frame {
+    --cut: clamp(28px, 4vw, 48px);
+    padding: 1px;
+    background: linear-gradient(140deg, var(--gold), rgba(255, 154, 31, 0.25) 40%, var(--ember));
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  }
+  .frame-in {
+    position: relative;
+    background: var(--bg-raised);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  }
+  .frame-in::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 60%, rgba(5, 4, 3, 0.55));
+  }
+  .frame-in :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .chips {
+    position: absolute;
+    left: calc(var(--space-400) * -1);
+    bottom: var(--space-500);
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chips li {
+    width: fit-content;
+    padding: 0.55rem 0.9rem;
+    font: 500 0.75rem / 1 var(--ff-body);
+    letter-spacing: 0.04em;
+    color: var(--text-900);
+    border: 1px solid var(--line-strong);
+    background: rgba(12, 9, 6, 0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    animation: float 6s ease-in-out infinite alternate;
+  }
+  .chips li:nth-child(2) {
+    margin-left: 1.5rem;
+    animation-delay: -2s;
+  }
+  .chips li:nth-child(3) {
+    margin-left: 0.5rem;
+    animation-delay: -4s;
+  }
+  @keyframes float {
+    to {
+      transform: translate3d(0, -6px, 0);
+    }
+  }
+
+  /* ---------- Odgovor ---------- */
+  .answer {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: var(--space-600);
+    padding: var(--space-600);
+    border: 1px solid var(--line-strong);
+    background:
+      radial-gradient(90% 120% at 0% 0%, rgba(255, 154, 31, 0.12), transparent 60%),
+      var(--bg-raised);
+  }
+  .answer h2 {
+    margin-bottom: var(--space-400);
+  }
+  .big-p {
+    font-size: var(--fs-300);
+    color: var(--text-800);
+  }
+  .facts {
+    margin: 0;
+    align-self: center;
+  }
+  .facts div {
+    display: grid;
+    gap: 0.25rem;
+    padding: var(--space-300) 0;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .facts div:first-child {
+    padding-top: 0;
+  }
+  .facts div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .facts dt {
+    font: 500 0.6875rem / 1 var(--ff-body);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .facts dd {
+    margin: 0;
+    font-size: var(--fs-200);
+    color: var(--text-900);
+  }
+
+  /* ---------- Tipovi kartona ---------- */
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-500);
+  }
+  .card {
+    position: relative;
+    display: grid;
+    gap: var(--space-300);
+    align-content: start;
+    padding: var(--space-600);
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, var(--bg-elevated), var(--bg-raised));
+    transition:
+      border-color 0.4s ease,
+      transform 0.6s var(--ease);
+  }
+  .card:hover {
+    border-color: var(--line-strong);
+    transform: translate3d(0, -4px, 0);
+  }
+  .section-svg {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    margin-bottom: var(--space-200);
+    overflow: hidden;
+  }
+  .section-svg .ln,
+  .section-svg .wv {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .section-svg .wv {
+    stroke: var(--amber);
+    animation: flow 2.4s linear infinite;
+  }
+  @keyframes flow {
+    to {
+      transform: translate3d(20px, 0, 0);
+    }
+  }
+  .table-wrap {
+    margin-top: var(--space-500);
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+  }
+  table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: var(--fs-200);
+  }
+  caption {
+    padding: var(--space-300) var(--space-400);
+    text-align: left;
+    font: 500 0.75rem / 1 var(--ff-body);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-600);
+  }
+  th,
+  td {
+    padding: var(--space-300) var(--space-400);
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px dashed var(--line-strong);
+  }
+  thead th {
+    font: 500 0.75rem / 1 var(--ff-body);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  tbody th {
+    color: var(--gold);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .note {
+    margin-top: var(--space-300);
+    font-size: var(--fs-100);
+    color: var(--text-600);
+  }
+
+  /* ---------- Galerija: bela pozadina slika se stapa u "papir" ---------- */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-300);
+  }
+  .tile {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: linear-gradient(145deg, #fff9ee, #ffe6bd);
+    transition: transform 0.6s var(--ease);
+  }
+  .tile :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 6%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 0.8s var(--ease);
+  }
+  .tile:hover :global(img) {
+    transform: scale(1.05);
+  }
+  .tile .no {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.6rem;
+    font: 500 0.6875rem / 1 var(--ff-body);
+    letter-spacing: 0.18em;
+    color: #b25a00;
+  }
+  .tile::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, transparent 50%, var(--ember) 50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .tile:hover::after {
+    opacity: 1;
+  }
+
+  /* ---------- Primena ---------- */
+  .uses {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-500);
+  }
+  .use {
+    position: relative;
+    display: grid;
+    gap: var(--space-200);
+    padding: var(--space-500) 0 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .use::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 3.5rem;
+    height: 2px;
+    background: var(--gradient-brand);
+    transition: width 0.7s var(--ease);
+  }
+  .use:hover::before {
+    width: 100%;
+  }
+  .use-n {
+    font: 400 var(--fs-500) / 1 var(--ff-heading);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--amber);
+  }
+
+  /* ---------- How-to ---------- */
+  .howto {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: h;
+  }
+  .howto li {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    padding: var(--space-500) 0 var(--space-500) clamp(3.5rem, 8vw, 5.5rem);
+    border-top: 1px dashed var(--line-strong);
+    counter-increment: h;
+  }
+  .howto li:last-child {
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .howto li::before {
+    content: counter(h);
+    position: absolute;
+    left: 0;
+    top: var(--space-500);
+    font: 400 var(--fs-600) / 1 var(--ff-heading);
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .howto p {
+    max-width: 52rem;
+  }
+
+  /* ---------- Zašto mi ---------- */
+  .why {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-400);
+  }
+  .why article {
+    display: grid;
+    gap: var(--space-200);
+    align-content: start;
+    padding: var(--space-500);
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, var(--bg-elevated), var(--bg-raised));
+    transition: border-color 0.4s ease;
+  }
+  .why article:hover {
+    border-color: var(--line-strong);
+  }
+  .related {
+    margin-top: var(--space-500);
+    font-size: var(--fs-200);
+  }
+  .related a {
+    color: var(--gold);
+    border-bottom: 1px solid var(--line-strong);
+    transition: border-color 0.3s ease;
+  }
+  .related a:hover {
+    border-color: var(--gold);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-400);
+    margin: var(--space-700) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    position: relative;
+    display: grid;
+    gap: var(--space-200);
+    align-content: start;
+    padding-top: var(--space-500);
+  }
+  .steps li::before {
+    /* "crease" linija između koraka */
+    content: '';
+    position: absolute;
+    top: 1.25rem;
+    left: 3.25rem;
+    right: 0;
+    border-top: 1px dashed var(--line-strong);
+  }
+  .steps li:last-child::before {
+    display: none;
+  }
+  .step-n {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font: 600 var(--fs-200) / 1 var(--ff-heading);
+    color: #000;
+    background: var(--gradient-brand);
+    clip-path: polygon(0 0, 70% 0, 100% 30%, 100% 100%, 0 100%);
+  }
+  .steps h3 {
+    margin-top: var(--space-400);
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq {
+    border-top: 1px dashed var(--line-strong);
+  }
+  details {
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  summary {
+    position: relative;
+    padding: var(--space-400) 3rem var(--space-400) 0;
+    font: 500 var(--fs-300) / 1.4 var(--ff-body);
+    color: var(--text-900);
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.3s ease;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    color: var(--gold);
+  }
+  summary::before,
+  summary::after {
+    content: '';
+    position: absolute;
+    right: 0.4rem;
+    top: 50%;
+    width: 14px;
+    height: 2px;
+    background: var(--gradient-brand);
+    transition: transform 0.5s var(--ease);
+  }
+  summary::after {
+    transform: rotate(90deg);
+  }
+  details[open] summary::after {
+    transform: rotate(0);
+  }
+  details[open] summary {
+    color: var(--gold);
+  }
+  details p {
+    max-width: 46rem;
+    padding-bottom: var(--space-400);
+    animation: fade 0.6s var(--ease) both;
+  }
+  summary:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* ---------- Završni CTA ---------- */
+  .final {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    justify-items: start;
+    gap: var(--space-400);
+    padding: var(--space-700) var(--space-600);
+    border: 1px solid var(--line-strong);
+    background:
+      radial-gradient(70% 140% at 100% 100%, rgba(255, 106, 20, 0.35), transparent 70%),
+      radial-gradient(50% 100% at 0% 0%, rgba(255, 196, 80, 0.14), transparent 70%),
+      var(--bg-raised);
+  }
+  .final::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: repeating-linear-gradient(90deg, rgba(255, 190, 100, 0.03) 0 2px, transparent 2px 9px);
+  }
+  .final p {
+    max-width: 38rem;
+    font-size: var(--fs-300);
+  }
+
+  /* ---------- Skrol-vođeno otkrivanje ---------- */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 32px, 0);
+      }
+    }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    .why,
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+    .steps li::before {
+      display: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .hero-grid,
+    .answer,
+    .two {
+      grid-template-columns: 1fr;
+    }
+    .chips {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: var(--space-400);
+    }
+    .chips li,
+    .chips li:nth-child(n) {
+      margin-left: 0;
+      animation: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .gallery {
+      grid-template-columns: 1fr 1fr;
+    }
+    .uses,
+    .why,
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .answer,
+    .card,
+    .final {
+      padding: var(--space-500) var(--space-400);
+    }
+    .cta .btn {
+      flex: 1 1 100%;
+      text-align: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* ---------- Samo za ovu stranu ---------- */
+  .two.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .why.four {
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: var(--space-600);
+  }
+  @media (max-width: 1024px) {
+    .why.four {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 900px) {
+    .two.three {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .why.four {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- Zašto Lass Projekt: 6 kartica ---------- */
+  .why.six {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 1024px) {
+    .why.six {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .why.six {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- Samo za ovu stranu ---------- */
+  /* Galerija: fotografije ploča, popuna celog polja */
+  .tile {
+    aspect-ratio: 4 / 3;
+  }
+  .tile :global(img) {
+    padding: 0;
+    object-fit: cover;
+    mix-blend-mode: normal;
+  }
+  .tile .no {
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  }
+
+  .after-p,
+  .lead-p {
+    max-width: 62ch;
+    margin: var(--space-500) 0 0;
+    color: var(--text-700);
+  }
+  .lead-p {
+    margin: 0 0 var(--space-500);
+  }
+
+  /* Talasasti karton u preseku: liner, talas, liner (period 28px) */
+  .flute {
+    height: 18px;
+    margin-top: var(--section-spacing-md);
+    border-block: 1px solid var(--line-strong);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cpath d='M0 8Q7 -2 14 8T28 8' fill='none' stroke='%23ff9a1f' stroke-opacity='.55' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x center / 28px 16px;
+  }
+  .hero + .flute {
+    margin-top: 0;
+  }
+
+  /* Hero: tri talasa koja klize. Period pločice je 56px, pomak je tačno 56px, pa nema skoka. */
+  .flutes {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 68px;
+    opacity: 0.5;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='18'%3E%3Cpath d='M0 9Q14 -5 28 9T56 9' fill='none' stroke='%23ffb84d' stroke-width='1.5'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='18'%3E%3Cpath d='M0 9Q14 -5 28 9T56 9' fill='none' stroke='%23ffb84d' stroke-width='1.5'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='18'%3E%3Cpath d='M0 9Q14 -5 28 9T56 9' fill='none' stroke='%23ffb84d' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 56px 18px;
+    background-position: 0 0, 28px 24px, 0 48px;
+    animation: pl-flute 9s linear infinite;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%);
+    mask-image: linear-gradient(90deg, transparent, #000 35%);
+  }
+  @keyframes pl-flute {
+    to {
+      background-position: 56px 0, 84px 24px, 56px 48px;
+    }
+  }
+
+  /* Presek kartona (slojevi se razdvoje na hover) */
+  .ply {
+    display: grid;
+    gap: var(--space-200);
+  }
+  .ply-svg {
+    width: 100%;
+    height: auto;
+    margin-bottom: var(--space-200);
+    overflow: visible;
+  }
+  .layer {
+    transition: transform 0.6s var(--ease);
+  }
+  .liner {
+    fill: var(--amber);
+  }
+  path.wv {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+  }
+  .ply-tag {
+    font: 500 0.6875rem / 1 var(--ff-body);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .ply3:hover .l0 { transform: translateY(-9px); }
+  .ply3:hover .l2 { transform: translateY(9px); }
+  .ply5:hover .l0 { transform: translateY(-14px); }
+  .ply5:hover .l1 { transform: translateY(-7px); }
+  .ply5:hover .l3 { transform: translateY(7px); }
+  .ply5:hover .l4 { transform: translateY(14px); }
+
+  /* Profili talasa E, B, C */
+  .profiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-400);
+    margin: 0 0 var(--space-600);
+    padding: 0;
+    list-style: none;
+  }
+  .profiles li {
+    display: grid;
+    gap: 0.25rem;
+    padding: var(--space-400);
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 190, 100, 0.03);
+  }
+  .profiles svg {
+    width: 100%;
+    height: auto;
+    margin-bottom: var(--space-200);
+  }
+  .profiles strong {
+    font: 600 var(--fs-300) / 1.2 var(--ff-body);
+  }
+  .profiles span {
+    font-size: var(--fs-200);
+    color: var(--text-600);
+  }
+
+  /* Gramature */
+  .why.papers {
+    margin-bottom: var(--space-600);
+  }
+  .gsm {
+    padding: var(--space-500);
+    border: 1px dashed var(--line-strong);
+    background: rgba(255, 190, 100, 0.03);
+  }
+  .gsm h3 {
+    margin: 0 0 var(--space-400);
+  }
+  .gsm-row {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    gap: var(--space-400);
+    align-items: center;
+    margin-bottom: var(--space-400);
+    font-size: var(--fs-200);
+  }
+  .gsm-track {
+    position: relative;
+    height: 1.5rem;
+    border-radius: 2px;
+    background: rgba(255, 190, 100, 0.08);
+  }
+  .gsm-track i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 2px;
+    background: var(--gradient-brand);
+  }
+  .gsm-track b {
+    position: absolute;
+    top: 50%;
+    transform: translate(4px, -50%);
+    font: 600 0.75rem / 1 var(--ff-body);
+    color: #1a0f00;
+  }
+  .gsm-track b.to {
+    transform: translate(calc(-100% - 4px), -50%);
+  }
+  .gsm-axis {
+    display: flex;
+    justify-content: space-between;
+    margin-left: calc(16rem + var(--space-400));
+    font-size: 0.75rem;
+    color: var(--text-600);
+  }
+  .gsm-note {
+    margin: var(--space-500) 0 0;
+    color: var(--text-700);
+  }
+
+  /* Tok proizvodnje */
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-500);
+    margin: 0 0 var(--space-600);
+    padding: 0;
+    list-style: none;
+  }
+  .flow li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-200);
+    padding-top: var(--space-500);
+    border-top: 1px dashed var(--line-strong);
+  }
+  .flow-n {
+    font: 400 var(--fs-500) / 1 var(--ff-heading);
+    color: transparent;
+    -webkit-text-stroke: 1px var(--amber);
+  }
+  .flow-m {
+    justify-self: start;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--line-strong);
+    font: 500 0.6875rem / 1.2 var(--ff-body);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* Dimenzije */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--line-strong);
+  }
+  .stats div {
+    display: grid;
+    gap: 0.35rem;
+    padding: var(--space-500);
+    border-right: 1px solid var(--line-strong);
+  }
+  .stats div:last-child {
+    border-right: 0;
+  }
+  .stats strong {
+    font: 400 var(--fs-600, var(--fs-500)) / 1 var(--ff-heading);
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .stats small {
+    margin-left: 0.3rem;
+    font-size: 0.4em;
+    color: var(--text-600);
+    -webkit-text-fill-color: var(--text-600);
+  }
+  .stats span {
+    font-size: var(--fs-200);
+    color: var(--text-700);
+  }
+
+  /* Poslednja kartica primene (5 stavki) zauzima ceo red */
+  .uses .use:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 1024px) {
+    .flow {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 900px) {
+    .profiles,
+    .stats {
+      grid-template-columns: 1fr;
+    }
+    .stats div {
+      border-right: 0;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .stats div:last-child {
+      border-bottom: 0;
+    }
+    .gsm-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-200);
+    }
+    .gsm-axis {
+      margin-left: 0;
+    }
+  }
+  @media (max-width: 700px) {
+    .flow {
+      grid-template-columns: 1fr;
+    }
+    .gallery {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
