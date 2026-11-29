@@ -8,94 +8,72 @@ import k3 from '../assets/gallery/transportne_kutije/transportne-kutije-3.webp';
 import k4 from '../assets/gallery/transportne_kutije/transportne-kutije-4.webp';
 import k5 from '../assets/gallery/transportne_kutije/transportne-kutije-5.webp';
 
-/* Ažuriraj datum kad menjaš sadržaj strane (prikazuje se čitaocima i ide u schema) */
-const updated = { iso: '2026-11-26', label: '26. novembar 2026.' };
-
 const base = Astro.site ?? Astro.url.origin;
 const canonical = new URL(Astro.url.pathname, base).href;
 const home = new URL('/', base).href;
 
 const title = 'Transportne kartonske kutije po meri | Lass Projekt';
 const description =
-  'Transportne kartonske kutije po meri od troslojnog i petoslojnog kartona (E, B, C talas). Kutije za pakovanje, odlaganje i selidbu - proizvodnja Lass Projekt.';
+  'Transportne kartonske kutije po meri od troslojnog i petoslojnog kartona. Od 100 komada do velikih serija, višebojna štampa, isporuka širom Srbije.';
 
 /* ---------- Sadržaj ---------- */
 const facts = [
-  ['Materijal', 'Talasasti karton: troslojni ili petoslojni'],
-  ['Vrste talasa', 'Mikroval (E), B val, C val'],
+  ['Materijal', 'Troslojni i petoslojni valoviti karton'],
   ['Dimenzije', 'Po meri, prema vašem proizvodu'],
-  ['Namena', 'Transport, skladištenje, odlaganje, selidba'],
-  ['Štampa', 'Višebojna, za isticanje vašeg brenda']
+  ['Štampa', 'Višebojna, za isticanje vašeg brenda'],
+  ['Količine', 'Od 100 komada do velikih serija'],
+  ['Kapacitet', 'Preko 200.000 kutija mesečno'],
+  ['Isporuka', 'Širom Srbije'],
 ];
 
-const flutes = [
-  { n: 'Mikroval (E)', t: 'oko 1,5 mm', u: 'Kutijice za pakovanje sitnih i finih proizvoda, kozmetika, kutije sa urednijim izgledom.' },
-  { n: 'B val', t: 'oko 3 mm', u: 'Srednje kartonske kutije za pakovanje, dobra otpornost na pritisak i ravna površina.' },
-  { n: 'C val', t: 'oko 4 mm', u: 'Najčešći izbor za transportne kutije: dobro upija udarce i podnosi slaganje.' },
+const program = [
+  { t: 'Izrada po dimenzijama', p: 'Kartonske kutije prilagođene vašem proizvodu.' },
+  { t: 'Različite vrste kartona', p: 'Troslojni i petoslojni valoviti karton, u zavisnosti od namene.' },
+  { t: 'Višebojna štampa', p: 'Istaknite svoj brend i učinite ambalažu prepoznatljivom.' },
+  { t: 'Male i velike količine', p: 'Porudžbine već od 100 komada.' },
+  { t: 'Isporuka širom Srbije', p: 'Dostupni smo kompanijama na celoj teritoriji Srbije.' },
+];
+
+const uses = [
+  ['Kutije za pakovanje', 'Kartonske kutije za pakovanje i otpremu proizvoda.'],
+  ['Kutijice za pakovanje', 'Manje kutijice za pakovanje sitnijih proizvoda.'],
+  ['Kutije za odlaganje', 'Za skladištenje robe, zaliha i arhive.'],
+  ['Kutije za selidbu', 'Praktične kartonske kutije za selidbu.'],
 ];
 
 const gallery = [
   { img: k1, alt: 'Transportne kartonske kutije po meri - primer 1' },
   { img: k2, alt: 'Kartonske kutije za pakovanje izrađene po želji - primer 2' },
-  { img: k3, alt: 'Kutije za odlaganje i transport od talasastog kartona - primer 3' },
+  { img: k3, alt: 'Kutije za odlaganje i transport od valovitog kartona - primer 3' },
   { img: k4, alt: 'Kartonska ambalaža za transport - primer 4' },
   { img: k5, alt: 'Proizvodnja kartonskih kutija, gotove kutije - primer 5' },
 ];
 
-const uses = [
-  { t: 'Kutije za pakovanje i otpremu', p: 'Kartonske kutije za pakovanje robe koju šaljete kupcima i partnerima: proizvodi iz proizvodnje, e-trgovina, rezervni delovi. Kutiju krojimo prema proizvodu, da se u transportu ne pomera.' },
-  { t: 'Kutijice za pakovanje', p: 'Manje kutijice za pakovanje sitnih i lakih proizvoda, najčešće od mikroval (E) kartona. Tačna mera znači manje praznog prostora i manje potrebnog punila.' },
-  { t: 'Kutije za odlaganje', p: 'Kutije za odlaganje arhive, dokumentacije, sezonske robe i zaliha u magacinu. Lagane su i jednostavne za slaganje, a petoslojni karton podnosi i duže skladištenje.' },
-  { t: 'Kutije za selidbu', p: 'Kutije za selidbu moraju biti dovoljno čvrste, a ne preteške. Za knjige i posuđe preporučujemo manje kutije od petoslojnog kartona, a za odeću i tekstil veće troslojne.' },
-];
-
 const why = [
-  ['Izrada po meri', 'Dimenzije i konstrukciju prilagođavamo vašim zahtevima.'],
-  ['Kvalitetna izrada', 'Precizno sečenje, štancanje i profesionalna završna obrada.'],
-  ['Višebojna štampa', 'Mogućnost isticanja vašeg brenda i proizvoda.'],
-  ['Fleksibilne količine', 'Mogućnost naručivanja od 100 komada do velikih serijskih količina.'],
-  ['Pouzdana proizvodnja', 'Kapacitet veći od 200.000 kartonskih kutija mesečno.'],
-  ['Isporuka širom Srbije', 'Dostupni smo kupcima na celoj teritoriji Srbije.'],
-];
-
-const howTo = [
-  ['Izmerite proizvod', 'Uzmite unutrašnje dimenzije u milimetrima, ovim redom: dužina, širina, visina. Dužina i širina su mere otvora kutije, visina je njena dubina.'],
-  ['Dodajte prostor za zaštitu', 'Ako koristite punilo, sunđer ili pet foliju, dodajte njihovu debljinu na svaku stranu. Kutija ne treba da stiska proizvod, ali ni da ostavlja prazan prostor.'],
-  ['Procenite težinu i slaganje', 'Lakši proizvodi idu u troslojni karton. Teži proizvodi i kutije koje se slažu u više redova na paleti traže petoslojni karton.'],
-  ['Izaberite talas', 'Mikroval (E) za male i fine proizvode, B i C val za transportne kutije koje trpe udarce i pritisak.'],
-  ['Uračunajte uslove skladištenja', 'Vlaga smanjuje čvrstoću kartona. Za vlažne prostore i dugo skladištenje birajte deblji karton ili nas pitajte za savet.'],
+  ['Izrada po meri', 'Ne nudimo samo standardne dimenzije, već izrađujemo ambalažu prema vašim potrebama.'],
+  ['Mali i veliki kupci', 'Od malih preduzetnika do velikih industrijskih sistema.'],
+  ['Preko 200.000 kutija mesečno', 'Proizvodni kapacitet koji odgovara i na velike narudžbine.'],
+  ['Profesionalan pristup', 'Bez obzira na veličinu narudžbine, svakom kupcu pristupamo profesionalno.'],
 ];
 
 const steps = [
-  ['Pošaljete podatke', 'Unutrašnje mere, približna težina, količina i namena kutije.'],
-  ['Predlažemo rešenje', 'Vrsta kartona (troslojni ili petoslojni), talas i konstrukcija kutije.'],
-  ['Izrada alata i kutija', 'Pravimo alat za štancanje i proizvodimo vaše kutije.'],
+  ['Pošaljete podatke', 'Dimenzije kutije, željenu količinu i informacije o proizvodu koji pakujete.'],
+  ['Pripremamo ponudu', 'Ponuda je prilagođena vašim zahtevima.'],
+  ['Izrada po meri', 'Proizvodimo kutije od odgovarajućeg kartona.'],
   ['Isporuka širom Srbije', 'Rok i način isporuke dogovaramo unapred.'],
 ];
 
 const faq = [
-  { q: 'Šta su transportne kartonske kutije i od čega se prave?', a: 'Transportne kartonske kutije su kutije od talasastog kartona namenjene pakovanju, otpremi i skladištenju robe. Prave se od troslojnog ili petoslojnog kartona sa talasom E (mikroval), B ili C. Broj slojeva i vrsta talasa određuju koliku težinu i pritisak kutija može da podnese.' },
-  { q: 'Koja je razlika između troslojnih i petoslojnih kartonskih kutija?', a: 'Troslojni karton ima jedan sloj talasa između dva ravna sloja i dovoljan je za većinu lakših i srednje teških proizvoda. Petoslojni karton ima dva sloja talasa i veću otpornost na pritisak i udar, pa se bira za teže predmete, slaganje na paleti i duže skladištenje.' },
-  { q: 'Da li radite izradu kutija po želji i po meri?', a: 'Da. Izrada kutija po želji i ambalaže za pakovanje znači da dimenzije, vrstu kartona i konstrukciju prilagođavamo vašem proizvodu. Dovoljno je da pošaljete unutrašnje dimenzije, približnu težinu i količinu, a mi predlažemo odgovarajuće rešenje.' },
-  { q: 'Koje kutije za selidbu su najbolje?', a: 'Za selidbu su najpraktičnije kutije srednje veličine od troslojnog kartona, jer se lako nose. Za knjige, posuđe i druge teške predmete bolje su manje kutije od petoslojnog kartona. Kutije za selidbu ne treba prepunjavati, a dno je preporučljivo ojačati lepljivom trakom.' },
-  { q: 'Mogu li kartonske kutije da zamene plastične kutije za odlaganje?', a: 'Za arhivu, sezonsku robu i magacinske zalihe kartonske kutije za odlaganje su lagana i ekonomična varijanta koja se izrađuje u tačno potrebnoj meri. Plastične kutije za odlaganje su višekratne i otpornije na vlagu, pa su bolji izbor za vlažne prostorije. Mi proizvodimo kartonske kutije.' },
-  { q: 'Kako da izmerim dimenzije kutije?', a: 'Merite unutrašnje dimenzije u milimetrima, redom: dužina, širina, visina. Dužina i širina su mere otvora kutije, a visina je dubina. Na svaku stranu dodajte prostor za zaštitni materijal ako ga koristite.' },
-  { q: 'Da li izrađujete i alate za štancanje kutija?', a: 'Da. Izrađujemo noževe-alate za štancanje kartonske ambalaže, pet folije, sunđera i gume, pa proizvodnju kartonskih kutija vodimo od konstrukcije alata do gotove kutije.' },
-  { q: 'Koliko kutija možete da proizvedete?', a: 'Kutije možete naručiti od 100 komada do velikih serijskih količina. Kapacitet naše proizvodnje je veći od 200.000 kartonskih kutija mesečno.' },
-  { q: 'Da li je moguća višebojna štampa na kutijama?', a: 'Da. Nudimo višebojnu štampu, pa na kutiji možete istaći svoj brend i proizvod. Pošaljite nam dimenzije i ideju, a mi predlažemo odgovarajuće rešenje.' },
-  { q: 'Da li isporučujete širom Srbije?', a: 'Da. Dostupni smo kupcima na celoj teritoriji Srbije. Rok i način isporuke dogovaramo unapred.' },
+  { q: 'Šta su transportne kartonske kutije?', a: 'Transportne kartonske kutije su kutije od valovitog kartona za pakovanje, skladištenje i bezbedan transport proizvoda. Izrađujemo ih u različitim dimenzijama, oblicima i konstrukcijama, prilagođene vašim potrebama.' },
+  { q: 'Koja je razlika između troslojnog i petoslojnog kartona?', a: 'Troslojni valoviti karton je dovoljan za lakše proizvode i svakodnevno pakovanje, dok je petoslojni čvršći i namenjen težim proizvodima i zahtevnijem transportu. Izbor zavisi od namene kutije.' },
+  { q: 'Od koje količine možete da izradite kutije po meri?', a: 'Porudžbine primamo već od 100 komada, sve do velikih serijskih količina. Naš proizvodni kapacitet je preko 200.000 kutija mesečno.' },
+  { q: 'Da li je moguća štampa na transportnim kutijama?', a: 'Da. Nudimo višebojnu štampu, pa možete istaći svoj brend i učiniti ambalažu prepoznatljivom.' },
+  { q: 'Kartonske ili plastične kutije za odlaganje?', a: 'Plastične kutije za odlaganje su višekratne, a kartonske kutije za odlaganje izrađujemo u tačnoj meri vašeg proizvoda, za pakovanje, skladištenje i transport. Mi proizvodimo kartonske kutije.' },
+  { q: 'Da li isporučujete širom Srbije?', a: 'Da. Dostupni smo kompanijama na celoj teritoriji Srbije. Rok i način isporuke dogovaramo unapred.' },
 ];
 
 /* ---------- Strukturirani podaci (FAQ se renderuje iz istog niza) ---------- */
 const ld = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Početna', item: home },
-      { '@type': 'ListItem', position: 2, name: 'Transportne kartonske kutije', item: canonical },
-    ],
-  },
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -117,7 +95,7 @@ const ld = [
   },
 ];
 
-/* Talasi za SVG presek kartona: q = prvi polutalas, t = ponavljanje (zrcalno) */
+/* Talasi za SVG presek kartona */
 const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat(n - 1);
 ---
 
@@ -133,25 +111,19 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
 
     <div class='wrap hero-grid'>
       <div class='hero-copy'>
-        <!-- <nav class='crumbs' aria-label='Putanja'>
-          <ol>
-            <li><a href='/'>Početna</a></li>
-            <li aria-current='page'>Transportne kartonske kutije</li>
-          </ol>
-        </nav> -->
-
+        <span class='eyebrow'>Od 100 komada do velikih serijskih narudžbina</span>
         <h1 id='tk-title' class='tk-title'>
           <span class='l1'>Transportne kartonske</span>
-          <span class='l2'>kutije po meri</span>
+          <span class='l2'>kutije po vašoj meri</span>
         </h1>
         <p class='lead'>
-          Proizvodnja kartonskih kutija za transport, skladištenje i selidbu: od troslojnog i petoslojnog kartona, u
-          dimenzijama koje vi odredite. Lass Projekt je porodična firma sa višegodišnjim iskustvom u izradi kutija i
-          alata za štancanje.
+          Potrebne su vam kvalitetne transportne kartonske kutije za pakovanje, skladištenje i bezbedan transport
+          proizvoda? LASS PROJEKT ih proizvodi u različitim dimenzijama, oblicima i konstrukcijama, potpuno prilagođene
+          vašim potrebama.
         </p>
         <div class='cta'>
           <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
-          <a class='btn btn-ghost' href='#tipovi'>Izaberite karton</a>
+          <a class='btn btn-ghost' href='#program'>Šta nudimo</a>
         </div>
       </div>
 
@@ -160,7 +132,7 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
           <div class='frame-in'>
             <Image
               src={naslovna}
-              alt='Transportne kartonske kutije od talasastog kartona - Lass Projekt'
+              alt='Transportne kartonske kutije po meri - Lass Projekt'
               widths={[480, 720, 960, 1200]}
               sizes='(max-width: 900px) 100vw, 46vw'
               format='webp'
@@ -172,9 +144,9 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
           </div>
         </div>
         <ul class='chips' aria-label='Ključne osobine'>
-          <li>Troslojni i petoslojni karton</li>
-          <li>Mikroval · B · C val</li>
-          <li>Izrada po vašoj meri</li>
+          <li>Od 100 komada</li>
+          <li>Višebojna štampa</li>
+          <li>Isporuka širom Srbije</li>
         </ul>
       </div>
     </div>
@@ -188,10 +160,10 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
           <span class='eyebrow'>Ukratko</span>
           <h2 id='sta-su'>Šta su transportne kartonske kutije?</h2>
           <p class='big-p'>
-            Transportne kartonske kutije su kutije od talasastog kartona koje služe za pakovanje, otpremu i skladištenje
-            robe. Prave se od <strong>troslojnog ili petoslojnog kartona</strong>, a čvrstoću određuju broj slojeva i
-            vrsta talasa: mikroval (E), B ili C. Lass Projekt se bavi proizvodnjom kartonskih kutija po meri, u tačno
-            onim dimenzijama koje vašem proizvodu trebaju.
+            Transportne kartonske kutije su <strong>kutije od valovitog kartona</strong> za pakovanje, skladištenje i
+            bezbedan transport proizvoda. Izrađuju se od troslojnog ili petoslojnog kartona, u dimenzijama prilagođenim
+            vašem proizvodu. Lass Projekt se bavi proizvodnjom kartonskih kutija, od 100 komada do velikih serijskih
+            količina.
           </p>
         </div>
         <dl class='facts'>
@@ -206,16 +178,37 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
     </div>
   </section>
 
-  <!-- ================= TIPOVI KARTONA ================= -->
-  <section class='sec' id='tipovi' aria-labelledby='tipovi-title'>
+  <!-- ================= PROGRAM ================= -->
+  <section class='sec' id='program' aria-labelledby='program-title'>
     <div class='wrap'>
       <header class='head reveal'>
-        <span class='eyebrow'>Izbor materijala</span>
-        <h2 id='tipovi-title'>Troslojni ili petoslojni karton: šta izabrati?</h2>
+        <span class='eyebrow'>Naša ponuda</span>
+        <h2 id='program-title'>Šta nudimo?</h2>
         <p>
-          Ambalaža kartonska za transport mora da izdrži težinu proizvoda, slaganje i putovanje. Zato je prvi korak
-          izbor kartona. Evo kako se razlikuju dva osnovna tipa kartonskih kutija za pakovanje.
+          Bilo da vam je potrebno svega 100 komada ili stotine hiljada kutija mesečno, kod nas možete pronaći
+          odgovarajuće rešenje.
         </p>
+      </header>
+
+      <div class='uses'>
+        {program.map((u, i) => (
+          <article class='use reveal'>
+            <span class='use-n' aria-hidden='true'>0{i + 1}</span>
+            <h3>{u.t}</h3>
+            <p>{u.p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KARTON ================= -->
+  <section class='sec' aria-labelledby='karton-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Izbor kartona</span>
+        <h2 id='karton-title'>Troslojni ili petoslojni karton?</h2>
+        <p>Kartonska ambalaža za transport pravi se od valovitog kartona, a izbor zavisi od namene kutije.</p>
       </header>
 
       <div class='two'>
@@ -226,11 +219,7 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
             <path class='wv' d={wave(18, 14)} />
           </svg>
           <h3>Troslojni karton</h3>
-          <p>
-            Jedan sloj talasa između dva ravna sloja. Lagan, ekonomičan i dovoljno čvrst za većinu kartonskih kutija za
-            pakovanje: odeću, knjige, kućne aparate srednje težine, elektroniku i kutijice za pakovanje sitnih
-            proizvoda.
-          </p>
+          <p>Za lakše proizvode i svakodnevno pakovanje. Lagan i ekonomičan.</p>
         </article>
         <article class='card reveal'>
           <svg class='section-svg tall' viewBox='0 0 120 60' aria-hidden='true'>
@@ -241,28 +230,9 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
             <path class='wv' d={wave(43, 14)} />
           </svg>
           <h3>Petoslojni karton</h3>
-          <p>
-            Dva sloja talasa razdvojena srednjim ravnim slojem. Veća otpornost na pritisak i udar, pa je to izbor za
-            teže predmete, slaganje u više redova i duže skladištenje. Čvrsta kartonska ambalaža za zahtevniji
-            transport.
-          </p>
+          <p>Čvršći, za teže proizvode i zahtevniji transport i skladištenje.</p>
         </article>
       </div>
-
-      <div class='table-wrap reveal'>
-        <table>
-          <caption>Vrste talasa kartona i njihova najčešća upotreba</caption>
-          <thead>
-            <tr><th scope='col'>Talas</th><th scope='col'>Debljina talasa*</th><th scope='col'>Najčešća upotreba</th></tr>
-          </thead>
-          <tbody>
-            {flutes.map((f) => (
-              <tr><th scope='row'>{f.n}</th><td>{f.t}</td><td>{f.u}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class='note'>* Orijentacione vrednosti. Stvarna debljina zavisi od proizvođača kartona.</p>
     </div>
   </section>
 
@@ -272,10 +242,7 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
       <header class='head reveal'>
         <span class='eyebrow'>Primeri</span>
         <h2 id='gal-title'>Kartonske kutije iz naše proizvodnje</h2>
-        <p>
-          Ambalaža kartonska po zahtevu naših klijenata: transportne kutije, kutije za odlaganje i kutije za
-          pakovanje, svaka krojena prema proizvodu koji štiti.
-        </p>
+        <p>Transportne kutije i kutije za pakovanje izrađene po zahtevu naših klijenata.</p>
       </header>
 
       <div class='gallery'>
@@ -305,71 +272,22 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
         <span class='eyebrow'>Primena</span>
         <h2 id='primena-title'>Kutije za pakovanje, odlaganje i selidbu</h2>
         <p>
-          Ista ambalaža za pakovanje ne odgovara svakoj nameni. Evo za šta se najčešće koriste naše kartonske kutije i na
-          šta treba obratiti pažnju.
+          Kartonske kutije za pakovanje, skladištenje i transport izrađujemo u dimenzijama koje odgovaraju vašem
+          proizvodu.
         </p>
       </header>
-
-      <div class='uses'>
-        {uses.map((u, i) => (
-          <article class='use reveal'>
-            <span class='use-n' aria-hidden='true'>0{i + 1}</span>
-            <h3>{u.t}</h3>
-            <p>{u.p}</p>
+      <div class='why four'>
+        {uses.map(([t, d]) => (
+          <article class='reveal'>
+            <h3>{t}</h3>
+            <p>{d}</p>
           </article>
         ))}
       </div>
-
-      <div class='versus reveal'>
-        <h3>Kartonske ili plastične kutije za odlaganje?</h3>
-        <div class='vs-grid'>
-          <div>
-            <h4>Kartonske kutije</h4>
-            <ul>
-              <li>Izrada po tačnoj meri vašeg proizvoda</li>
-              <li>Lagane, jednostavne za slaganje i transport</li>
-              <li>Karton se reciklira</li>
-              <li>Povoljno rešenje za serije i jednokratnu upotrebu</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Plastične kutije za odlaganje</h4>
-            <ul>
-              <li>Višekratna upotreba</li>
-              <li>Veća otpornost na vlagu</li>
-              <li>Najčešće standardne dimenzije</li>
-              <li>Teže od kartona i obično skuplje po komadu</li>
-            </ul>
-          </div>
-        </div>
-        <p>
-          Za suve prostore, arhivu i otpremu robe kutije za odlaganje od kartona su praktičan i ekonomičan izbor. Mi
-          proizvodimo kartonske kutije, a ako niste sigurni koje rešenje vam treba, rado ćemo vas posavetovati.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SAVET (HOW-TO) ================= -->
-  <section class='sec' aria-labelledby='savet-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Stručni savet</span>
-        <h2 id='savet-title'>Kako izabrati pravu transportnu kutiju u 5 koraka</h2>
-        <p>
-          Savet proizvodnog tima Lass Projekt, koji svakodnevno radi izradu kutija po želji i ambalaže za pakovanje.
-          Ažurirano:
-          <time datetime={updated.iso}>{updated.label}</time>
-        </p>
-      </header>
-      <ol class='howto'>
-        {howTo.map(([t, d]) => (
-          <li class='reveal'>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </li>
-        ))}
-      </ol>
+      <p class='lead-p reveal'>
+        Pogledajte i <a class='inline' href='/samosklopive-kartonske-kutije'>samosklopive kartonske kutije</a> i
+        <a class='inline' href='/proizvodi-od-sundjera'> proizvode od sunđera</a> za zaštitu u kutiji.
+      </p>
     </div>
   </section>
 
@@ -378,14 +296,13 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
     <div class='wrap'>
       <header class='head reveal'>
         <span class='eyebrow'>Zašto Lass Projekt</span>
-        <h2 id='zasto-title'>Zašto odabrati Lass Projekt?</h2>
+        <h2 id='zasto-title'>Zašto Lass Projekt?</h2>
         <p>
-          Ambalaža kartonska od konstrukcije do isporuke, na jednom mestu: izrada kutija po želji, štampa i isporuka.
-          Porodična firma sa višegodišnjim iskustvom, a alate za štancanje izrađujemo sami.
+          Razumemo da svaki proizvod ima drugačije zahteve za pakovanje. Zato izrada kutija po meri kod nas nije izuzetak,
+          već pravilo.
         </p>
       </header>
-
-      <div class='why six'>
+      <div class='why four'>
         {why.map(([t, d]) => (
           <article class='reveal'>
             <h3>{t}</h3>
@@ -393,7 +310,17 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
           </article>
         ))}
       </div>
+    </div>
+  </section>
 
+  <!-- ================= PONUDA ================= -->
+  <section class='sec' aria-labelledby='ponuda-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Naručivanje</span>
+        <h2 id='ponuda-title'>Kako do ponude</h2>
+        <p>Pošaljite nam dimenzije kutije, željenu količinu i informacije o proizvodu koji pakujete.</p>
+      </header>
       <ol class='steps'>
         {steps.map(([t, d], i) => (
           <li class='reveal'>
@@ -428,12 +355,13 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
   <section class='sec last' aria-labelledby='cta-title'>
     <div class='wrap'>
       <div class='final reveal'>
-        <h2 id='cta-title'>Treba vam kutija koje nema na polici?</h2>
+        <h2 id='cta-title'>Potrebne su vam kartonske kutije?</h2>
         <p>
-          Izrada kutija po želji počinje vašim dimenzijama, težinom i količinom. Javićemo vam se sa predlogom kartona i
-          konstrukcije za vašu ambalažu za pakovanje.
+          Pošaljite nam dimenzije kutije, željenu količinu i informacije o proizvodu koji pakujete. Pripremićemo ponudu
+          prilagođenu vašim zahtevima.
         </p>
         <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
+        <span class='note'>LASS PROJEKT – Kvalitetna ambalaža koja štiti vaš proizvod i gradi vaš biznis.</span>
       </div>
     </div>
   </section>
@@ -551,28 +479,6 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
     gap: var(--space-700);
     align-items: center;
   }
-  /* .crumbs ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0 0 var(--space-500);
-    padding: 0;
-    list-style: none;
-    font-size: var(--fs-100);
-    color: var(--text-600);
-    animation: fade 1s ease 0.2s both;
-  }
-  .crumbs li + li::before {
-    content: '/';
-    margin-right: 0.5rem;
-    color: var(--line-strong);
-  }
-  .crumbs a:hover {
-    color: var(--gold);
-  }
-  .crumbs [aria-current] {
-    color: var(--text-800);
-  } */
   .tk-title {
     margin: 0 0 var(--space-400);
     font-size: clamp(2.3rem, 5.4vw, 4.6rem);
@@ -1281,6 +1187,51 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
     }
   }
 
+  /* ---------- Samo za ovu stranu ---------- */
+  .two.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .why.four {
+    grid-template-columns: repeat(4, 1fr);
+    margin-bottom: var(--space-600);
+  }
+  .section-svg .dash {
+    fill: none;
+    stroke: var(--amber);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 5 6;
+    animation: dash 1.4s linear infinite;
+  }
+  .section-svg .tick {
+    fill: none;
+    stroke: var(--ember);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -11;
+    }
+  }
+  @media (max-width: 1024px) {
+    .why.four {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 900px) {
+    .two.three {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .why.four {
+      grid-template-columns: 1fr;
+    }
+  }
+
   /* ---------- Zašto Lass Projekt: 6 kartica ---------- */
   .why.six {
     grid-template-columns: repeat(3, 1fr);
@@ -1294,5 +1245,109 @@ const wave = (y: number, n: number) => `M-20 ${y} q5 -20 10 0` + ' t10 0'.repeat
     .why.six {
       grid-template-columns: 1fr;
     }
+  }
+
+  /* ---------- Samo za ovu stranu ---------- */
+  .why.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .gallery.four .tile-1 {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .lead-p {
+    max-width: 52rem;
+    margin-top: var(--space-500);
+    font-size: var(--fs-300);
+  }
+  .checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--space-600);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .checks li {
+    position: relative;
+    padding: var(--space-300) 0 var(--space-300) 2.2rem;
+    border-bottom: 1px dashed var(--line-strong);
+    font-size: var(--fs-200);
+  }
+  .checks li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: calc(var(--space-300) + 0.35em);
+    width: 0.95rem;
+    height: 0.5rem;
+    border-left: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(-45deg);
+  }
+  @media (max-width: 1024px) {
+    .why.three {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .why.three,
+    .checks {
+      grid-template-columns: 1fr;
+    }
+    .gallery.four {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* ---------- Samo za ovu stranu ---------- */
+  .gallery.six {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-400);
+  }
+  .gallery.six .tile,
+  .gallery.six .tile-1 {
+    grid-column: auto;
+    grid-row: auto;
+    aspect-ratio: auto;
+    background: none;
+    border: 1px solid var(--line);
+    transition: border-color 0.4s ease;
+  }
+  .gallery.six .tile:hover {
+    border-color: var(--line-strong);
+  }
+  .gallery.six .tile :global(img) {
+    height: auto;
+    padding: 0;
+    object-fit: cover;
+    mix-blend-mode: normal;
+    will-change: transform;
+  }
+  .gallery.six .tile:hover :global(img) {
+    transform: scale(1.07);
+  }
+  .gallery.six .tile .no {
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.4rem 0.55rem;
+    color: var(--gold);
+    background: rgba(8, 6, 4, 0.65);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  @media (max-width: 700px) {
+    .gallery.six {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-300);
+    }
+  }
+  .lead-p .inline {
+    color: var(--gold);
+    border-bottom: 1px solid var(--line-strong);
+    transition: border-color 0.3s ease;
+  }
+  .lead-p .inline:hover {
+    border-color: var(--gold);
   }
 </style>

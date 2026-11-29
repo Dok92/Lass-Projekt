@@ -10,7 +10,7 @@ import p5 from '../assets/gallery/ploce/kartonske-ploce-5.webp';
 import p6 from '../assets/gallery/ploce/kartonske-ploce-6.webp';
 
 /* Ažuriraj datum kad menjaš sadržaj strane (prikazuje se čitaocima) */
-const updated = { iso: '2026-11-27', label: '27. novembar 2026.' };
+const updated = { iso: '2026-11-29', label: '29. novembar 2026.' };
 
 const base = Astro.site ?? Astro.url.origin;
 const canonical = new URL(Astro.url.pathname, base).href;
@@ -18,18 +18,16 @@ const home = new URL('/', base).href;
 
 const title = 'Kartonske ploče po meri, troslojni i petoslojni karton | Lass Projekt';
 const description =
-  'Kartonske ploče po meri od troslojnog i petoslojnog valovitog kartona: talasi E, B, C, EB i BC, ploče do 2.500 × 3.600 mm, kontrola ECT, Cobb i BST. Isporuka širom Srbije.';
+  'Kartonske ploče od troslojnog i petoslojnog valovitog kartona za ambalažu, zaštitu i transport robe. Različite dimenzije i količine, isporuka širom Srbije. Lass Projekt.';
 
 /* ---------- Sadržaj ---------- */
 const facts = [
-  ['Proizvod', 'Kartonske ploče po meri'],
-  ['Struktura', 'Troslojni i petoslojni valoviti karton'],
-  ['Talasi', 'E, B, C (troslojni); EB, BC (petoslojni)'],
-  ['Ravni papiri', 'Kraftliner i testliner, 125–200 g/m²'],
-  ['Fluting papir', '100–150 g/m²'],
-  ['Najveći format', '2.500 × 3.600 mm'],
-  ['Tolerancija sečenja', '±2 mm'],
-  ['Kupci', 'Proizvođači ambalaže, industrija, distributeri'],
+  ['Proizvod', 'Kartonske ploče od valovitog kartona'],
+  ['Struktura', 'Troslojni i petoslojni karton'],
+  ['Dimenzije', 'Različiti formati, prema potrebama kupca'],
+  ['Količine', 'Od manjih količina do redovnog snabdevanja'],
+  ['Kupci', 'Proizvodne kompanije i distributeri'],
+  ['Isporuka', 'Širom Srbije'],
 ];
 
 /* ---------- Šematski preseci kartona (generisani) ---------- */
@@ -70,123 +68,58 @@ const plies = [
     t: 'Troslojni valoviti karton',
     tag: '2 ravna sloja + 1 talasasti',
     layers: ply3,
-    p: 'Dva ravna papirna sloja i jedan talasasti sloj između njih. Koristi se za transportne kutije, zaštitne umetke, pregrade i ambalažu za proizvode srednje mase. Nudimo talase E, B i C.',
+    p: 'Dva ravna papirna sloja i talasasti sloj između njih. Troslojne kartonske ploče koriste se za transportne kutije, zaštitu proizvoda i razdvajanje robe.',
   },
   {
     key: 'ply5',
     t: 'Petoslojni valoviti karton',
     tag: '3 ravna sloja + 2 talasasta',
     layers: ply5,
-    p: 'Tri ravna papirna sloja i dva talasasta sloja. Kombinovanjem različitih profila dobija se ploča veće ukupne debljine i čvrstoće. Izrađujemo konstrukcije EB i BC.',
+    p: 'Tri ravna papirna sloja i dva talasasta sloja. Petoslojni karton je deblji i čvršći, pa se bira za zahtevnije pakovanje.',
   },
 ];
 
-/* mali profili talasa E, B, C - šematski, u istoj razmeri */
-function profile(h, pitch) {
-  const yTop = 12;
-  const yBot = yTop + h;
-  return { d: wave(4, 116, yTop, yBot, pitch), top: yTop - LINER + 1, bot: yBot - 1, h };
-}
-const profiles = [
-  { k: 'E', t: 'Tanji profil', ...profile(11, 24) },
-  { k: 'B', t: 'Univerzalan profil', ...profile(20, 45) },
-  { k: 'C', t: 'Deblji profil', ...profile(26, 56) },
+const uses = [
+  { t: 'Transportne kartonske kutije', p: 'Ploče za proizvodnju kutija koje se koriste za transport robe.' },
+  { t: 'Zaštita proizvoda', p: 'Zaštita proizvoda tokom skladištenja i transporta.' },
+  { t: 'Slaganje na paletama', p: 'Razdvajanje i slaganje proizvoda na paletama.' },
+  { t: 'Industrijsko pakovanje', p: 'Pakovanje i distribucija robe u industriji.' },
+  { t: 'Dalja prerada', p: 'Materijal za dalju preradu i proizvodnju kartonske ambalaže.' },
+  { t: 'Zaštitni i pomoćni elementi', p: 'Izrada različitih zaštitnih i pomoćnih elemenata od kartona.' },
 ];
 
-const flutes = [
-  ['E', 'Troslojni', 'Tanji profil', 'Manje kutije, lakša ambalaža i elementi kod kojih je važna uredna površina za štampu.'],
-  ['B', 'Troslojni', 'Univerzalan', 'Transportna ambalaža, pregrade i štancani elementi.'],
-  ['C', 'Troslojni', 'Deblji profil', 'Standardne transportne kutije i pakovanje kod kog je potrebna veća otpornost na slaganje.'],
-  ['EB', 'Petoslojni', 'Tanji i grublji talas', 'Ambalaža kojoj je potrebna veća ukupna debljina i čvrstoća nego kod troslojnih ploča.'],
-  ['BC', 'Petoslojni', 'Kombinacija B i C', 'Zahtevnija transportna ambalaža, teži proizvodi i slaganje robe na palete.'],
+const benefits = [
+  ['Različite dimenzije i formati', 'Kartonske ploče prilagođavamo dimenzijama koje vam trebaju.'],
+  ['Izbor strukture kartona', 'Birate strukturu koja odgovara proizvodu koji pakujete.'],
+  ['Troslojni i petoslojni karton', 'Zavisi od raspoloživosti i vaših zahteva.'],
+  ['Fleksibilne količine', 'Od manje količine do redovnog snabdevanja.'],
+  ['Poslovna saradnja', 'Radimo sa proizvodnim kompanijama, distributerima i drugim poslovnim sistemima.'],
+  ['Isporuka širom Srbije', 'Dostupni smo kupcima na celoj teritoriji Srbije.'],
 ];
-
-const papers = [
-  ['Kraftliner', 'Za ravne slojeve kada je potrebna čvršća površina i bolja otpornost u zahtevnijim uslovima.'],
-  ['Testliner', 'Za ravne slojeve kada se traže ekonomičnije konstrukcije. Omogućava veći izbor kombinacija.'],
-  ['Fluting papir', 'Od njega se formira talas. Talas razdvaja ravne slojeve i daje ploči krutost.'],
-];
-
-const gsm = [
-  { label: 'Ravni papiri (kraftliner, testliner)', from: 125, to: 200 },
-  { label: 'Fluting papir', from: 100, to: 150 },
-];
-const ticks = [0, 50, 100, 150, 200];
 
 const gallery = [
   { img: p1, alt: 'Kartonske ploče po meri od valovitog kartona - primer 1' },
   { img: p2, alt: 'Troslojne i petoslojne kartonske ploče - primer 2' },
-  { img: p3, alt: 'Kartonske ploče za proizvodnju ambalaže - primer 3' },
-  { img: p4, alt: 'Valoviti karton u pločama za zaštitu i transport - primer 4' },
-  { img: p5, alt: 'Kartonske ploče iz proizvodnje Lass Projekt - primer 5' },
-  { img: p6, alt: 'Gotove kartonske ploče spremne za isporuku - primer 6' },
-];
-
-const flow = [
-  ['Rolne papira', 'Rolne se postavljaju na proizvodnu liniju.', ''],
-  ['Talasanje', 'Fluting papir prolazi kroz profilisane valjke koji formiraju talase.', 'Single Facer'],
-  ['Lepljenje', 'Skrobni lepak se nanosi na vrhove talasa. Nanošenje se kontroliše.', 'Kontrola lepka'],
-  ['Spajanje slojeva', 'Ravni sloj se spaja sa talasastim papirom, pa se dodaju ostali slojevi, zavisno od toga da li se izrađuje troslojni ili petoslojni karton.', 'Double Backer'],
-  ['Stabilizacija spoja', 'Grejna sekcija učvršćuje spoj. Kontrolišu se temperatura, vlažnost i zatezanje papirnih traka, da ploče ostanu ravne, bez izraženog uvijanja.', 'Grejna sekcija'],
-  ['Sečenje i slaganje', 'Traka se seče po dužini i širini, pa poprečnim nožem na zadatu dužinu. Ploče se automatski slažu u pakete.', 'Slitter-Scorer'],
-];
-
-const stats = [
-  ['2.500', 'mm', 'najveća širina ploče'],
-  ['3.600', 'mm', 'najveća dužina ploče'],
-  ['±2', 'mm', 'tolerancija sečenja'],
-];
-
-const tests = [
-  ['ECT (Edge Crush Test)', 'Otpornost kartona na pritisak sa ivice. Pokazuje čvrstoću ploče i transportne ambalaže.'],
-  ['Cobb test', 'Količina vode koju papir ili karton upije u zadatim uslovima.'],
-  ['BST (Bursting Strength Test)', 'Otpornost na proboj, odnosno pucanje usled pritiska.'],
-  ['Ispitivanje lepljenja slojeva', 'Kvalitet veze između ravnih i talasastih papira.'],
-];
-
-const uses = [
-  { t: 'Proizvodnja kartonskih kutija', p: 'Ploče za dalju preradu, štampu, štancovanje i formiranje transportne ambalaže.' },
-  { t: 'Zaštita proizvoda', p: 'Ravne ploče za oblaganje, umotavanje i odvajanje robe u transportnoj ambalaži.' },
-  { t: 'Paletiranje i skladištenje', p: 'Podložne ploče između slojeva proizvoda, razdvajanje robe i zaštita od oštećenja.' },
-  { t: 'Industrijsko pakovanje', p: 'Zaštitne pregrade, umeci, razdelnici i elementi za stabilizaciju proizvoda.' },
-  { t: 'Dalja prerada', p: 'Materijal za izradu štancanih delova, separatora i drugih kartonskih elemenata.' },
+  { img: p3, alt: 'Kartonske ploče za izradu ambalaže - primer 3' },
+  { img: p4, alt: 'Valoviti karton za zaštitu i transport robe - primer 4' },
+  { img: p5, alt: 'Kartonske ploče iz ponude Lass Projekt - primer 5' },
+  { img: p6, alt: 'Kartonske ploče različitih dimenzija - primer 6' },
 ];
 
 const howTo = [
-  ['Proizvod i masa', 'Navedite šta pakujete i koliko proizvod teži. Od mase zavisi izbor broja slojeva i profila talasa.'],
-  ['Dimenzije', 'Dimenzije proizvoda i željeni format ploče, u milimetrima.'],
-  ['Slaganje i skladištenje', 'Koliko se redova robe slaže i u kakvim uslovima se skladišti.'],
-  ['Vaše mašine', 'Ako ploče prerađujete sami, navedite mašine za štampu, sečenje, štancovanje ili formiranje kutija, da format bude kompatibilan.'],
-  ['Struktura i količina', 'Broj slojeva, profil talasa, vrsta papira i okvirna količina. Ako strukturu niste odredili, opišite kako se gotova ambalaža koristi.'],
-];
-
-const why = [
-  ['Kombinacije profila talasa', 'E, B i C kod troslojnog, EB i BC kod petoslojnog kartona, u jednoj ponudi.'],
-  ['Gramatura po sloju', 'Ravni papiri od 125 do 200 g/m², fluting od 100 do 150 g/m². Svaki sloj se bira posebno.'],
-  ['Format do 2.500 × 3.600 mm', 'Standardni formati ili dimenzije prilagođene radnoj širini vaših mašina.'],
-  ['Kontrola ravnosti i čvrstoće', 'ECT, Cobb, BST i ispitivanje lepljenja slojeva, uz kontrolu dimenzija i debljine.'],
-  ['Konstrukcija po zadatku', 'Umesto jedne univerzalne ploče, dobijate konstrukciju odabranu prema vašoj nameni.'],
-  ['Sve na jednom mestu', 'Uz kartonske ploče radimo kartonske kutije po meri, alate za štancanje, prosecanje i kaširanje.'],
-];
-
-const steps = [
-  ['Pošaljete zahtev', 'Dimenzije, broj slojeva, profil talasa i količina.'],
-  ['Proveravamo konstrukciju', 'Papir, gramatura i talas, prema nameni ploče.'],
-  ['Proizvodnja i kontrola', 'Izrada ploča, provera ravnosti i čvrstoće.'],
-  ['Isporuka širom Srbije', 'Rok i način isporuke dogovaramo unapred.'],
+  ['Formati', 'Navedite željene dimenzije kartonskih ploča.'],
+  ['Vrsta kartona', 'Troslojni ili petoslojni valoviti karton. Ako niste sigurni, opišite šta pakujete.'],
+  ['Količina', 'Okvirna količina, bilo da je potrebna manja količina ili redovno snabdevanje.'],
 ];
 
 const faq = [
-  { q: 'Šta su kartonske ploče?', a: 'Kartonske ploče su ravni listovi valovitog kartona zadatog formata. Koriste se kao materijal za izradu ambalaže ili kao gotovi zaštitni elementi. Sastoje se od ravnih papirnih slojeva i talasastog sloja između njih.' },
-  { q: 'Koja je razlika između troslojnog i petoslojnog kartona?', a: 'Troslojni karton ima dva ravna i jedan talasasti sloj. Petoslojni ima tri ravna i dva talasasta sloja, pa je deblji i čvršći. Broj slojeva i raspored talasa utiču na nosivost i otpornost na pritisak.' },
-  { q: 'Koji talas da izaberem: E, B ili C?', a: 'E je tanji profil za manje kutije i lakšu ambalažu sa uređenom površinom za štampu. B je univerzalan za transportnu ambalažu, pregrade i štancane elemente. C je deblji i koristi se za standardne transportne kutije kod kojih je važna otpornost na slaganje.' },
-  { q: 'Šta znače oznake EB i BC?', a: 'To su petoslojne konstrukcije sa dva različita talasa. EB kombinuje tanji i grublji talas. BC je namenjen zahtevnijoj transportnoj ambalaži, težim proizvodima i slaganju robe na palete.' },
-  { q: 'Koje gramature papira nudite?', a: 'Ravni papiri (kraftliner i testliner) imaju gramaturu od 125 do 200 g/m², a fluting papir od 100 do 150 g/m². Gramatura se određuje za svaki sloj posebno.' },
-  { q: 'Koje su najveće dimenzije kartonskih ploča?', a: 'Izrađujemo ploče širine do 2.500 mm i dužine do 3.600 mm, uz toleranciju sečenja od ±2 mm. Mogu se naručiti standardni formati ili dimenzije prilagođene radnoj širini vaših mašina.' },
-  { q: 'Šta je ECT i zašto je važan?', a: 'ECT (Edge Crush Test) meri otpornost kartona na pritisak sa ivice. Važan je za procenu čvrstoće ploče i transportne ambalaže. Za posebne zahteve može se definisati ciljna ECT vrednost.' },
-  { q: 'Koji podaci su mi potrebni za ponudu?', a: 'Dimenzije ploče, broj slojeva, profil talasa i okvirna količina. Ako struktura nije određena, navedite šta pakujete, masu i dimenzije proizvoda, način slaganja i uslove skladištenja, pa predlažemo odgovarajuću kombinaciju.' },
-  { q: 'Da li radite i kartonske kutije po meri?', a: 'Da. Pored kartonskih ploča izrađujemo kartonske kutije po meri, alate za štancanje, prosecanje na štancni, kaširanje kartona i papira i CNC obradu.' },
-  { q: 'Da li isporučujete širom Srbije?', a: 'Da. Dostupni smo kupcima na celoj teritoriji Srbije. Rok i način isporuke dogovaramo unapred.' },
+  { q: 'Šta su kartonske ploče?', a: 'Kartonske ploče su ravni listovi valovitog (talasastog) kartona. Koriste se kao materijal za izradu ambalaže, za zaštitu proizvoda i razdvajanje robe.' },
+  { q: 'Koja je razlika između troslojnog i petoslojnog kartona?', a: 'Troslojni karton ima dva ravna i jedan talasasti sloj. Petoslojni ima tri ravna i dva talasasta sloja, pa je deblji i čvršći.' },
+  { q: 'Za šta se koriste kartonske ploče?', a: 'Za proizvodnju transportnih kartonskih kutija, zaštitu proizvoda u skladištu i transportu, razdvajanje i slaganje robe na paletama, industrijsko pakovanje i dalju preradu.' },
+  { q: 'Mogu li da naručim manju količinu?', a: 'Da. Količine su fleksibilne, od manje količine do redovnog snabdevanja.' },
+  { q: 'Šta mi je potrebno za ponudu?', a: 'Pošaljite željene formate, vrstu kartona i količinu. Razmotrićemo zahtev i pripremiti ponudu.' },
+  { q: 'Da li isporučujete širom Srbije?', a: 'Da. Dostupni smo kupcima na celoj teritoriji Srbije.' },
+  { q: 'Da li izrađujete i kartonske kutije po meri?', a: 'Da. Pored kartonskih ploča izrađujemo kartonske kutije po meri, alate za štancanje, prosecanje na štancni, kaširanje kartona i papira i sečenje na CNC laseru.' },
 ];
 
 /* ---------- Strukturirani podaci (FAQ se renderuje iz istog niza) ---------- */
@@ -196,14 +129,14 @@ const ld = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Početna', item: home },
-      { '@type': 'ListItem', position: 2, name: 'Kartonske ploče po meri', item: canonical },
+      { '@type': 'ListItem', position: 2, name: 'Kartonske ploče', item: canonical },
     ],
   },
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Kartonske ploče po meri, troslojni i petoslojni valoviti karton',
-    serviceType: 'Proizvodnja kartonskih ploča',
+    serviceType: 'Kartonske ploče',
     description,
     url: canonical,
     areaServed: { '@type': 'Country', name: 'Srbija' },
@@ -235,17 +168,16 @@ const ld = [
     <div class='wrap hero-grid'>
       <div class='hero-copy'>
         <h1 id='ploce-title' class='tk-title'>
-          <span class='l1'>Kartonske ploče </span>
-          <span class='l2'>po meri</span>
+          <span class='l1'>Kartonske ploče,</span>
+          <span class='l2'>troslojni i petoslojni karton</span>
         </h1>
         <p class='lead'>
-          Proizvodimo kartonske ploče od troslojnog i petoslojnog valovitog kartona za proizvođače ambalaže,
-          industriju, distributere i sve kojima je potrebna zaštita i transport robe. Debljinu, profil talasa, vrstu
-          papira i format određujete vi.
+          Kvalitetna osnova za sigurno pakovanje i transport. Lass Projekt nudi kartonske ploče od talasastog papira za
+          izradu ambalaže, zaštitu proizvoda i razdvajanje robe, u dimenzijama i količinama koje vama odgovaraju.
         </p>
         <div class='cta'>
           <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
-          <a class='btn btn-ghost' href='#vrste'>Vrste ploča</a>
+          <a class='btn btn-ghost' href='#vrste'>Vrste kartona</a>
         </div>
       </div>
 
@@ -254,7 +186,7 @@ const ld = [
           <div class='frame-in'>
             <Image
               src={hero}
-              alt='Kartonske ploče po meri od valovitog kartona - Lass Projekt'
+              alt='Kartonske ploče od valovitog kartona - Lass Projekt'
               widths={[480, 720, 960, 1200]}
               sizes='(max-width: 900px) 100vw, 46vw'
               format='webp'
@@ -267,14 +199,12 @@ const ld = [
         </div>
         <ul class='chips' aria-label='Ključne osobine'>
           <li>Troslojni i petoslojni karton</li>
-          <li>Talasi E, B, C, EB, BC</li>
-          <li>Do 2.500 × 3.600 mm</li>
+          <li>Dimenzije po vašoj meri</li>
+          <li>Isporuka širom Srbije</li>
         </ul>
       </div>
     </div>
   </section>
-
-  <!-- <div class='flute' aria-hidden='true'></div> -->
 
   <!-- ================= ODGOVOR (AI snippet) ================= -->
   <section class='sec' aria-labelledby='sta-je'>
@@ -284,14 +214,14 @@ const ld = [
           <span class='eyebrow'>Ukratko</span>
           <h2 id='sta-je'>Šta su kartonske ploče?</h2>
           <p class='big-p'>
-            Kartonske ploče su <strong>ravni listovi valovitog kartona zadatog formata</strong>, namenjeni daljoj
-            preradi ili direktnoj zaštiti robe. Čine ih ravni papirni slojevi i talasasti sloj između njih. Lass
-            Projekt izrađuje kartonske ploče po meri: troslojne i petoslojne, u različitim dimenzijama, gramaturama i
-            profilima talasa, prema opterećenju i načinu dalje prerade.
+            Kartonske ploče su <strong>ravni listovi valovitog kartona</strong>, koji se koriste kao materijal za
+            izradu ambalaže ili kao zaštita robe. Lass Projekt nudi kartonske ploče različitih formata i struktura, uz
+            mogućnost prilagođavanja dimenzija i količina potrebama kupca. U ponudi su troslojni i petoslojni valoviti
+            karton.
           </p>
           <p class='big-p'>
-            Struktura se bira prema proizvodu koji se pakuje: njegovoj masi, dimenzijama, načinu slaganja i uslovima
-            skladištenja. Zato umesto jedne ploče za sve primene dobijate konstrukciju za vaš zadatak.
+            Različiti proizvodi zahtevaju različite karakteristike ambalažnog materijala. Zato kartonske ploče biramo
+            prema nameni, dimenzijama i čvrstoći koja vam je potrebna.
           </p>
         </div>
         <dl class='facts'>
@@ -310,11 +240,11 @@ const ld = [
   <section class='sec' id='vrste' aria-labelledby='vrste-title'>
     <div class='wrap'>
       <header class='head reveal'>
-        <span class='eyebrow'>Konstrukcija</span>
-        <h2 id='vrste-title'>Troslojne i petoslojne kartonske ploče</h2>
+        <span class='eyebrow'>Vrste kartona</span>
+        <h2 id='vrste-title'>Troslojni i petoslojni valoviti karton</h2>
         <p>
-          Razlika nije samo u debljini. Broj slojeva i raspored talasa utiču na nosivost, otpornost na pritisak i
-          ponašanje kartona tokom transporta i skladištenja.
+          Kartonske ploče nudimo u troslojnoj i petoslojnoj strukturi. Koja je dostupna zavisi od raspoloživosti i
+          vaših zahteva, a pomažemo vam da izaberete pravu.
         </p>
       </header>
 
@@ -339,62 +269,44 @@ const ld = [
     </div>
   </section>
 
-  <!-- ================= TALASI ================= -->
-  <section class='sec' aria-labelledby='talasi-title'>
+  <!-- ================= PRIMENA ================= -->
+  <section class='sec' aria-labelledby='primena-title'>
     <div class='wrap'>
       <header class='head reveal'>
-        <span class='eyebrow'>Profili talasa</span>
-        <h2 id='talasi-title'>Talasi E, B, C, EB i BC: koji izabrati</h2>
+        <span class='eyebrow'>Primena</span>
+        <h2 id='primena-title'>Kartonske ploče za različite namene</h2>
         <p>
-          Profil talasa određuje debljinu, krutost i površinu ploče. Troslojni karton nudimo u talasima E, B i C, a
-          petoslojni u konstrukcijama EB i BC.
+          Naše kartonske ploče pogodne su za široku industrijsku i komercijalnu primenu: od proizvodnje ambalaže do
+          zaštite i distribucije robe.
         </p>
       </header>
 
-      <ul class='profiles reveal' aria-label='Šematski prikaz profila talasa E, B i C'>
-        {profiles.map((p) => (
-          <li>
-            <svg viewBox='0 0 120 52' aria-hidden='true'>
-              <rect class='liner' x='4' y={p.top} width='112' height={LINER} rx='1.5' />
-              <path class='wv' d={p.d} />
-              <rect class='liner' x='4' y={p.bot} width='112' height={LINER} rx='1.5' />
-            </svg>
-            <strong>{p.k} talas</strong>
-            <span>{p.t}</span>
-          </li>
+      <div class='uses'>
+        {uses.map((u, i) => (
+          <article class='use reveal'>
+            <span class='use-n' aria-hidden='true'>0{i + 1}</span>
+            <h3>{u.t}</h3>
+            <p>{u.p}</p>
+          </article>
         ))}
-      </ul>
-
-      <div class='table-wrap reveal'>
-        <table>
-          <caption>Profili talasa kod kartonskih ploča</caption>
-          <thead>
-            <tr><th scope='col'>Talas</th><th scope='col'>Karton</th><th scope='col'>Profil</th><th scope='col'>Primena</th></tr>
-          </thead>
-          <tbody>
-            {flutes.map(([a, b, c, d]) => (
-              <tr><th scope='row'>{a}</th><td>{b}</td><td>{c}</td><td>{d}</td></tr>
-            ))}
-          </tbody>
-        </table>
       </div>
     </div>
   </section>
 
-  <!-- ================= PAPIR I GRAMATURA ================= -->
-  <section class='sec' aria-labelledby='papir-title'>
+  <!-- ================= PREDNOSTI ================= -->
+  <section class='sec' aria-labelledby='prednosti-title'>
     <div class='wrap'>
       <header class='head reveal'>
-        <span class='eyebrow'>Papir i gramatura</span>
-        <h2 id='papir-title'>Izbor papira, gramature i strukture</h2>
+        <span class='eyebrow'>Prilagođeno vama</span>
+        <h2 id='prednosti-title'>Prednosti naše ponude kartonskih ploča po meri</h2>
         <p>
-          Čvrstoća kartonske ploče ne zavisi samo od broja slojeva. Važni su kvalitet papira, njegova gramatura i
-          raspored slojeva u konstrukciji.
+          Trudimo se da obezbedimo kartonske ploče odgovarajućih dimenzija, strukture i čvrstoće, u skladu sa namenom i
+          zahtevima kupca.
         </p>
       </header>
 
-      <div class='why six papers'>
-        {papers.map(([t, d]) => (
+      <div class='why six'>
+        {benefits.map(([t, d]) => (
           <article class='reveal'>
             <h3>{t}</h3>
             <p>{d}</p>
@@ -402,27 +314,11 @@ const ld = [
         ))}
       </div>
 
-      <div class='gsm reveal'>
-        <h3>Raspon gramatura, g/m²</h3>
-        {gsm.map((g) => (
-          <div class='gsm-row'>
-            <span class='gsm-label'>{g.label}</span>
-            <div class='gsm-track' role='img' aria-label={`${g.label}: od ${g.from} do ${g.to} g/m²`}>
-              <i style={`left:${(g.from / 200) * 100}%;width:${((g.to - g.from) / 200) * 100}%`}></i>
-              <b style={`left:${(g.from / 200) * 100}%`}>{g.from}</b>
-              <b class='to' style={`left:${(g.to / 200) * 100}%`}>{g.to}</b>
-            </div>
-          </div>
-        ))}
-        <div class='gsm-axis' aria-hidden='true'>
-          {ticks.map((t) => (<span>{t}</span>))}
-        </div>
-        <p class='gsm-note'>
-          Gramatura se određuje za svaki papirni sloj posebno. Tako se struktura prilagođava masi proizvoda,
-          dimenzijama ambalaže, uslovima skladištenja i potrebnoj otpornosti na pritisak. Primeri su troslojna ploča sa
-          spoljnim kraftlinerom od 175 g/m² i petoslojna BC ploča sa ojačanim spoljnim i srednjim slojem.
-        </p>
-      </div>
+      <p class='after-p reveal'>
+        Lass Projekt je porodična firma sa višegodišnjim iskustvom. Sarađujemo sa proizvodnim kompanijama,
+        distributerima i drugim poslovnim sistemima kojima su potrebne kvalitetne kartonske ploče za svakodnevni rad.
+        Cilj nam je da pronađemo rešenje za vaše poslovanje, bilo da vam treba manja količina ili redovno snabdevanje.
+      </p>
     </div>
   </section>
 
@@ -431,8 +327,7 @@ const ld = [
     <div class='wrap'>
       <header class='head reveal'>
         <span class='eyebrow'>Primeri</span>
-        <h2 id='gal-title'>Kartonske ploče iz naše proizvodnje</h2>
-        <p>Troslojne i petoslojne ploče od valovitog kartona, izrađene prema zahtevima naših kupaca.</p>
+        <h2 id='gal-title'>Kartonske ploče iz naše ponude</h2>
       </header>
 
       <div class='gallery'>
@@ -457,153 +352,20 @@ const ld = [
 
   <div class='flute' aria-hidden='true'></div>
 
-  <!-- ================= PROIZVODNJA ================= -->
-  <section class='sec' aria-labelledby='proizv-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Proizvodnja</span>
-        <h2 id='proizv-title'>Proizvodnja i formatiranje kartonskih ploča</h2>
-        <p>
-          Kartonske ploče izrađujemo na automatskoj liniji sa jedinicama Single Facer i Double Backer, sistemom za
-          kontrolu nanošenja lepka i grejnom sekcijom za stabilizaciju spoja.
-        </p>
-      </header>
-
-      <ol class='flow'>
-        {flow.map(([t, d, m], i) => (
-          <li class='reveal'>
-            <span class='flow-n' aria-hidden='true'>0{i + 1}</span>
-            <h3>{t}</h3>
-            <p>{d}</p>
-            {m && <span class='flow-m'>{m}</span>}
-          </li>
-        ))}
-      </ol>
-
-      <div class='stats reveal'>
-        {stats.map(([n, u, l]) => (
-          <div>
-            <strong>{n}<small>{u}</small></strong>
-            <span>{l}</span>
-          </div>
-        ))}
-      </div>
-      <p class='after-p reveal'>
-        Možete naručiti standardne formate ili dimenzije prilagođene radnoj širini mašina na kojima prerađujete
-        kartonske ploče.
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= KONTROLA ================= -->
-  <section class='sec' aria-labelledby='kontrola-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Kontrola kvaliteta</span>
-        <h2 id='kontrola-title'>Kontrola ravnosti, debljine i čvrstoće</h2>
-        <p>
-          Ploča koja se uvija ili ima neujednačenu površinu otežava štampu, štancovanje, lepljenje i automatsko
-          uvlačenje materijala u mašinu. Zato je ravnost jedan od prvih parametara koje proveravamo.
-        </p>
-      </header>
-
-      <p class='lead-p reveal'>
-        Kontrola se sprovodi tokom proizvodnje i nakon sečenja. Proveravamo dimenzije, debljinu, izgled slojeva,
-        ravnost i čvrstoću spoja između papira. Mehanička svojstva proveravamo laboratorijskim ispitivanjima:
-      </p>
-
-      <div class='why four'>
-        {tests.map(([t, d]) => (
-          <article class='reveal'>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </article>
-        ))}
-      </div>
-      <p class='after-p reveal'>
-        Rezultati pokazuju da li proizvedena ploča odgovara zadatoj konstrukciji i nameni. Za posebne zahteve možete
-        definisati ciljnu ECT vrednost ili druge parametre koje materijal treba da ispuni.
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= PRIMENA ================= -->
-  <section class='sec' aria-labelledby='primena-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Primena</span>
-        <h2 id='primena-title'>Kartonske ploče za proizvodnju, zaštitu i transport</h2>
-        <p>
-          Kartonske ploče su osnovni materijal za izradu ambalaže, ali i gotovi zaštitni elementi u različitim
-          industrijama.
-        </p>
-      </header>
-
-      <div class='uses'>
-        {uses.map((u, i) => (
-          <article class='use reveal'>
-            <span class='use-n' aria-hidden='true'>0{i + 1}</span>
-            <h3>{u.t}</h3>
-            <p>{u.p}</p>
-          </article>
-        ))}
-      </div>
-
-      <p class='after-p reveal'>
-        Kod robe koja se slaže u više redova važan je pravac pružanja talasa i način na koji se opterećenje prenosi
-        kroz ploču. Zato konstrukciju biramo prema dimenzijama proizvoda, načinu pakovanja i uslovima transporta, a ne
-        samo prema debljini.
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= SAVET (HOW-TO) ================= -->
+  <!-- ================= KAKO DO PONUDE ================= -->
   <section class='sec' aria-labelledby='savet-title'>
     <div class='wrap'>
       <header class='head reveal'>
-        <span class='eyebrow'>Stručni savet</span>
-        <h2 id='savet-title'>Kako da definišete zahtev za kartonske ploče u 5 koraka</h2>
+        <span class='eyebrow'>Kako do ponude</span>
+        <h2 id='savet-title'>Potrebne su vam kartonske ploče određenih dimenzija?</h2>
         <p>
-          Savet proizvodnog tima Lass Projekt. Pre ponude razmatramo dimenzije, strukturu, vrstu papira i namenu.
-          Ažurirano: <time datetime={updated.iso}>{updated.label}</time>
+          Pošaljite nam tri podatka, a mi ćemo razmotriti zahtev i pripremiti ponudu. Ažurirano:
+          <time datetime={updated.iso}>{updated.label}</time>
         </p>
       </header>
       <ol class='howto'>
         {howTo.map(([t, d]) => (
           <li class='reveal'>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- ================= ZAŠTO MI ================= -->
-  <section class='sec' aria-labelledby='zasto-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Zašto Lass Projekt</span>
-        <h2 id='zasto-title'>Zašto naše kartonske ploče?</h2>
-        <p>
-          Kombinujemo više profila talasa, gramatura papira i dimenzija ploča, uz kontrolu ravnosti i mehaničkih
-          karakteristika.
-        </p>
-      </header>
-
-      <div class='why six'>
-        {why.map(([t, d]) => (
-          <article class='reveal'>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </article>
-        ))}
-      </div>
-
-      <ol class='steps'>
-        {steps.map(([t, d], i) => (
-          <li class='reveal'>
-            <span class='step-n' aria-hidden='true'>{i + 1}</span>
             <h3>{t}</h3>
             <p>{d}</p>
           </li>
@@ -636,9 +398,8 @@ const ld = [
       <div class='final reveal'>
         <h2 id='cta-title'>Zatražite ponudu za kartonske ploče</h2>
         <p>
-          Pošaljite željene dimenzije, broj slojeva, profil talasa i okvirnu količinu. Ako strukturu još niste
-          odredili, navedite šta pakujete i kako se gotova ambalaža koristi. Na osnovu toga predlažemo materijal i
-          pripremamo ponudu.
+          Pošaljite nam željene formate, vrstu kartona i količinu, a mi ćemo razmotriti vaš zahtev i pripremiti ponudu.
+          Lass Projekt: pouzdana rešenja za pakovanje i industriju.
         </p>
         <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
       </div>
@@ -1477,7 +1238,7 @@ const ld = [
   /* Talasasti karton u preseku: liner, talas, liner (period 28px) */
   .flute {
     height: 18px;
-    margin-top: var(--section-spacing-md);
+    margin-top: var(--section-spacing-xl);
     border-block: 1px solid var(--line-strong);
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16'%3E%3Cpath d='M0 8Q7 -2 14 8T28 8' fill='none' stroke='%23ff9a1f' stroke-opacity='.55' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x center / 28px 16px;
   }
@@ -1546,189 +1307,7 @@ const ld = [
   .ply5:hover .l3 { transform: translateY(7px); }
   .ply5:hover .l4 { transform: translateY(14px); }
 
-  /* Profili talasa E, B, C */
-  .profiles {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-400);
-    margin: 0 0 var(--space-600);
-    padding: 0;
-    list-style: none;
-  }
-  .profiles li {
-    display: grid;
-    gap: 0.25rem;
-    padding: var(--space-400);
-    border: 1px solid var(--line-strong);
-    background: rgba(255, 190, 100, 0.03);
-  }
-  .profiles svg {
-    width: 100%;
-    height: auto;
-    margin-bottom: var(--space-200);
-  }
-  .profiles strong {
-    font: 600 var(--fs-300) / 1.2 var(--ff-body);
-  }
-  .profiles span {
-    font-size: var(--fs-200);
-    color: var(--text-600);
-  }
-
-  /* Gramature */
-  .why.papers {
-    margin-bottom: var(--space-600);
-  }
-  .gsm {
-    padding: var(--space-500);
-    border: 1px dashed var(--line-strong);
-    background: rgba(255, 190, 100, 0.03);
-  }
-  .gsm h3 {
-    margin: 0 0 var(--space-400);
-  }
-  .gsm-row {
-    display: grid;
-    grid-template-columns: 16rem 1fr;
-    gap: var(--space-400);
-    align-items: center;
-    margin-bottom: var(--space-400);
-    font-size: var(--fs-200);
-  }
-  .gsm-track {
-    position: relative;
-    height: 1.5rem;
-    border-radius: 2px;
-    background: rgba(255, 190, 100, 0.08);
-  }
-  .gsm-track i {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    border-radius: 2px;
-    background: var(--gradient-brand);
-  }
-  .gsm-track b {
-    position: absolute;
-    top: 50%;
-    transform: translate(4px, -50%);
-    font: 600 0.75rem / 1 var(--ff-body);
-    color: #1a0f00;
-  }
-  .gsm-track b.to {
-    transform: translate(calc(-100% - 4px), -50%);
-  }
-  .gsm-axis {
-    display: flex;
-    justify-content: space-between;
-    margin-left: calc(16rem + var(--space-400));
-    font-size: 0.75rem;
-    color: var(--text-600);
-  }
-  .gsm-note {
-    margin: var(--space-500) 0 0;
-    color: var(--text-700);
-  }
-
-  /* Tok proizvodnje */
-  .flow {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-500);
-    margin: 0 0 var(--space-600);
-    padding: 0;
-    list-style: none;
-  }
-  .flow li {
-    position: relative;
-    display: grid;
-    align-content: start;
-    gap: var(--space-200);
-    padding-top: var(--space-500);
-    border-top: 1px dashed var(--line-strong);
-  }
-  .flow-n {
-    font: 400 var(--fs-500) / 1 var(--ff-heading);
-    color: transparent;
-    -webkit-text-stroke: 1px var(--amber);
-  }
-  .flow-m {
-    justify-self: start;
-    padding: 0.2rem 0.55rem;
-    border: 1px solid var(--line-strong);
-    font: 500 0.6875rem / 1.2 var(--ff-body);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-
-  /* Dimenzije */
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border: 1px solid var(--line-strong);
-  }
-  .stats div {
-    display: grid;
-    gap: 0.35rem;
-    padding: var(--space-500);
-    border-right: 1px solid var(--line-strong);
-  }
-  .stats div:last-child {
-    border-right: 0;
-  }
-  .stats strong {
-    font: 400 var(--fs-600, var(--fs-500)) / 1 var(--ff-heading);
-    background: var(--gradient-brand);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .stats small {
-    margin-left: 0.3rem;
-    font-size: 0.4em;
-    color: var(--text-600);
-    -webkit-text-fill-color: var(--text-600);
-  }
-  .stats span {
-    font-size: var(--fs-200);
-    color: var(--text-700);
-  }
-
-  /* Poslednja kartica primene (5 stavki) zauzima ceo red */
-  .uses .use:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  @media (max-width: 1024px) {
-    .flow {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  @media (max-width: 900px) {
-    .profiles,
-    .stats {
-      grid-template-columns: 1fr;
-    }
-    .stats div {
-      border-right: 0;
-      border-bottom: 1px solid var(--line-strong);
-    }
-    .stats div:last-child {
-      border-bottom: 0;
-    }
-    .gsm-row {
-      grid-template-columns: 1fr;
-      gap: var(--space-200);
-    }
-    .gsm-axis {
-      margin-left: 0;
-    }
-  }
   @media (max-width: 700px) {
-    .flow {
-      grid-template-columns: 1fr;
-    }
     .gallery {
       grid-template-columns: 1fr 1fr;
     }

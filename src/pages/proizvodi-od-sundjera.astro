@@ -9,124 +9,68 @@ import s4 from '../assets/gallery/sundjeri/sundjeri-4.webp';
 import s5 from '../assets/gallery/sundjeri/sundjeri-5.webp';
 import s7 from '../assets/gallery/sundjeri/sundjeri-7.webp';
 
-/* Ažuriraj datum kad menjaš sadržaj strane (prikazuje se čitaocima) */
-const updated = { iso: '2026-11-28', label: '28. novembar 2026.' };
-
 const base = Astro.site ?? Astro.url.origin;
 const canonical = new URL(Astro.url.pathname, base).href;
 const home = new URL('/', base).href;
 
 const title = 'Proizvodi od sunđera po meri - ulošci i podloge | Lass Projekt';
 const description =
-  'Proizvodi od sunđera po meri: zaštitni ulošci za ambalažu, podloge i obloge od PU, PE i EVA sunđera. Sečenje, štancovanje i CNC oblikovanje. Lass Projekt.';
+  'Proizvodi od sunđera po meri: sunđerasti ulošci za ambalažu, zaštitni elementi, podloge i obloge prema vašem proizvodu. Pouzdana zaštita i precizna izrada.';
 
 /* ---------- Sadržaj ---------- */
 const facts = [
-  ['Materijali', 'PU, PE (EPE, XLPE) i EVA sunđer'],
-  ['Obrada', 'Sečenje, štancovanje, CNC oblikovanje, laminiranje'],
-  ['Proizvodi', 'Ulošci, podloge, obloge, profili, separatori'],
-  ['Namena', 'Zaštita, pakovanje, skladištenje, industrija'],
-  ['Izrada', 'Po crtežu, uzorku ili dimenzijama proizvoda']
+  ['Proizvodi', 'Ulošci, zaštitni elementi, podloge, obloge'],
+  ['Namena', 'Zaštita, pakovanje, skladištenje, transport'],
+  ['Primena', 'Industrija, proizvodnja, trgovina'],
+  ['Izrada', 'Po nacrtu, uzorku, fotografiji ili dimenzijama']
 ];
 
 const program = [
-  { t: 'Sunđerasti ulošci za ambalažu', p: 'Ležišta po obliku proizvoda: sprečavaju pomeranje i ublažavaju udarce i vibracije.' },
-  { t: 'Zaštitne podloge', p: 'Ravni komadi sunđera ispod proizvoda ili između slojeva robe.' },
-  { t: 'Bočne i ugaone zaštite', p: 'Štite ivice i uglove proizvoda tokom transporta.' },
-  { t: 'Unutrašnje obloge', p: 'Oblaganje kofera, kutija, transportnih sanduka i zaštitnih kućišta.' },
-  { t: 'Razdelnici i separatori', p: 'Odvajaju više proizvoda ili komponenti unutar iste ambalaže.' },
-  { t: 'Zaštitni i profilisani sunđeri', p: 'U i L profili, talasaste i konvolutne površine za veću površinu kontakta.' },
+  { t: 'Sunđerasti ulošci za ambalažu', p: 'Prilagođeni obliku i dimenzijama proizvoda, da proizvod sigurno stoji na svom mestu u kutiji.' },
+  { t: 'Zaštitni sunđerasti elementi', p: 'Za sigurnije pakovanje, skladištenje i transport proizvoda.' },
+  { t: 'Sunđeraste podloge i obloge', p: 'Za različite industrijske i komercijalne namene.' },
+  { t: 'Sunđerasti elementi po meri', p: 'Različiti oblici, debljine i dimenzije, prema nameni proizvoda.' },
+  { t: 'Specijalno oblikovani proizvodi', p: 'Izrađeni prema nacrtima, uzorcima i zahtevima kupaca.' },
 ];
 
-const inlay = [
-  ['Pojedinačna ležišta', 'za proizvode, pribor i dodatnu opremu.'],
-  ['Plitka udubljenja i duboke komore', 'prema visini komponente i potrebnom zazoru.'],
-  ['Kanali za kablove', 'da kablovi i dodaci imaju svoje mesto.'],
-  ['Ležišta za alat', 'za stabilno pozicioniranje i lako vraćanje alata na mesto.'],
-  ['Odvojeni prostori', 'za više komponenti u istoj kutiji.'],
-  ['Nepravilni oblici', 'geometriju definišemo prema crtežu ili dostavljenom uzorku.'],
+const protect = [
+  ['Sigurno pozicioniranje', 'Uložak drži proizvod na predviđenom mestu, pa se ne pomera u kutiji.'],
+  ['Manje oštećenja', 'Smanjuje mogućnost oštećenja proizvoda pri rukovanju.'],
+  ['Zaštita u transportu', 'Dodatna zaštita dok se proizvod skladišti i prevozi.'],
 ];
 
 const gallery = [
   { img: s1, alt: 'Sunđerasti ulošci za ambalažu po meri - primer 1' },
-  { img: s2, alt: 'Zaštitni ulošci od sunđera sa ležištima za proizvode - primer 2' },
+  { img: s2, alt: 'Zaštitni sunđerasti ulošci za proizvode - primer 2' },
   { img: s3, alt: 'Proizvodi od sunđera po meri - primer 3' },
-  { img: s4, alt: 'Zaštitne podloge i obloge od sunđera - primer 4' },
-  { img: s5, alt: 'Ulošci od PU, PE i EVA sunđera - primer 5' },
-  { img: s7, alt: 'Profilisani i štancovani sunđerasti elementi - primer 6' },
-];
-
-const materials = [
-  ['Poliuretanski sunđer (PU)', 'Mekši sunđer otvorene ćelijske strukture. Za osetljive površine, lakše proizvode i komponente nepravilnog oblika. Različite formulacije daju različitu mekoću, elastičnost i otpornost na sabijanje.'],
-  ['Polietilenski sunđer (PE, EPE, XLPE)', 'Zatvorene ćelijske strukture: veća otpornost, stabilnost oblika i manja apsorpcija vlage. Za teže proizvode, alate i delove koji se često pakuju i raspakuju.'],
-  ['EVA sunđer', 'Gušći i čvršći materijal za precizna ležišta sa jasnim ivicama: kofere, prezentacionu ambalažu i tehničke setove. Slojevi različitih boja daju vizuelni kontrast.'],
-  ['Antistatički (ESD) sunđer', 'Za elektronske komponente osetljive na elektrostatičko pražnjenje. Svojstva određuje specifikacija i merenje otpora, a ne boja sunđera. Dostupnost varijanti proverite na upit.'],
-];
-
-const compare = [
-  ['PU sunđer', 'Otvorena ćelijska struktura, mekan i elastičan', 'Osetljive površine, lakši i nepravilni proizvodi'],
-  ['PE / EPE sunđer', 'Zatvorena ćelijska struktura, manja apsorpcija vlage', 'Teži proizvodi, alati, delovi koji se često pakuju'],
-  ['XLPE sunđer', 'Umrežen polietilen, fina i ujednačena struktura', 'Ulošci i podloge koji traže ujednačenu strukturu'],
-  ['EVA sunđer', 'Gušći i čvršći materijal', 'Precizna ležišta, kofere, tehnički setovi'],
-];
-
-const tech = [
-  ['CNC oblikovanje i glodanje', 'Digitalni nacrt vodi mašinu pri izradi udubljenja, kanala, ležišta i složenih kontura. Pogodno za uloške sa više nivoa dubine i nepravilne oblike.'],
-  ['Štancovanje sunđera', 'Za veći broj komada istog oblika: materijal se pritiskom izdvaja ispod namenski izrađenog štanc alata. Brzo i ujednačeno za ravne uloške, podloge i pregrade.'],
-  ['Konturno i linijsko sečenje', 'Sečenje blokova i ploča na zadatu debljinu, širinu i dužinu, kao i lučni i zakošeni profili. Deljenjem na tanje slojeve racionalnije koristimo veće blokove.'],
-  ['Laminiranje i spajanje slojeva', 'Kada je potrebna veća debljina ili kombinacija svojstava, spajamo slojeve različitih gustina, tvrdoća i boja. Moguća je i samolepljiva podloga za lakšu montažu.'],
-];
-
-const howTo = [
-  ['Odredite masu i osetljivost proizvoda', 'Teži delovi traže čvršće materijale i veće kontaktne površine, a osetljive površine mekše strukture koje smanjuju rizik od ogrebotina.'],
-  ['Izaberite vrstu sunđera', 'PU za mekšu zaštitu, PE za veću otpornost i stabilnost oblika, EVA za precizna ležišta sa jasnim ivicama.'],
-  ['Odredite debljinu i raspored ležišta', 'Dubinu ležišta podešavamo prema visini komponente, potrebnom zazoru i debljini materijala ispod nje.'],
-  ['Razmislite o upotrebi', 'Jednokratno pakovanje i višekratna upotreba traže različite materijale. Javite nam i uslove skladištenja.'],
-  ['Uskladite uložak sa kutijom', 'Dimenzije uloška usklađujemo sa unutrašnjim merama ambalaže, da proizvod, uložak i kutija čine celinu.'],
-];
-
-const steps = [
-  ['Pošaljete dokumentaciju', 'Tehnički crtež, 3D model, uzorak ili dimenzije predmeta koji treba zaštititi.'],
-  ['Određujemo dimenzije', 'Spoljne mere, dubinu ležišta, debljinu zidova i raspored zaštitnih površina.'],
-  ['Probni komad', 'Pre serije proveravamo naleganje, položaj i dimenzije, a po potrebi korigujemo.'],
-  ['Serijska izrada', 'Za ponovljene porudžbine čuvamo digitalnu dokumentaciju, pa ležišta ostaju ista.'],
-];
-
-const qc = [
-  ['Gustina materijala', 'odnos mase i zapremine, izražen u kg/m³.'],
-  ['Tvrdoća (IFD/ILD)', 'sila potrebna da se uzorak sabije za određeni procenat visine.'],
-  ['Trajna deformacija', 'promena debljine posle propisanog opterećenja i oporavka.'],
-  ['Dimenzije i debljina', 'spoljni format, dubina ležišta, širina kanala i tolerancije sečenja.'],
-  ['Kvalitet spojeva', 'zalepljeni slojevi i samolepljive površine.'],
+  { img: s4, alt: 'Sunđeraste podloge i obloge - primer 4' },
+  { img: s5, alt: 'Sunđerasti elementi različitih oblika - primer 5' },
+  { img: s7, alt: 'Specijalno oblikovani sunđerasti proizvodi - primer 6' },
 ];
 
 const why = [
-  ['Izrada po meri', 'Po crtežu, 3D modelu, uzorku ili dimenzijama proizvoda.'],
-  ['PU, PE, XLPE i EVA', 'Materijal biramo prema masi, osetljivosti i nameni proizvoda.'],
-  ['Više tehnika obrade', 'CNC oblikovanje, štancovanje, sečenje i laminiranje.'],
-  ['Kontrola svojstava', 'Dimenzije, gustina, tvrdoća i kvalitet spojeva.'],
-  ['Ponovljivost serija', 'Digitalna dokumentacija čuva oblik i položaj ležišta.'],
-  ['Uložak i kutija kao celina', 'Sunđer usklađen sa unutrašnjim merama ambalaže.'],
+  ['Izrada po meri', 'Svaki proizvod prilagođavamo njegovoj nameni i zahtevima kupca.'],
+  ['Precizno oblikovanje', 'Izrađujemo elemente različitih oblika i dimenzija.'],
+  ['Zaštita proizvoda', 'Rešenja koja doprinose sigurnijem skladištenju, pakovanju i transportu.'],
+  ['Široka primena', 'Proizvodi za industriju, proizvodne pogone, trgovinu i druge delatnosti.'],
+  ['Fleksibilnost', 'Mogućnost realizacije različitih zahteva i količina.'],
+  ['Isporuka širom Srbije', 'Dostupni smo kupcima na celoj teritoriji Srbije.'],
 ];
 
-const order = [
-  'Dimenzije proizvoda, crtež ili uzorak',
-  'Namena: zaštita, pakovanje, skladištenje ili industrijska upotreba',
-  'Potrebna količina',
-  'Jednokratna ili višekratna upotreba',
-  'Zaštita osetljive površine ili ublažavanje udaraca u transportu',
-  'Unutrašnje mere kutije, ako se uložak ugrađuje u ambalažu',
+const steps = [
+  ['Pošaljete podatke', 'Dimenzije, fotografiju, uzorak ili tehnički nacrt proizvoda.'],
+  ['Predlažemo rešenje', 'Razmatramo vaše potrebe i predlažemo odgovarajuće rešenje.'],
+  ['Izrada po meri', 'Izrađujemo sunđerasti uložak ili element prema vašem proizvodu.'],
+  ['Isporuka širom Srbije', 'Rok i način isporuke dogovaramo unapred.'],
 ];
 
 const faq = [
-  { q: 'Šta su sunđerasti ulošci za ambalažu i čemu služe?', a: 'Sunđerasti ulošci su zaštitni elementi sa ležištima oblikovanim prema proizvodu. Sprečavaju pomeranje proizvoda u kutiji i ublažavaju udarce i vibracije u transportu, jer se opterećenje raspoređuje preko predviđenih kontaktnih površina.' },
-  { q: 'Koja je razlika između PU i PE sunđera?', a: 'PU sunđer je mekši i ima otvorenu ćelijsku strukturu, pa je pogodan za osetljive površine i lakše proizvode. PE sunđer ima zatvorenu strukturu, veću otpornost i stabilnost oblika i manje upija vlagu, pa se koristi za teže proizvode i alate.' },
-  { q: 'Šta je EVA sunđer i gde se koristi?', a: 'EVA je gušći i čvršći penasti materijal koji omogućava precizna ležišta sa jasno definisanim ivicama. Koristi se za unutrašnjost transportnih kofera, prezentacionu ambalažu i tehničke setove, a slojevi različitih boja mogu da označe mesto alata.' },
-  { q: 'Šta je razlika između EPE i XLPE sunđera?', a: 'EPE je ekspandirani polietilen, a XLPE se dobija umrežavanjem polietilena i ima finiju, ujednačenu ćelijsku strukturu. Oba su polietilenski sunđeri zatvorene strukture.' },
-  { q: 'Koja je razlika između gustine i tvrdoće sunđera?', a: 'Gustina pokazuje koliko mase sunđer ima u određenoj zapremini (kg/m³). Tvrdoća, odnosno IFD/ILD vrednost, opisuje otpor sabijanju. To su dve različite karakteristike, pa se biraju zasebno prema nameni proizvoda.' },
-  { q: 'Kako se sunđer seče i oblikuje po meri?', a: 'Kombinujemo CNC oblikovanje za ležišta i složene konture, štancovanje za veće serije istih komada, konturno i linijsko sečenje za zadate dimenzije i laminiranje za spajanje slojeva različitih svojstava.' },
-  { q: 'Šta da pošaljem za izradu uloška po meri?', a: 'Dovoljan je tehnički crtež, 3D model, uzorak ili dimenzije predmeta koji treba zaštititi, uz podatke o nameni i količini. Na osnovu toga određujemo dimenzije, dubinu ležišta i debljinu zidova, a pre serije po potrebi pravimo probni komad.' },
-  { q: 'Mogu li sunđerasti uložak da usklade sa kutijom?', a: 'Da. Dimenzije uloška usklađujemo sa unutrašnjim merama kartonske kutije, pa proizvod, zaštitni element i ambalaža čine celinu. Kutije po meri takođe izrađujemo u Lass Projektu.' },
+  { q: 'Šta su sunđerasti ulošci za ambalažu?', a: 'Sunđerasti ulošci su zaštitni elementi izrađeni prema obliku i dimenzijama proizvoda. Omogućavaju sigurno pozicioniranje proizvoda u kutiji i smanjuju mogućnost oštećenja tokom skladištenja i transporta.' },
+  { q: 'Da li izrađujete proizvode od sunđera po meri?', a: 'Da. Sunđerasti elementi se izrađuju u različitim oblicima, dimenzijama i debljinama, prema zahtevima i nameni svakog proizvoda, uključujući specijalno oblikovane proizvode po nacrtu ili uzorku.' },
+  { q: 'Šta da pošaljem za ponudu?', a: 'Pošaljite dimenzije, fotografiju, uzorak ili tehnički nacrt proizvoda. Razmotrićemo vaše potrebe i predložiti odgovarajuće rešenje.' },
+  { q: 'Kako se izrađuju sunđerasti elementi?', a: 'Sunđer sečemo CNC laserom po konturi, a za ponovljive oblike koristimo i prosecanje na štancni. Način izrade biramo prema obliku i nameni elementa.' },
+  { q: 'Koje količine možete da izradite?', a: 'Realizujemo različite zahteve i količine. Javite nam potrebnu količinu i dimenzije, pa ćemo predložiti odgovarajuće rešenje.' },
+  { q: 'Da li isporučujete širom Srbije?', a: 'Da. Dostupni smo kupcima na celoj teritoriji Srbije. Rok i način isporuke dogovaramo unapred.' },
 ];
 
 /* ---------- Strukturirani podaci (FAQ se renderuje iz istog niza) ---------- */
@@ -170,12 +114,12 @@ const ld = [
           <span class='l2'>po meri</span>
         </h1>
         <p class='lead'>
-          Zaštitni ulošci za ambalažu, podloge, obloge i oblikovani elementi od PU, PE i EVA sunđera. Izrađujemo ih
-          prema dimenzijama, crtežu ili uzorku vašeg proizvoda, sečenjem, štancovanjem i CNC oblikovanjem.
+          U kompaniji LASS PROJEKT izrađujemo proizvode od sunđera prilagođene potrebama industrije, proizvodnje,
+          pakovanja i svakodnevne upotrebe: sunđerasti ulošci, zaštitni elementi, podloge i obloge.
         </p>
         <div class='cta'>
           <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
-          <a class='btn btn-ghost' href='#program'>Šta izrađujemo</a>
+          <a class='btn btn-ghost' href='#program'>Šta proizvodimo</a>
         </div>
       </div>
 
@@ -196,9 +140,9 @@ const ld = [
           </div>
         </div>
         <ul class='chips' aria-label='Ključne osobine'>
-          <li>PU, PE i EVA sunđer</li>
-          <li>CNC i štancovanje</li>
           <li>Izrada po meri</li>
+          <li>Zaštitni ulošci</li>
+          <li>Svi oblici i debljine</li>
         </ul>
       </div>
     </div>
@@ -212,10 +156,10 @@ const ld = [
           <span class='eyebrow'>Ukratko</span>
           <h2 id='sta-su'>Šta su proizvodi od sunđera po meri?</h2>
           <p class='big-p'>
-            Proizvodi od sunđera po meri su <strong>zaštitni ulošci, podloge, obloge i oblikovani delovi</strong> od
-            poliuretanskog (PU), polietilenskog (PE) i EVA sunđera, izrađeni prema dimenzijama, crtežu ili uzorku vašeg
-            proizvoda. Koriste se za zaštitu, pakovanje, skladištenje i industrijsku upotrebu. LASS PROJEKT ih izrađuje
-            sečenjem, štancovanjem, CNC oblikovanjem i spajanjem slojeva.
+            Proizvodi od sunđera po meri su <strong>sunđerasti ulošci za ambalažu, zaštitni elementi, podloge i
+            obloge</strong> izrađeni u oblicima, dimenzijama i debljinama koje odgovaraju vašem proizvodu. Omogućavaju
+            sigurno pozicioniranje proizvoda i smanjuju mogućnost oštećenja tokom skladištenja i transporta. Specijalizovani
+            smo za njihovu izradu prema zahtevima i nameni svakog proizvoda.
           </p>
         </div>
         <dl class='facts'>
@@ -235,10 +179,10 @@ const ld = [
     <div class='wrap'>
       <header class='head reveal'>
         <span class='eyebrow'>Naš program</span>
-        <h2 id='program-title'>Šta izrađujemo od sunđera</h2>
+        <h2 id='program-title'>Šta proizvodimo?</h2>
         <p>
-          Sunđerasti proizvodi štite robu od kontakta sa tvrdim površinama, ogrebotina i udaraca. Svaki element
-          prilagođavamo obliku proizvoda i uslovima u kojima se koristi.
+          Izrađujemo sunđeraste elemente različitih oblika, dimenzija i debljina, prema zahtevima i nameni svakog
+          proizvoda.
         </p>
       </header>
 
@@ -251,25 +195,6 @@ const ld = [
           </article>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- ================= ULOŠCI ================= -->
-  <section class='sec' aria-labelledby='ulosci-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Zaštita u transportu</span>
-        <h2 id='ulosci-title'>Sunđerasti ulošci za ambalažu</h2>
-        <p>
-          Oblik uloška prati konture proizvoda, pa se opterećenje raspoređuje preko predviđenih kontaktnih površina,
-          bez nepotrebnog pritiska na osetljive delove. Evo šta sve može da sadrži jedan uložak.
-        </p>
-      </header>
-      <ul class='checks'>
-        {inlay.map(([t, d]) => (
-          <li class='reveal'><strong>{t}:</strong> {d}</li>
-        ))}
-      </ul>
     </div>
   </section>
 
@@ -302,154 +227,30 @@ const ld = [
     </div>
   </section>
 
-  <!-- ================= MATERIJALI ================= -->
-  <section class='sec' aria-labelledby='mat-title'>
+  <!-- ================= ZAŠTITNI ULOŠCI ================= -->
+  <section class='sec' aria-labelledby='ulosci-title'>
     <div class='wrap'>
       <header class='head reveal'>
-        <span class='eyebrow'>Izbor materijala</span>
-        <h2 id='mat-title'>PU, PE, XLPE i EVA sunđer: šta izabrati?</h2>
+        <span class='eyebrow'>Zaštita proizvoda</span>
+        <h2 id='ulosci-title'>Zaštitni sunđerasti ulošci</h2>
         <p>
-          Nisu svi sunđeri pogodni za istu namenu. Materijal biramo prema masi proizvoda, osetljivosti površine,
-          potrebnom ublažavanju udara, učestalosti korišćenja i uslovima skladištenja.
+          Posebnu pažnju posvećujemo izradi zaštitnih sunđerastih uložaka koji omogućavaju sigurno pozicioniranje
+          proizvoda i pružaju dodatnu zaštitu tokom skladištenja i transporta.
         </p>
       </header>
-
-      <div class='why four'>
-        {materials.map(([t, d]) => (
+      <div class='why three'>
+        {protect.map(([t, d]) => (
           <article class='reveal'>
             <h3>{t}</h3>
             <p>{d}</p>
           </article>
         ))}
       </div>
-
-      <div class='table-wrap reveal'>
-        <table>
-          <caption>Vrste sunđera i njihova najčešća upotreba</caption>
-          <thead>
-            <tr><th scope='col'>Materijal</th><th scope='col'>Osobine</th><th scope='col'>Najčešća upotreba</th></tr>
-          </thead>
-          <tbody>
-            {compare.map(([a, b, c]) => (
-              <tr><th scope='row'>{a}</th><td>{b}</td><td>{c}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= OBRADA ================= -->
-  <section class='sec' aria-labelledby='obrada-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Tehnologija</span>
-        <h2 id='obrada-title'>CNC sečenje, štancovanje i oblikovanje sunđera</h2>
-        <p>
-          Postupak zavisi od geometrije elementa, vrste materijala i količine. Kombinujemo više tehnika da bismo dobili
-          traženi oblik i ponovljive dimenzije.
-        </p>
-      </header>
-
-      <div class='two'>
-        {tech.map(([t, d]) => (
-          <article class='card reveal'>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </article>
-        ))}
-      </div>
       <p class='lead-p reveal'>
-        Kod višeslojnih uložaka kontrastni slojevi olakšavaju vizuelnu kontrolu: kad se alat izvadi iz ležišta, promena
-        boje pokazuje da je pozicija prazna. Štanc alate za sunđer izrađujemo sami, pogledajte
-        <a class='inline' href='/proizvodnja-alata-za-kartonsku-ambalazu-i-pet-foliju'> izradu alata za štancanje</a> i
-        <a class='inline' href='/obrada-drveta-na-cnc-masinama'> CNC obradu</a>.
+        Sunđerasti uložak najčešće ide u kutiju. Pored sunđera izrađujemo i
+        <a class='inline' href='/transportne-kartonske-kutije'>kartonske kutije po meri</a>, pa proizvod, uložak i
+        ambalažu možete dobiti na jednom mestu.
       </p>
-    </div>
-  </section>
-
-  <!-- ================= SAVET (HOW-TO) ================= -->
-  <section class='sec' aria-labelledby='savet-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Stručni savet</span>
-        <h2 id='savet-title'>Kako izabrati pravi sunđer u 5 koraka</h2>
-        <p>
-          Savet proizvodnog tima Lass Projekt, koji svakodnevno izrađuje sunđerasne uloške i zaštitne elemente.
-          Ažurirano: <time datetime={updated.iso}>{updated.label}</time>
-        </p>
-      </header>
-      <ol class='howto'>
-        {howTo.map(([t, d]) => (
-          <li class='reveal'>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- ================= IZRADA PO CRTEŽU ================= -->
-  <section class='sec' aria-labelledby='crtez-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Naručivanje</span>
-        <h2 id='crtez-title'>Izrada prema crtežu, uzorku i dimenzijama</h2>
-        <p>
-          Kupac može da dostavi tehnički crtež, 3D model, uzorak ili samo dimenzije predmeta. Za proizvod koji ide u
-          kartonsku kutiju, uložak usklađujemo sa njenim unutrašnjim merama.
-        </p>
-      </header>
-      <ol class='steps'>
-        {steps.map(([t, d], i) => (
-          <li class='reveal'>
-            <span class='step-n' aria-hidden='true'>{i + 1}</span>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- ================= KONTROLA ================= -->
-  <section class='sec' aria-labelledby='qc-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Kontrola kvaliteta</span>
-        <h2 id='qc-title'>Kontrola dimenzija i svojstava materijala</h2>
-        <p>
-          Kod sunđera nije dovoljno proveriti spoljne dimenzije. Za pravilnu funkciju važni su i gustina, tvrdoća,
-          povratak u prvobitni oblik i ponašanje materijala pod pritiskom.
-        </p>
-      </header>
-      <ul class='checks'>
-        {qc.map(([t, d]) => (
-          <li class='reveal'><strong>{t}:</strong> {d}</li>
-        ))}
-      </ul>
-
-      <div class='versus reveal'>
-        <h3>Gustina i tvrdoća sunđera: u čemu je razlika?</h3>
-        <div class='vs-grid'>
-          <div>
-            <h4>Gustina</h4>
-            <ul>
-              <li>Koliko mase materijal ima u određenoj zapremini</li>
-              <li>Izražava se u kg/m³</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Tvrdoća (IFD/ILD)</h4>
-            <ul>
-              <li>Otpor materijala pri sabijanju</li>
-              <li>Sila za sabijanje uzorka za određeni procenat visine</li>
-            </ul>
-          </div>
-        </div>
-        <p>Zato se ove karakteristike biraju zasebno, prema nameni proizvoda.</p>
-      </div>
     </div>
   </section>
 
@@ -458,10 +259,10 @@ const ld = [
     <div class='wrap'>
       <header class='head reveal'>
         <span class='eyebrow'>Zašto Lass Projekt</span>
-        <h2 id='zasto-title'>Zašto odabrati Lass Projekt za proizvode od sunđera?</h2>
+        <h2 id='zasto-title'>Zašto odabrati Lass Projekt?</h2>
         <p>
-          Porodična firma sa višegodišnjim iskustvom, koja sunđerasti uložak, kutiju i alat radi na jednom mestu.
-          Dostupni smo kupcima na celoj teritoriji Srbije.
+          Porodična firma sa višegodišnjim iskustvom. Naš cilj je da svaki proizvod dobije zaštitu i oblik koji
+          odgovaraju njegovoj nameni.
         </p>
       </header>
       <div class='why six'>
@@ -475,21 +276,26 @@ const ld = [
     </div>
   </section>
 
-  <!-- ================= PONUDA ================= -->
-  <section class='sec' aria-labelledby='order-title'>
+  <!-- ================= OD IDEJE DO PROIZVODA ================= -->
+  <section class='sec' aria-labelledby='ideja-title'>
     <div class='wrap'>
       <header class='head reveal'>
-        <span class='eyebrow'>Zatražite ponudu</span>
-        <h2 id='order-title'>Šta nam je potrebno za ponudu</h2>
+        <span class='eyebrow'>Naručivanje</span>
+        <h2 id='ideja-title'>Od ideje do gotovog proizvoda</h2>
         <p>
-          Na osnovu podataka razmotrićemo odgovarajuću vrstu sunđera, debljinu i način obrade.
+          Imate proizvod koji zahteva posebnu zaštitu ili vam je potreban sunđerasti uložak izrađen prema njegovom
+          obliku? Pošaljite nam dimenzije, fotografiju, uzorak ili tehnički nacrt.
         </p>
       </header>
-      <ul class='checks'>
-        {order.map((o) => (
-          <li class='reveal'>{o}</li>
+      <ol class='steps'>
+        {steps.map(([t, d], i) => (
+          <li class='reveal'>
+            <span class='step-n' aria-hidden='true'>{i + 1}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
         ))}
-      </ul>
+      </ol>
     </div>
   </section>
 
@@ -515,12 +321,13 @@ const ld = [
   <section class='sec last' aria-labelledby='cta-title'>
     <div class='wrap'>
       <div class='final reveal'>
-        <h2 id='cta-title'>Treba vam sunđerasti uložak ili zaštitni element?</h2>
+        <h2 id='cta-title'>Zatražite ponudu</h2>
         <p>
-          Pošaljite dimenzije, crtež ili uzorak proizvoda, uz namenu i količinu. Javićemo vam se sa predlogom materijala
-          i ponudom.
+          Kontaktirajte nas i predstavite nam svoj zahtev za sunđerasti uložak ili proizvod od sunđera. Zajedno ćemo
+          pronaći odgovarajuće rešenje za vaše poslovanje.
         </p>
         <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
+        <span class='note'>LASS PROJEKT – Zaštita i preciznost u svakom detalju.</span>
       </div>
     </div>
   </section>

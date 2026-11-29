@@ -1,5 +1,4 @@
 ---
-// import Logo from './Logo.astro';
 const year = new Date().getFullYear();
 
 const phones = [
@@ -77,21 +76,12 @@ const services = [
         </ul>
       </nav>
 
-      <nav class='f-links' aria-labelledby='f-links-title'>
-        <h3 id='f-links-title'>Na stranici</h3>
-        <ul>
-          <li><a href='#kutija'>3D Kutije</a></li>
-          <li><a href='#asortiman'>Asortiman</a></li>
-          <li><a href='#ponuda'>Ponuda i kontakt</a></li>
-        </ul>
-      </nav>
-    </div>
-
-    <div class='footer-bottom'>
-      <p>© {year} Lass Projekt. Sva prava zadržana.</p>
-      <div class='footer-bottom-end'>
-        <p class='credits'>Web sajt izradio: <a href='https://webdok.rs' target='_blank' rel='noopener'>WebDok</a></p>
-        <a href='#'>Nazad na vrh</a>
+      <div class='f-legal'>
+        <div class='f-legal-info'>
+          <p>© {year} Lass Projekt. Sva prava zadržana.</p>
+          <p class='credits'>Web sajt izradio: <a href='https://webdok.rs' target='_blank' rel='noopener'>WebDok</a></p>
+        </div>
+        <a class='to-top' href='#'>Nazad na vrh</a>
       </div>
     </div>
   </div>
@@ -320,35 +310,31 @@ const services = [
     font-size: var(--fs-100);
     color: var(--text-600);
   }
-  .f-links a {
-    font-size: var(--fs-200);
-    transition: color 0.25s ease;
-  }
-  .f-links a:hover,
-  .footer-bottom a:hover {
-    color: var(--gold);
-  }
-
-  .footer-bottom {
+  .f-legal {
+    align-self: stretch; /* cela visina kolone: info gore, "Nazad na vrh" dole */
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     justify-content: space-between;
-    gap: var(--space-300) var(--space-500);
-    margin-top: var(--space-800);
-    padding-top: var(--space-400);
-    border-top: 1px solid var(--line);
+    gap: var(--space-400);
     font-size: var(--fs-100);
+    text-align: right;
     color: var(--text-600);
   }
-  .footer-bottom p {
+  .f-legal p {
     font-size: inherit;
   }
-  .footer-bottom-end {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-300) var(--space-500);
-    justify-content: space-between;
+  .f-legal-info {
+    display: grid;
+    gap: var(--space-200);
+  }
+  .to-top {
     width: 100%;
+    align-self: flex-end;
+    transition: color 0.25s ease;
+  }
+  .to-top:hover,
+  .to-top:focus-visible {
+    color: var(--gold);
   }
   .credits a {
     font-weight: 600;
@@ -417,6 +403,10 @@ const services = [
     .tile-act {
       opacity: 1;
       transform: none;
+    }
+
+    .f-legal {
+      text-align: left;
     }
   }
 

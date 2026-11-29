@@ -8,72 +8,52 @@ import s3 from '../assets/gallery/samosklopive/samosklopive-3.jpg';
 import s4 from '../assets/gallery/samosklopive/samosklopive-4.jpg';
 import s5 from '../assets/gallery/samosklopive/samosklopive-5.jpg';
 
-/* Ažuriraj datum kad menjaš sadržaj strane (prikazuje se čitaocima) */
-const updated = { iso: '2026-11-26', label: '26. novembar 2026.' };
-
 const base = Astro.site ?? Astro.url.origin;
 const canonical = new URL(Astro.url.pathname, base).href;
 const home = new URL('/', base).href;
 
 const title = 'Samosklopive kartonske kutije po meri | Lass Projekt';
 const description =
-  'Samosklopive kartonske kutije po meri: kutije sa automatskim dnom od troslojnog i petoslojnog kartona, brzo pakovanje i ušteda prostora. Proizvodnja Lass Projekt.';
+  'Samosklopive kartonske kutije po meri: praktično pakovanje, kutije sa poklopcem i štampom, od 100 komada do velikih serija. Proizvodnja Lass Projekt.';
 
 /* ---------- Sadržaj ---------- */
 const facts = [
-  ['Tip', 'Kutija sa automatskim dnom'],
-  ['Skladištenje', 'Ravno složena'],
-  ['Dno', 'Zaključava se samo pri rastvaranju'],
-  ['Materijal', 'Talasasti karton, talas E, B ili C'],
+  ['Konstrukcija', 'Više preklopa, ručno se sklapa'],
+  ['Prednosti', 'Estetski izgled, čvrstoća, praktičnost'],
+  ['Skladištenje', 'Zauzimaju manje prostora'],
   ['Dimenzije', 'Po meri, prema vašem proizvodu'],
-  ['Štampa', 'Višebojna, za isticanje vašeg brenda']
+  ['Opcije', 'Poklopac, specijalno zatvaranje, štampa'],
+  ['Količine', 'Od 100 komada do velikih serija']
 ];
 
-/* Ikonice: [putanja, tip] - ravno / rastvaranje / zaključano */
-const cube = 'M60 6L100 26V64L60 84L20 64V26Z M20 26L60 46L100 26 M60 46V84';
-const fold = [
-  { d: 'M10 38H110V54H10Z M37 38V54 M63 38V54 M90 38V54', dash: false, tick: '', t: 'Ravno složena', p: 'Kutija se skladišti ravno, sa zalepljenim bočnim šavom, pa zauzima tek mali deo prostora koji zauzima gotova kutija.' },
-  { d: cube, dash: true, tick: '', t: 'Rastvaranje', p: 'Blagim pritiskom na bočne ivice kutija se rastvara u pravougaoni oblik, bez alata i bez posebne obuke.' },
-  { d: cube, dash: false, tick: 'M50 62l8 8 14-16', t: 'Dno se zaključava', p: 'Preklopi dna se sami uklope i drže oblik, pa za dno nije potrebna traka. Ostaje samo zatvaranje gornjih klapni.' },
+const program = [
+  { t: 'Kutije različitih dimenzija', p: 'Samosklopive kutije prema željenim dimenzijama, obliku i nameni.' },
+  { t: 'Poklopac i specijalno zatvaranje', p: 'Kutije sa poklopcem i specijalnim načinom zatvaranja.' },
+  { t: 'Kutije sa štampom', p: 'Višebojna štampa za isticanje vašeg brenda i proizvoda.' },
+  { t: 'Specijalne konstrukcije', p: 'Rešenja izrađena prema zahtevima kupca.' },
 ];
 
 const benefits = [
-  ['Ušteda prostora', 'Ravno složene kutije zauzimaju višestruko manje mesta u magacinu od gotovih, pa lakše planirate zalihe.'],
-  ['Brže pakovanje', 'Nema ručnog sklapanja dna ni lepljenja trakom, što je važno kod većih serija i e-trgovine.'],
-  ['Čvrsto dno', 'Zaključano dno nosi lake i srednje teške proizvode, a za veći teret biramo petoslojni karton.'],
-  ['Izrada po meri', 'Dimenzije i vrsta kartona prilagođavaju se vašem proizvodu, uz alat za štancanje koji izrađujemo sami.'],
+  ['Estetski izgled', 'Uredne kutije profesionalnog izgleda, koje lepo prezentuju proizvod i vaš brend.'],
+  ['Čvrstoća', 'Veći broj preklopa daje čvršću kutiju i bolju zaštitu proizvoda.'],
+  ['Praktičnost', 'Lako se ručno sklapaju, zauzimaju manje prostora u skladištu i omogućavaju brzo pakovanje.'],
 ];
 
-const compare = [
-  ['Sklapanje', 'Rastvaranje, dno se zaključava samo', 'Ručno sklapanje svih klapni'],
-  ['Dno kutije', 'Automatsko, bez trake', 'Najčešće se lepi trakom'],
-  ['Skladištenje', 'Ravno složene, zauzimaju malo mesta', 'Ravno složene, ali dno se formira ručno'],
-  ['Pakovanje serija', 'Brže, manje ručnog rada', 'Sporije zbog sklapanja dna'],
-  ['Alat za štancanje', 'Potreban za svaku dimenziju', 'Zavisi od konstrukcije'],
-  ['Najbolje za', 'Serije, e-trgovinu, lake i srednje teške proizvode', 'Teže proizvode i manje serije'],
+const industries = [
+  ['Industrija i proizvodnja', 'Industrijske i proizvodne kompanije.'],
+  ['Kozmetika i farmacija', 'Kozmetički i farmaceutski proizvodi.'],
+  ['Prehrambena industrija', 'Prehrambena i konditorska industrija, uz odgovarajući materijal za kontakt sa hranom.'],
+  ['Online prodavnice', 'Internet trgovina i brzo pakovanje pošiljki.'],
+  ['Poklon-program i maloprodaja', 'Pakovanje i prezentacija proizvoda na polici.'],
+  ['Različiti proizvodi', 'Pakovanje i prezentacija različitih proizvoda.'],
 ];
 
 const gallery = [
   { img: s1, alt: 'Samosklopive kartonske kutije po meri - primer 1' },
-  { img: s2, alt: 'Samosklopive kutije sa automatskim dnom - primer 2' },
-  { img: s3, alt: 'Kartonske kutije za pakovanje sa zaključavajućim dnom - primer 3' },
+  { img: s2, alt: 'Samosklopive kutije različitih dimenzija - primer 2' },
+  { img: s3, alt: 'Kartonske kutije za pakovanje sa poklopcem - primer 3' },
   { img: s4, alt: 'Kartonska ambalaža samosklopivog tipa - primer 4' },
   { img: s5, alt: 'Proizvodnja kartonskih kutija, gotove samosklopive kutije - primer 5' },
-];
-
-const uses = [
-  { t: 'E-trgovina i otprema', p: 'Samosklopive kutije za pakovanje ubrzavaju otpremu: kutija se rastvori, proizvod ubaci i kutija zatvori. Dobar izbor za pošiljke koje se pakuju u većim serijama.' },
-  { t: 'Kozmetika i sitni proizvodi', p: 'Kutijice za pakovanje od mikroval (E) kartona za lagane proizvode kojima su važni uredan izgled i brzo pakovanje.' },
-  { t: 'Prehrambeni proizvodi', p: 'Kutije za već upakovane suve proizvode i poklon-setove. Ako je potreban direktan kontakt sa hranom, javite nam to pre izrade.' },
-  { t: 'Industrija i serije', p: 'Kartonske kutije za delove, alat i opremu koji se pakuju u serijama. Uz sunđer sečen po obliku proizvoda, kutija ga drži na mestu u transportu.' },
-];
-
-const howTo = [
-  ['Izmerite proizvod', 'Uzmite unutrašnje dimenzije u milimetrima, ovim redom: dužina, širina, visina. Dužina i širina su mere otvora kutije, visina je njena dubina.'],
-  ['Procenite težinu', 'Automatsko dno nosi lake i srednje teške proizvode. Ako je proizvod težak, posavetujte se sa nama o vrsti kartona i konstrukciji dna.'],
-  ['Izaberite karton i talas', 'Mikroval (E) za male i lake proizvode, B ili C val za veće kutije i čvršće pakovanje. Petoslojni karton za najzahtevnije slučajeve.'],
-  ['Planirajte tiraž', 'Za svaku dimenziju samosklopive kutije potreban je poseban alat za štancanje, pa je važno da unapred znate očekivanu količinu.'],
-  ['Predvidite zaštitu proizvoda', 'Ako proizvod mora da stoji fiksirano, kutiju možemo kombinovati sa sunđerom ili pet folijom sečenim po njegovom obliku.'],
 ];
 
 const why = [
@@ -86,35 +66,24 @@ const why = [
 ];
 
 const steps = [
-  ['Pošaljete podatke', 'Unutrašnje mere, približna težina, količina i namena kutije.'],
-  ['Predlažemo rešenje', 'Vrsta kartona, talas i konstrukcija samosklopive kutije.'],
-  ['Izrada alata i kutija', 'Pravimo alat za štancanje i proizvodimo vaše kutije.'],
+  ['Pošaljete podatke', 'Željene dimenzije i količinu.'],
+  ['Pripremamo ponudu', 'Predlažemo odgovarajuće rešenje za vaš proizvod.'],
+  ['Izrada po meri', 'Proizvodimo samosklopive kutije prema dogovoru.'],
   ['Isporuka širom Srbije', 'Rok i način isporuke dogovaramo unapred.'],
 ];
 
 const faq = [
-  { q: 'Šta su samosklopive kartonske kutije?', a: 'Samosklopive kartonske kutije su kutije sa automatskim dnom. Izrađuju se i skladište ravno složene, a kada se rastvore, dno se samo formira i zaključava, bez lepljenja trakom i ručnog sklapanja preklopa. Prave se od talasastog kartona u dimenzijama prilagođenim proizvodu.' },
-  { q: 'Kako se sklapa samosklopiva kutija?', a: 'Ravno složenu kutiju uhvatite sa bočnih strana i blago pritisnite ivice, da se rastvori u pravougaoni oblik. Dno se pri tome samo zaključa. Zatim ubacite proizvod i zatvorite gornje klapne, po potrebi trakom.' },
-  { q: 'Koja je razlika između samosklopivih i klasičnih kartonskih kutija?', a: 'Kod klasične preklopne kutije dno se sklapa ručno i najčešće lepi trakom. Samosklopiva kutija ima mehanizam koji dno zaključava sam, pa je pakovanje brže, naročito u serijama. Za svaku dimenziju samosklopive kutije potreban je poseban alat za štancanje.' },
-  { q: 'Za koje proizvode su samosklopive kutije najpogodnije?', a: 'Najpogodnije su za lake i srednje teške proizvode koji se pakuju u serijama: e-trgovina, kozmetika, mali kućni proizvodi i već upakovana roba. Za teže predmete savetujemo petoslojni karton ili drugačiju konstrukciju, pa nam javite težinu proizvoda.' },
-  { q: 'Da li radite izradu samosklopivih kutija po želji?', a: 'Da. Izrada kutija po želji znači da dimenzije, vrstu kartona i konstrukciju prilagođavamo vašem proizvodu. Dovoljno je da pošaljete unutrašnje dimenzije, približnu težinu i očekivanu količinu, a mi predlažemo odgovarajuće rešenje.' },
-  { q: 'Od kog kartona se prave samosklopive kutije?', a: 'Od talasastog kartona: troslojnog za lakše i srednje teške proizvode ili petoslojnog za veći teret. Talas može biti mikroval (E) za sitne proizvode, odnosno B ili C za veće kutije. Izbor zavisi od težine proizvoda i načina transporta.' },
-  { q: 'Da li se samosklopive kutije isplate u manjim količinama?', a: 'Naručivanje je moguće od 100 komada do velikih serijskih količina. Svaka dimenzija zahteva alat za štancanje, pa cena kutije zavisi od tiraža: što je tiraž veći, to je alat manji deo cene. Pošaljite nam dimenzije i očekivanu količinu, pa ćemo predložiti najpovoljnije rešenje.' },
-  { q: 'Koliko kutija možete da proizvedete?', a: 'Kutije možete naručiti od 100 komada do velikih serijskih količina. Kapacitet naše proizvodnje je veći od 200.000 kartonskih kutija mesečno.' },
-  { q: 'Da li je moguća višebojna štampa na kutijama?', a: 'Da. Nudimo višebojnu štampu, pa na kutiji možete istaći svoj brend i proizvod. Pošaljite nam dimenzije i ideju, a mi predlažemo odgovarajuće rešenje.' },
+  { q: 'Šta su samosklopive kartonske kutije?', a: 'Samosklopive kartonske kutije su kutije koje se ručno sklapaju. Zbog većeg broja preklopa čvršće su, zauzimaju manje prostora prilikom skladištenja i omogućavaju brzo i efikasno pakovanje. Izrađujemo ih u različitim dimenzijama, oblicima i konstrukcijama.' },
+  { q: 'Koje su prednosti samosklopivih kutija?', a: 'Najčešće se biraju zbog estetskog izgleda, zatim zbog čvrstoće koju daje veći broj preklopa i zbog praktičnosti: lako se sklapaju, zauzimaju manje prostora u skladištu i ubrzavaju pakovanje.' },
+  { q: 'Da li izrađujete samosklopive kutije po meri?', a: 'Da. Izrada kutija po meri znači da dimenzije, oblik i konstrukciju prilagođavamo vašem proizvodu. Dovoljno je da pošaljete željene dimenzije i količinu, a mi pripremamo ponudu za odgovarajuće rešenje.' },
+  { q: 'Da li je moguća štampa na samosklopivim kutijama?', a: 'Da. Nudimo višebojnu štampu, pa na kutiji možete istaći svoj brend i proizvod.' },
+  { q: 'Za koje delatnosti su pogodne samosklopive kutije?', a: 'Pogodne su za industrijske i proizvodne kompanije, kozmetičke i farmaceutske proizvode, prehrambenu i konditorsku industriju, online prodavnice, poklon-program i maloprodaju. Za proizvode koji su u kontaktu sa hranom koristi se odgovarajući materijal.' },
+  { q: 'Koje količine možete da izradite?', a: 'Kutije možete naručiti od 100 komada do velikih serijskih količina. Kapacitet naše proizvodnje je veći od 200.000 kartonskih kutija mesečno.' },
   { q: 'Da li isporučujete širom Srbije?', a: 'Da. Dostupni smo kupcima na celoj teritoriji Srbije. Rok i način isporuke dogovaramo unapred.' },
 ];
 
 /* ---------- Strukturirani podaci (FAQ se renderuje iz istog niza) ---------- */
 const ld = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Početna', item: home },
-      { '@type': 'ListItem', position: 2, name: 'Samosklopive kartonske kutije', item: canonical },
-    ],
-  },
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -149,25 +118,18 @@ const ld = [
 
     <div class='wrap hero-grid'>
       <div class='hero-copy'>
-        <!-- <nav class='crumbs' aria-label='Putanja'>
-          <ol>
-            <li><a href='/'>Početna</a></li>
-            <li aria-current='page'>Samosklopive kartonske kutije</li>
-          </ol>
-        </nav> -->
-
+        <span class='eyebrow'>Praktično pakovanje · Profesionalan izgled · Izrada po vašoj meri</span>
         <h1 id='tk-title' class='tk-title'>
           <span class='l1'>Samosklopive kartonske</span>
           <span class='l2'>kutije po meri</span>
         </h1>
         <p class='lead'>
-          Samosklopive kutije sa automatskim dnom: stižu ravno složene, rastvore se jednim pokretom, a dno se zaključa
-          samo. Proizvodnja kartonskih kutija po vašim dimenzijama, od troslojnog i petoslojnog kartona, u porodičnoj
-          firmi Lass Projekt.
+          LASS PROJEKT proizvodi samosklopive kartonske kutije različitih dimenzija, oblika i konstrukcija, prilagođene
+          vašim proizvodima i zahtevima poslovanja.
         </p>
         <div class='cta'>
           <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
-          <a class='btn btn-ghost' href='#kako-radi'>Kako se sklapaju</a>
+          <a class='btn btn-ghost' href='#program'>Kutije po vašem proizvodu</a>
         </div>
       </div>
 
@@ -176,7 +138,7 @@ const ld = [
           <div class='frame-in'>
             <Image
               src={hero}
-              alt='Samosklopive kartonske kutije sa automatskim dnom - Lass Projekt'
+              alt='Samosklopive kartonske kutije po meri - Lass Projekt'
               widths={[480, 720, 960, 1200]}
               sizes='(max-width: 900px) 100vw, 46vw'
               format='webp'
@@ -188,9 +150,9 @@ const ld = [
           </div>
         </div>
         <ul class='chips' aria-label='Ključne osobine'>
-          <li>Dno se zaključava samo</li>
-          <li>Skladište se ravno složene</li>
-          <li>Izrada po vašoj meri</li>
+          <li>Estetski izgled</li>
+          <li>Čvrsta konstrukcija</li>
+          <li>Višebojna štampa</li>
         </ul>
       </div>
     </div>
@@ -204,10 +166,10 @@ const ld = [
           <span class='eyebrow'>Ukratko</span>
           <h2 id='sta-su'>Šta su samosklopive kartonske kutije?</h2>
           <p class='big-p'>
-            Samosklopive kartonske kutije su <strong>kutije sa automatskim dnom</strong>: izrađuju se i skladište ravno
-            složene, a kada se rastvore, dno se samo formira i zaključava, bez lepljenja trakom i ručnog sklapanja
-            preklopa. Prave se od talasastog kartona (talas E, B ili C) u dimenzijama prilagođenim vašem proizvodu. Lass
-            Projekt radi proizvodnju kartonskih kutija ovog tipa po meri, zajedno sa alatom za štancanje.
+            Samosklopive kartonske kutije su <strong>kutije koje se ručno sklapaju</strong>, a zahvaljujući većem
+            broju preklopa čvršće su i uredno izgledaju. Praktične su: zauzimaju manje prostora prilikom skladištenja i
+            omogućavaju brzo i efikasno pakovanje. Najčešće se biraju zbog estetskog izgleda. Lass Projekt ih proizvodi
+            prema željenim dimenzijama, obliku i nameni.
           </p>
         </div>
         <dl class='facts'>
@@ -222,46 +184,18 @@ const ld = [
     </div>
   </section>
 
-  <!-- ================= KAKO RADI ================= -->
-  <section class='sec' id='kako-radi' aria-labelledby='kako-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Princip rada</span>
-        <h2 id='kako-title'>Kako se sklapa samosklopiva kutija</h2>
-        <p>
-          Kartonska ambalaža sa automatskim dnom štedi vreme i prostor. Dovoljna su tri jednostavna pokreta, bez trake
-          na dnu i bez ručnog preklapanja.
-        </p>
-      </header>
-
-      <div class='two three'>
-        {fold.map((f) => (
-          <article class='card reveal'>
-            <svg class='section-svg' viewBox='0 0 120 90' aria-hidden='true'>
-              <path class={f.dash ? 'dash' : 'ln'} d={f.d} />
-              {f.tick && <path class='tick' d={f.tick} />}
-            </svg>
-            <h3>{f.t}</h3>
-            <p>{f.p}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PREDNOSTI + POREĐENJE ================= -->
+  <!-- ================= PREDNOSTI ================= -->
   <section class='sec' aria-labelledby='pred-title'>
     <div class='wrap'>
       <header class='head reveal'>
         <span class='eyebrow'>Prednosti</span>
         <h2 id='pred-title'>Zašto samosklopive kutije?</h2>
         <p>
-          Samosklopive kutije su praktičan izbor za svakoga ko pakuje u serijama. Evo šta dobijate u odnosu na klasične
-          kartonske kutije za pakovanje.
+          Samosklopive kutije predstavljaju idealno rešenje za jednostavno pakovanje, skladištenje i prezentaciju
+          proizvoda.
         </p>
       </header>
-
-      <div class='why four'>
+      <div class='why three'>
         {benefits.map(([t, d]) => (
           <article class='reveal'>
             <h3>{t}</h3>
@@ -269,20 +203,34 @@ const ld = [
           </article>
         ))}
       </div>
+    </div>
+  </section>
 
-      <div class='table-wrap reveal'>
-        <table>
-          <caption>Samosklopive i klasične kartonske kutije: poređenje</caption>
-          <thead>
-            <tr><th scope='col'>Osobina</th><th scope='col'>Samosklopive kutije</th><th scope='col'>Klasične kutije</th></tr>
-          </thead>
-          <tbody>
-            {compare.map(([a, b, c]) => (
-              <tr><th scope='row'>{a}</th><td>{b}</td><td>{c}</td></tr>
-            ))}
-          </tbody>
-        </table>
+  <!-- ================= PROGRAM ================= -->
+  <section class='sec' id='program' aria-labelledby='program-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>U ponudi</span>
+        <h2 id='program-title'>Kutije prilagođene vašem proizvodu</h2>
+        <p>
+          Tražite kvalitetne, praktične i estetski privlačne kartonske kutije za pakovanje svojih proizvoda?
+          Izrađujemo samosklopive kutije prema željenim dimenzijama, obliku i nameni.
+        </p>
+      </header>
+
+      <div class='uses'>
+        {program.map((u, i) => (
+          <article class='use reveal'>
+            <span class='use-n' aria-hidden='true'>0{i + 1}</span>
+            <h3>{u.t}</h3>
+            <p>{u.p}</p>
+          </article>
+        ))}
       </div>
+      <p class='lead-p reveal'>
+        Pogledajte i <a class='inline' href='/transportne-kartonske-kutije'> transportne kartonske kutije</a> i naše
+        <a class='inline' href='/proizvodnja-alata-za-kartonsku-ambalazu-i-pet-foliju'> štanc alate</a>.
+      </p>
     </div>
   </section>
 
@@ -293,8 +241,8 @@ const ld = [
         <span class='eyebrow'>Primeri</span>
         <h2 id='gal-title'>Samosklopive kutije iz naše proizvodnje</h2>
         <p>
-          Kutije za pakovanje sa automatskim dnom izrađene po zahtevu naših klijenata. Svaka je krojena prema proizvodu
-          koji štiti.
+          Kartonska ambalaža i kartonske kutije za pakovanje izrađene po zahtevu naših klijenata. Svaka je prilagođena
+          proizvodu koji pakuje.
         </p>
       </header>
 
@@ -318,49 +266,22 @@ const ld = [
     </div>
   </section>
 
-  <!-- ================= PRIMENA ================= -->
-  <section class='sec' aria-labelledby='primena-title'>
+  <!-- ================= DELATNOSTI ================= -->
+  <section class='sec' aria-labelledby='delat-title'>
     <div class='wrap'>
       <header class='head reveal'>
         <span class='eyebrow'>Primena</span>
-        <h2 id='primena-title'>Gde se koriste samosklopive kutije</h2>
-        <p>
-          Kutije sa automatskim dnom najviše dolaze do izražaja tamo gde se roba pakuje u serijama i gde je svaka
-          sekunda pakovanja važna.
-        </p>
+        <h2 id='delat-title'>Idealne za različite delatnosti</h2>
+        <p>Naše samosklopive kutije pogodne su za sve koji žele praktično i uredno pakovanje.</p>
       </header>
-
-      <div class='uses'>
-        {uses.map((u, i) => (
-          <article class='use reveal'>
-            <span class='use-n' aria-hidden='true'>0{i + 1}</span>
-            <h3>{u.t}</h3>
-            <p>{u.p}</p>
+      <div class='why six'>
+        {industries.map(([t, d]) => (
+          <article class='reveal'>
+            <h3>{t}</h3>
+            <p>{d}</p>
           </article>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- ================= SAVET (HOW-TO) ================= -->
-  <section class='sec' aria-labelledby='savet-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Stručni savet</span>
-        <h2 id='savet-title'>Kako izabrati samosklopivu kutiju u 5 koraka</h2>
-        <p>
-          Savet proizvodnog tima Lass Projekt, koji svakodnevno radi izradu kutija po meri i alata za njihovo štancanje.
-          Ažurirano: <time datetime={updated.iso}>{updated.label}</time>
-        </p>
-      </header>
-      <ol class='howto'>
-        {howTo.map(([t, d]) => (
-          <li class='reveal'>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 
@@ -371,11 +292,10 @@ const ld = [
         <span class='eyebrow'>Zašto Lass Projekt</span>
         <h2 id='zasto-title'>Zašto odabrati Lass Projekt?</h2>
         <p>
-          Dobra samosklopiva kutija zavisi od tačne konstrukcije i preciznog alata. Izrada kutija po želji, štampa i
-          isporuka, a alate za štancanje izrađujemo sami.
+          Porodična firma sa višegodišnjim iskustvom u proizvodnji kartonskih kutija, izradi kutija po meri i izradi
+          alata za štancanje.
         </p>
       </header>
-
       <div class='why six'>
         {why.map(([t, d]) => (
           <article class='reveal'>
@@ -384,7 +304,20 @@ const ld = [
           </article>
         ))}
       </div>
+    </div>
+  </section>
 
+  <!-- ================= IDEJA I IZVEDBA ================= -->
+  <section class='sec' aria-labelledby='ideja-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Naručivanje</span>
+        <h2 id='ideja-title'>Vaša ideja. Naša izvedba.</h2>
+        <p>
+          Bilo da vam je potrebno jednostavno i praktično pakovanje ili posebno dizajnirana kutija koja će istaći vaš
+          proizvod, LASS PROJEKT vam pruža mogućnost izrade prema vašim potrebama.
+        </p>
+      </header>
       <ol class='steps'>
         {steps.map(([t, d], i) => (
           <li class='reveal'>
@@ -419,12 +352,13 @@ const ld = [
   <section class='sec last' aria-labelledby='cta-title'>
     <div class='wrap'>
       <div class='final reveal'>
-        <h2 id='cta-title'>Treba vam samosklopiva kutija po meri?</h2>
+        <h2 id='cta-title'>Zatražite ponudu već danas!</h2>
         <p>
-          Pošaljite dimenzije, težinu proizvoda i očekivanu količinu. Javićemo vam se sa predlogom kartona i konstrukcije
-          vaših samosklopivih kartonskih kutija.
+          Kontaktirajte nas, pošaljite željene dimenzije i količinu samosklopivih kutija, a mi ćemo pripremiti ponudu za
+          odgovarajuće rešenje.
         </p>
         <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
+        <span class='note'>LASS PROJEKT – Ambalaža koja predstavlja vaš brend.</span>
       </div>
     </div>
   </section>
@@ -542,28 +476,6 @@ const ld = [
     gap: var(--space-700);
     align-items: center;
   }
-  /* .crumbs ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 0 0 var(--space-500);
-    padding: 0;
-    list-style: none;
-    font-size: var(--fs-100);
-    color: var(--text-600);
-    animation: fade 1s ease 0.2s both;
-  }
-  .crumbs li + li::before {
-    content: '/';
-    margin-right: 0.5rem;
-    color: var(--line-strong);
-  }
-  .crumbs a:hover {
-    color: var(--gold);
-  }
-  .crumbs [aria-current] {
-    color: var(--text-800);
-  } */
   .tk-title {
     margin: 0 0 var(--space-400);
     font-size: clamp(2.3rem, 5.4vw, 4.6rem);
@@ -1330,5 +1242,109 @@ const ld = [
     .why.six {
       grid-template-columns: 1fr;
     }
+  }
+
+  /* ---------- Samo za ovu stranu ---------- */
+  .why.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .gallery.four .tile-1 {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .lead-p {
+    max-width: 52rem;
+    margin-top: var(--space-500);
+    font-size: var(--fs-300);
+  }
+  .checks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--space-600);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .checks li {
+    position: relative;
+    padding: var(--space-300) 0 var(--space-300) 2.2rem;
+    border-bottom: 1px dashed var(--line-strong);
+    font-size: var(--fs-200);
+  }
+  .checks li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: calc(var(--space-300) + 0.35em);
+    width: 0.95rem;
+    height: 0.5rem;
+    border-left: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(-45deg);
+  }
+  @media (max-width: 1024px) {
+    .why.three {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .why.three,
+    .checks {
+      grid-template-columns: 1fr;
+    }
+    .gallery.four {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* ---------- Samo za ovu stranu ---------- */
+  .gallery.six {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-400);
+  }
+  .gallery.six .tile,
+  .gallery.six .tile-1 {
+    grid-column: auto;
+    grid-row: auto;
+    aspect-ratio: auto;
+    background: none;
+    border: 1px solid var(--line);
+    transition: border-color 0.4s ease;
+  }
+  .gallery.six .tile:hover {
+    border-color: var(--line-strong);
+  }
+  .gallery.six .tile :global(img) {
+    height: auto;
+    padding: 0;
+    object-fit: cover;
+    mix-blend-mode: normal;
+    will-change: transform;
+  }
+  .gallery.six .tile:hover :global(img) {
+    transform: scale(1.07);
+  }
+  .gallery.six .tile .no {
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.4rem 0.55rem;
+    color: var(--gold);
+    background: rgba(8, 6, 4, 0.65);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  @media (max-width: 700px) {
+    .gallery.six {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-300);
+    }
+  }
+  .lead-p .inline {
+    color: var(--gold);
+    border-bottom: 1px solid var(--line-strong);
+    transition: border-color 0.3s ease;
+  }
+  .lead-p .inline:hover {
+    border-color: var(--gold);
   }
 </style>

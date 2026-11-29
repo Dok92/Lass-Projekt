@@ -7,49 +7,29 @@ import g2 from '../assets/gallery/stanc/stanc-2.webp';
 import g3 from '../assets/gallery/stanc/stanc-3.webp';
 import g4 from '../assets/gallery/stanc/stanc-4.webp';
 
-/* Ažuriraj datum kad menjaš sadržaj strane (prikazuje se čitaocima) */
-const updated = { iso: '2026-11-27', label: '27. novembar 2026.' };
-
 const base = Astro.site ?? Astro.url.origin;
 const canonical = new URL(Astro.url.pathname, base).href;
 const home = new URL('/', base).href;
 
 const title = 'Izrada štanc alata za kartonske kutije | Lass Projekt';
 const description =
-  'Izrada štanc alata za kartonske kutije, pet foliju i sunđer: CNC lasersko sečenje, čelični noževi, bigovanje i alati za samosklopive kutije. Lass Projekt.';
+  'Izrada štanc alata za kartonske kutije i drugu ambalažu: precizno sečenje i oblikovanje kartona prema vašem nacrtu i zahtevima. Lass Projekt.';
 
 /* ---------- Sadržaj ---------- */
 const facts = [
-  ['Noseća ploča', 'Multiplex 15 mm, po potrebi kompozit i epoksid'],
-  ['Obrada', 'CNC lasersko sečenje kanala za noževe'],
-  ['Elementi', 'Čelični rezni i bigujući noževi, gumeni profili'],
-  ['Materijali', 'Pun i talasasti karton, pet folija, sunđer, guma'],
-  ['Izrada', 'Po nacrtu, uzorku ili tehničkoj dokumentaciji']
+  ['Namena', 'Precizno sečenje i oblikovanje kartona'],
+  ['Materijali', 'Karton i drugi odgovarajući materijali'],
+  ['Ambalaža', 'Kutije, samosklopive i nestandardni oblici'],
+  ['Izrada', 'Po nacrtu, dimenzijama i tehničkim zahtevima']
 ];
 
 const program = [
-  { t: 'Alati za štancovanje kartonskih kutija', p: 'Standardne i transportne kutije od punog i talasastog kartona.' },
-  { t: 'Alati za samosklopive kutije', p: 'Različiti sistemi zatvaranja, uključujući snap lock i auto-dno.' },
-  { t: 'Specijalni i nestandardni oblici', p: 'Zaobljene ivice, nepravilne konture, otvori, ručke i perforacije.' },
-  { t: 'Precizno isecanje i oblikovanje', p: 'Alati za rezanje, bigovanje i proreze kartonskih elemenata.' },
-  { t: 'Alati po nacrtu i dokumentaciji', p: 'Izrada prema tehničkim crtežima, uzorcima i dokumentaciji kupaca.' },
-  { t: 'Alati za pet foliju, sunđer i gumu', p: 'Nož-alati za štancanje i ovih materijala, uz kartonsku ambalažu.' },
-];
-
-const process = [
-  ['Digitalni nacrt', 'Polazimo od razvijenog oblika kutije. Definišemo spoljašnje konture, linije savijanja, otvore, proreze i perforacije.'],
-  ['Obrada noseće ploče', 'CNC lasersko sečenje formira precizne kanale za noževe. Koristimo višeslojne Multiplex ploče debljine 15 mm, a za zahtevnije konstrukcije kompozitne i epoksidne podloge.'],
-  ['Postavljanje noževa', 'U kanale ulaze čelični noževi čiju visinu i debljinu biramo prema vrsti kartona, dubini reza i mašini za štancovanje.'],
-  ['Gumeni profili', 'Ugrađujemo profile za izbacivanje kartona i kontrolu savijanja.'],
-  ['Završna kontrola', 'Proveravamo položaj elemenata, stabilnost konstrukcije i usklađenost sa tehničkim nacrtom.'],
-];
-
-const knives = [
-  ['Jednostrano zakošeni noževi', 'Standardni rezovi i različite konture kartonske ambalaže'],
-  ['Dvostrano zakošeni noževi', 'Specifični oblici i zahtevi rezanja'],
-  ['Brušeni čelični noževi', 'Precizno formiranje reznih ivica'],
-  ['Perforacioni noževi', 'Kontrolisano odvajanje i lakše otvaranje ambalaže'],
-  ['Specijalni profilisani noževi', 'Složene konture, prorezi i nestandardni oblici'],
+  { t: 'Alati za štancovanje kartonskih kutija', p: 'Standardne i transportne kutije, prema vašim dimenzijama.' },
+  { t: 'Alati za samosklopive kartonske kutije', p: 'Za različite konstrukcije samosklopive ambalaže.' },
+  { t: 'Specijalni i nestandardni oblici', p: 'Alati za ambalažu posebnih oblika i zahteva.' },
+  { t: 'Precizno isecanje i oblikovanje', p: 'Alati za isecanje i oblikovanje kartonskih elemenata.' },
+  { t: 'Alati po nacrtu i dokumentaciji', p: 'Izrada prema dostavljenim nacrtima i tehničkoj dokumentaciji.' },
+  { t: 'Alati za pet foliju, sunđer i gumu', p: 'Nož-alati za štancanje i ovih materijala.' },
 ];
 
 const rubber = [
@@ -59,55 +39,34 @@ const rubber = [
   ['Stabilan rad u serijama', 'Manje zastoja i grešaka tokom dužih proizvodnih serija.'],
 ];
 
-const special = [
-  ['Zaobljene ivice i nepravilne konture', 'Ambalaža nestandardnog oblika, sa otvorima, ručkama i perforacijama.'],
-  ['Ulošci i pregrade', 'Fiksiraju proizvod, sprečavaju pomeranje u transportu i razdvajaju pojedinačne elemente.'],
-  ['Reklamni displeji', 'Kombinacija rezova i pregiba daje stabilnu konstrukciju koja stoji samostalno.'],
-];
-
-const qc = [
-  ['Položaj noževa', 'poređenje sa tehničkim crtežom.'],
-  ['Ravnost noseće ploče', 'osnova za ravnomeran rez po celoj površini.'],
-  ['Stabilnost elemenata', 'noževi i profili čvrsto drže svoj položaj.'],
-  ['Kritične tačke', 'uski prorezi, mali radijusi, ukrštanja reznih i bigujućih linija, elementi zatvaranja.'],
-  ['Usklađenost sa dokumentacijom', 'alat mora odgovarati nacrtu kupca.'],
-  ['Probna obrada', 'kada je predviđena, na uzorku kartona proveravamo rez, pregib, izbacivanje otpada i sklapanje kutije.'],
-];
-
-const order = [
-  'Dimenzije kutije',
-  'Razvijeni oblik',
-  'Vrsta i debljina kartona',
-  'Željeni način sklapanja',
-  'Tehnički crtež ili postojeći uzorak (ako postoji)',
-  'Mašina na kojoj se alat koristi (kod složenijih proizvoda)',
-];
-
 const why = [
-  ['Precizna laserska obrada', 'Definiše položaj i geometriju reznih elemenata.'],
-  ['Kvalitetni čelični noževi', 'Za čiste rezove i pouzdano oblikovanje kartona.'],
-  ['Prilagođeni sistemi bigovanja', 'Za pravilno formiranje linija savijanja.'],
-  ['Specijalni gumeni profili', 'Kontrolišu izbacivanje kartona i oblikovanje pregiba.'],
-  ['Različiti noseći materijali', 'Biramo ih prema dimenzijama i zahtevima konstrukcije.'],
-  ['Kontrola gotovog alata', 'Provera usklađenosti sa tehničkom dokumentacijom.'],
+  ['Precizna izrada', 'Pažnja posvećena svakom detalju i dimenziji.'],
+  ['Izrada po meri', 'Svaki alat prilagođavamo konstrukciji i zahtevima kupca.'],
+  ['Funkcionalnost i pouzdanost', 'Rešenja namenjena efikasnom i ponovljivom proizvodnom procesu.'],
+  ['Profesionalan pristup', 'Od definisanja zahteva do realizacije gotovog alata.'],
+];
+
+const steps = [
+  ['Pošaljete zahtev', 'Nacrt, dimenzije ili tehničke zahteve.'],
+  ['Predlažemo rešenje', 'Razmatramo vaše potrebe i predlažemo odgovarajuće rešenje.'],
+  ['Izrada alata', 'Noseću ploču od šperploče, topole ili breze sečemo CNC-om, a zatim ugrađujemo noževe i gumene profile.'],
+  ['Provera i isporuka', 'Alat proveravamo prema nacrtu, a isporuku dogovaramo unapred.'],
 ];
 
 const gallery = [
   { img: g1, alt: 'Alat za štancanje kartonskih kutija - primer 1' },
-  { img: g2, alt: 'Štanc alat sa čeličnim noževima i gumenim profilima - primer 2' },
+  { img: g2, alt: 'Štanc alat za kartonsku ambalažu - primer 2' },
   { img: g3, alt: 'Nož-alat za štancovanje kartonske ambalaže - primer 3' },
   { img: g4, alt: 'Izrada štanc alata po nacrtu - primer 4' },
 ];
 
 const faq = [
-  { q: 'Šta je štanc alat i od čega se sastoji?', a: 'Štanc alat je noseća ploča sa ugrađenim čeličnim noževima za sečenje, bigujućim noževima za linije savijanja i gumenim profilima za izbacivanje materijala. Njime se ravan karton seče i oblikuje u razvijeni oblik kutije spreman za sklapanje.' },
-  { q: 'Kako izrađujete noseću ploču alata za štancanje?', a: 'Kanale za noževe formiramo CNC laserskim sečenjem, što omogućava ponovljivo pozicioniranje, složene konture, male radijuse i uske razmake. Koristimo višeslojne Multiplex ploče debljine 15 mm, a za zahtevnije konstrukcije kompozitne i epoksidne podloge.' },
-  { q: 'Koja je razlika između reznog i bigujućeg noža?', a: 'Rezni nož potpuno preseca karton i formira konturu, otvore i proreze. Bigujući nož ne preseca materijal, već ga lokalno sabija i formira pregib na tačno određenom mestu.' },
-  { q: 'Čemu služe gumeni profili u alatu za štancanje?', a: 'Gumeni profili izbacuju isečeni karton iz prostora između noževa i kontrolišu savijanje. Bez njih se materijal zadržava u alatu, usporava proizvodnju i može oštetiti sledeći komad.' },
-  { q: 'Da li izrađujete alate za samosklopive kutije?', a: 'Da. Izrađujemo alate za različite sisteme zatvaranja, uključujući snap lock bottom i auto-bottom konstrukciju, kao i za kutije sa preklopnim poklopcima, bočnim jezičcima i integrisanim ručkama.' },
-  { q: 'Šta je potrebno da pošaljem za ponudu?', a: 'Dovoljni su osnovni podaci: dimenzije kutije, razvijeni oblik, vrsta i debljina kartona i željeni način sklapanja. Tehnički crtež ili postojeći uzorak ambalaže mogu poslužiti kao osnova za konstrukciju alata.' },
-  { q: 'Izrađujete li alate za pet foliju, sunđer i gumu?', a: 'Da. Pored kartonske ambalaže izrađujemo nož-alate za štancanje pet folije, sunđera i gume. Pošaljite nam crtež ili uzorak, kao i podatke o vrsti i debljini materijala.' },
-  { q: 'Da li se alat proverava pre isporuke?', a: 'Da. Završna kontrola obuhvata položaj noževa, ravnost noseće ploče, stabilnost elemenata i usklađenost sa crtežom. Kada je predviđena probna obrada, alat proveravamo i na uzorku kartona.' },
+  { q: 'Šta je štanc alat?', a: 'Štanc alat je alat za precizno sečenje i oblikovanje kartona i drugih odgovarajućih materijala. Njime se ravan karton pretvara u oblik kutije spreman za sklapanje, uz preciznu i ponovljivu proizvodnju.' },
+  { q: 'Za koje vrste ambalaže izrađujete štanc alate?', a: 'Izrađujemo alate za štancovanje kartonskih kutija, samosklopive kartonske kutije, specijalne i nestandardne oblike ambalaže, kao i za precizno isecanje i oblikovanje kartonskih elemenata.' },
+  { q: 'Šta da pošaljem za izradu štanc alata?', a: 'Pošaljite nacrt, dimenzije ili tehničke zahteve. Alate izrađujemo i prema dostavljenoj tehničkoj dokumentaciji. Razmotrićemo vaše potrebe i predložiti odgovarajuće rešenje.' },
+  { q: 'Od čega se izrađuje štanc alat?', a: 'Noseća ploča izrađuje se od šperploče, topole ili breze, u kojoj se CNC sečenjem formiraju kanali za noževe. Dodaju se gumeni profili koji izbacuju isečeni karton iz alata.' },
+  { q: 'Čemu služe gumeni profili u alatu za štancanje?', a: 'Gumeni profili izbacuju isečeni karton iz prostora između noževa. Bez njih se materijal zadržava u alatu, usporava proizvodnju i može oštetiti sledeći komad.' },
+  { q: 'Izrađujete li alate za pet foliju, sunđer i gumu?', a: 'Da. Pored kartonske ambalaže izrađujemo nož-alate za štancanje pet folije, sunđera i gume. Pošaljite nam crtež ili uzorak proizvoda.' },
 ];
 
 /* ---------- Strukturirani podaci (FAQ se renderuje iz istog niza) ---------- */
@@ -146,13 +105,14 @@ const ld = [
 
     <div class='wrap hero-grid'>
       <div class='hero-copy'>
+        <span class='eyebrow'>Preciznost svakog reza · Savršen oblik svakog proizvoda</span>
         <h1 id='tk-title' class='tk-title'>
           <span class='l1'>Izrada štanc alata za</span>
           <span class='l2'>kartonsku ambalažu</span>
         </h1>
         <p class='lead'>
-          Alati za štancanje kartonskih kutija, samosklopive ambalaže i nestandardnih konstrukcija, kao i nož-alati za
-          pet foliju, sunđer i gumu. CNC lasersko sečenje, čelični noževi i gumeni profili, izrađeni prema vašem nacrtu.
+          U kompaniji LASS PROJEKT bavimo se izradom štanc alata za precizno sečenje, oblikovanje i obradu kartona i
+          drugih odgovarajućih materijala, prema dimenzijama, konstrukciji i tehničkim zahtevima kupca.
         </p>
         <div class='cta'>
           <a class='btn btn-primary' href='/#ponuda'>Pošaljite nacrt</a>
@@ -177,9 +137,9 @@ const ld = [
           </div>
         </div>
         <ul class='chips' aria-label='Ključne osobine'>
-          <li>CNC lasersko sečenje</li>
-          <li>Čelični noževi</li>
-          <li>Izrada po nacrtu</li>
+          <li>Precizna izrada</li>
+          <li>Izrada po meri</li>
+          <li>Ponovljiva proizvodnja</li>
         </ul>
       </div>
     </div>
@@ -191,12 +151,12 @@ const ld = [
       <div class='answer reveal'>
         <div>
           <span class='eyebrow'>Ukratko</span>
-          <h2 id='sta-su'>Šta je štanc alat za kartonske kutije?</h2>
+          <h2 id='sta-su'>Šta je štanc alat?</h2>
           <p class='big-p'>
-            Štanc alat je <strong>noseća ploča sa ugrađenim čeličnim noževima</strong> koji seku karton i bigujućim
-            noževima koji formiraju linije savijanja, uz gumene profile koji izbacuju isečeni materijal. Njime se ravan
-            karton pretvara u razvijeni oblik kutije spreman za sklapanje. Lass Projekt izrađuje alate za štancanje
-            kartonske ambalaže, pet folije, sunđera i gume, po nacrtu, uzorku ili tehničkoj dokumentaciji.
+            Štanc alat je <strong>alat za precizno sečenje i oblikovanje kartona</strong> i drugih odgovarajućih
+            materijala. Njime se ravan karton pretvara u oblik kutije spreman za sklapanje. Izrađujemo ga prema zadatim
+            dimenzijama, konstrukciji i tehničkim zahtevima kupca, za preciznu i ponovljivu proizvodnju različitih oblika
+            kartonske ambalaže.
           </p>
         </div>
         <dl class='facts'>
@@ -216,10 +176,10 @@ const ld = [
     <div class='wrap'>
       <header class='head reveal'>
         <span class='eyebrow'>Naš program</span>
-        <h2 id='program-title'>Alati za štancanje koje izrađujemo</h2>
+        <h2 id='program-title'>Štanc alati po vašim zahtevima</h2>
         <p>
-          Kvalitet ambalaže počinje pre mašine za štancovanje. Preciznost reza, pravilnost pregiba i sklapanje gotove
-          kutije zavise od konstrukcije i kvaliteta alata.
+          Izrađujemo alate za različite namene i konstrukcije. Kvalitetan štanc alat je važan deo proizvodnog procesa,
+          zato pažnju posvećujemo preciznosti izrade, funkcionalnosti i vašim konkretnim zahtevima.
         </p>
       </header>
 
@@ -232,29 +192,11 @@ const ld = [
           </article>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- ================= PROCES ================= -->
-  <section class='sec' aria-labelledby='proces-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Tehnologija izrade</span>
-        <h2 id='proces-title'>Izrada štanc alata: od nacrta do gotovog alata</h2>
-        <p>
-          Svaki rezni i bigujući element mora imati tačno određen položaj. Mala odstupanja utiču na kvalitet reza i
-          sklapanje kutije. Tehnički opis proizvodnog tima Lass Projekt, ažurirano:
-          <time datetime={updated.iso}>{updated.label}</time>
-        </p>
-      </header>
-      <ol class='howto'>
-        {process.map(([t, d]) => (
-          <li class='reveal'>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </li>
-        ))}
-      </ol>
+      <p class='lead-p reveal'>
+        Pored alata izrađujemo i
+        <a class='inline' href='/transportne-kartonske-kutije'>transportne kartonske kutije</a> i
+        <a class='inline' href='/samosklopive-kartonske-kutije'>samosklopive kartonske kutije</a>.
+      </p>
     </div>
   </section>
 
@@ -287,101 +229,6 @@ const ld = [
     </div>
   </section>
 
-  <!-- ================= NOŽEVI ================= -->
-  <section class='sec' aria-labelledby='noz-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Rezni elementi</span>
-        <h2 id='noz-title'>Čelični noževi za precizno štancovanje</h2>
-        <p>
-          Noževi određuju čistoću preseka, potrebnu silu štancovanja i stabilnost procesa. Visinu, debljinu i geometriju
-          biramo prema vrsti kartona, dubini reza i mašini. Važna je i tvrdoća čelika: nož mora dugo da zadrži oštrinu i
-          otpornost na habanje.
-        </p>
-      </header>
-
-      <div class='table-wrap reveal'>
-        <table>
-          <caption>Vrste reznih noževa u našim alatima</caption>
-          <thead>
-            <tr><th scope='col'>Vrsta noža</th><th scope='col'>Namena</th></tr>
-          </thead>
-          <tbody>
-            {knives.map(([a, b]) => (
-              <tr><th scope='row'>{a}</th><td>{b}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class='note'>Pravilnim izborom noža smanjuje se potreban pritisak, a rez je čistiji i ujednačeniji.</p>
-    </div>
-  </section>
-
-  <!-- ================= BIGOVANJE ================= -->
-  <section class='sec' aria-labelledby='big-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Linije savijanja</span>
-        <h2 id='big-title'>Bigovanje kartona bez oštećenja materijala</h2>
-        <p>
-          Bigovanje pretvara ravnu kartonsku ploču u trodimenzionalnu kutiju. Linije savijanja moraju biti kontrolisane,
-          bez pucanja površine.
-        </p>
-      </header>
-
-      <div class='two'>
-        <article class='card reveal'>
-          <svg class='section-svg' viewBox='0 0 120 40' aria-hidden='true'>
-            <path class='ln' d='M10 8H54V32H10Z M66 8H110V32H66Z' />
-          </svg>
-          <h3>Rezni noževi</h3>
-          <p>Potpuno presecaju materijal i formiraju konturu kutije, otvore i proreze.</p>
-        </article>
-        <article class='card reveal'>
-          <svg class='section-svg' viewBox='0 0 120 40' aria-hidden='true'>
-            <path class='ln' d='M10 8H110V32H10Z' />
-            <path class='dash' d='M60 8V32' />
-          </svg>
-          <h3>Bigujući noževi</h3>
-          <p>
-            Ne presecaju karton: lokalno ga sabijaju i formiraju pregib na tačnom mestu. Kanal matrice usklađujemo sa
-            debljinom kartona i širinom noža.
-          </p>
-        </article>
-      </div>
-
-      <p class='lead-p reveal'>
-        Kod talasastog kartona važno je sačuvati strukturu slojeva, da ne dođe do pucanja ili deformacije talasa. Zato
-        za zahtevnije konstrukcije koristimo specijalne gumene profile za bigovanje. Pravilno usklađen nož, matrica i
-        profil daju preciznije savijanje, naročito kod kutija sa više pregiba i složenim zatvaranjem.
-      </p>
-
-      <div class='versus reveal'>
-        <h3>Alat za pun i talasasti karton: u čemu je razlika?</h3>
-        <div class='vs-grid'>
-          <div>
-            <h4>Pun karton</h4>
-            <ul>
-              <li>Sklopive kutije za kozmetiku, hranu i elektroniku</li>
-              <li>Homogena struktura, precizan rez i pregib</li>
-              <li>Bigujući elementi prilagođeni debljini materijala</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Talasasti karton</h4>
-            <ul>
-              <li>Transportna, zaštitna i skladišna ambalaža</li>
-              <li>Ravni slojevi i talasasti srednji sloj</li>
-              <li>Važni su smer talasa, visina i oblik pregiba</li>
-              <li>Nepravilno sabijanje može da napukne spoljašnji sloj</li>
-            </ul>
-          </div>
-        </div>
-        <p>Zato konstrukciju alata prilagođavamo konkretnom materijalu, bez univerzalnih parametara.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= GUMENI PROFILI ================= -->
   <section class='sec' aria-labelledby='gum-title'>
     <div class='wrap'>
@@ -401,96 +248,19 @@ const ld = [
     </div>
   </section>
 
-  <!-- ================= SAMOSKLOPIVE ================= -->
-  <section class='sec' aria-labelledby='samo-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Samosklopiva ambalaža</span>
-        <h2 id='samo-title'>Alati za samosklopive kartonske kutije</h2>
-        <p>
-          Samosklopive kutije traže tačnu geometriju rezova, proreza i linija savijanja. Ravno isečen karton tada se
-          jednostavno sklapa u gotovu kutiju.
-        </p>
-      </header>
-
-      <div class='two'>
-        <article class='card reveal'>
-          <h3>Snap Lock Bottom</h3>
-          <p>
-            Dno čini nekoliko oblikovanih segmenata koji se uklapaju i zaključavaju pri formiranju kutije. Važne su tačne
-            dimenzije i položaj proreza.
-          </p>
-        </article>
-        <article class='card reveal'>
-          <h3>Auto-Bottom</h3>
-          <p>
-            Dno je unapred zalepljeno i samo se formira pri otvaranju kutije. Ključni su položaj pregiba i geometrija
-            elemenata.
-          </p>
-        </article>
-      </div>
-       <p class='related reveal'>
-        Izrađujemo i alate za kutije sa preklopnim poklopcima, bočnim jezičcima i integrisanim ručkama. Pogledajte
-        <a href='/samosklopive-kartonske-kutije'> samosklopive kartonske kutije</a> i
-        <a href='/transportne-kartonske-kutije'> transportne kartonske kutije</a>.
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= SPECIJALNI OBLICI ================= -->
-  <section class='sec' aria-labelledby='spec-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Nestandardna ambalaža</span>
-        <h2 id='spec-title'>Specijalni alati za nestandardne oblike</h2>
-        <p>
-          Kada standardne dimenzije i konstrukcije ne odgovaraju proizvodu, izrađujemo specijalne štanc alate sa
-          složenijim rasporedom reznih i bigujućih elemenata, uz posebnu pažnju tačnosti uklapanja delova.
-        </p>
-      </header>
-      <div class='why three'>
-        {special.map(([t, d]) => (
-          <article class='reveal'>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= KONTROLA KVALITETA ================= -->
-  <section class='sec' aria-labelledby='qc-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Kontrola kvaliteta</span>
-        <h2 id='qc-title'>Provera funkcionalnosti alata</h2>
-        <p>
-          Preciznost alata ne zavisi samo od pojedinačnih komponenti, već i od njihovog usklađivanja. Odstupanja
-          uočavamo pre početka većih serija.
-        </p>
-      </header>
-      <ul class='checks'>
-        {qc.map(([t, d]) => (
-          <li class='reveal'><strong>{t}:</strong> {d}</li>
-        ))}
-      </ul>
-    </div>
-  </section>
 
   <!-- ================= ZAŠTO MI ================= -->
   <section class='sec' aria-labelledby='zasto-title'>
     <div class='wrap'>
       <header class='head reveal'>
         <span class='eyebrow'>Zašto Lass Projekt</span>
-        <h2 id='zasto-title'>Zašto odabrati Lass Projekt za izradu štanc alata?</h2>
+        <h2 id='zasto-title'>Zašto izabrati Lass Projekt?</h2>
         <p>
-          Porodična firma sa višedecenijskim iskustvom u izradi alata za štancanje. Bilo da vam treba alat za
-          transportnu kutiju, složenu samosklopivu konstrukciju ili ambalažu nestandardnog oblika, dobijate rešenje
-          prilagođeno vašem proizvodu.
+          Porodična firma sa višedecenijskim iskustvom u izradi alata za štancanje. Od definisanja zahteva do
+          gotovog štanc alata, dobijate rešenje prilagođeno vašoj proizvodnji.
         </p>
       </header>
-      <div class='why six'>
+      <div class='why four'>
         {why.map(([t, d]) => (
           <article class='reveal'>
             <h3>{t}</h3>
@@ -501,22 +271,26 @@ const ld = [
     </div>
   </section>
 
-  <!-- ================= NARUČIVANJE ================= -->
-  <section class='sec' aria-labelledby='order-title'>
+  <!-- ================= OD IDEJE DO REŠENJA ================= -->
+  <section class='sec' aria-labelledby='ideja-title'>
     <div class='wrap'>
       <header class='head reveal'>
         <span class='eyebrow'>Naručivanje</span>
-        <h2 id='order-title'>Šta nam je potrebno za ponudu</h2>
+        <h2 id='ideja-title'>Od ideje do gotovog rešenja</h2>
         <p>
-          Za izradu alata po vašem zahtevu dovoljno je da pošaljete osnovne podatke o proizvodu. Tehnički crtež ili
-          postojeći uzorak ambalaže mogu poslužiti kao osnova za konstrukciju.
+          Potrebna vam je izrada štanc alata za novu konstrukciju kutije ili unapređenje postojećeg proizvodnog
+          procesa? Pošaljite nam nacrt, dimenzije ili tehničke zahteve.
         </p>
       </header>
-      <ul class='checks'>
-        {order.map((o) => (
-          <li class='reveal'>{o}</li>
+      <ol class='steps'>
+        {steps.map(([t, d], i) => (
+          <li class='reveal'>
+            <span class='step-n' aria-hidden='true'>{i + 1}</span>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </li>
         ))}
-      </ul>
+      </ol>
     </div>
   </section>
 
@@ -542,11 +316,13 @@ const ld = [
   <section class='sec last' aria-labelledby='cta-title'>
     <div class='wrap'>
       <div class='final reveal'>
-        <h2 id='cta-title'>Pošaljite nacrt ili tehničku dokumentaciju</h2>
+        <h2 id='cta-title'>Kontaktirajte nas i započnimo saradnju</h2>
         <p>
-          Javićemo vam se sa predlogom konstrukcije i ponudom za izradu alata za štancanje vaše kartonske ambalaže.
+          Pošaljite nam nacrt, dimenzije ili tehničke zahteve. Razmotrićemo vaše potrebe i predložiti odgovarajuće
+          rešenje za izradu štanc alata.
         </p>
         <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
+        <span class='note'>LASS PROJEKT – Preciznost koja oblikuje kvalitet.</span>
       </div>
     </div>
   </section>

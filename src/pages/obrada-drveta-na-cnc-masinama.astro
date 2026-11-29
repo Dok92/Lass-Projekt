@@ -4,118 +4,92 @@ import Layout from '../layouts/Layout.astro';
 import hero from '../assets/gallery/cnc-hero.webp';
 
 /* Ažuriraj datum kad menjaš sadržaj strane (prikazuje se čitaocima) */
-const updated = { iso: '2026-11-26', label: '26. novembar 2026.' };
+const updated = { iso: '2026-11-29', label: '29. novembar 2026.' };
 
 const base = Astro.site ?? Astro.url.origin;
 const canonical = new URL(Astro.url.pathname, base).href;
 const home = new URL('/', base).href;
 
-const title = 'CNC obrada drveta i plastike, alati za vakumiranje | Lass Projekt';
+const title = 'Usluge sečenja na CNC laseru: drvo, sunđer, plastika | Lass Projekt';
 const description =
-  'CNC obrada drveta, plastike i aluminijuma po meri: krivolinijsko i 3D sečenje, precizno bušenje i alati za vakumiranje. Porodična firma Lass Projekt, isporuka širom Srbije.';
+  'Lasersko sečenje na CNC laseru po vašem nacrtu: drvo (šperploča, topola, breza), sunđer i razne vrste plastike. Prototipovi i serije. Lass Projekt, porodična firma.';
 
 /* ---------- Sadržaj ---------- */
 const facts = [
-  ['Usluga', 'CNC obrada po meri'],
-  ['Materijali', 'Drvo, plastika, aluminijum'],
-  ['Obrada', 'Krivolinijsko i 3D sečenje, oblikovanje, bušenje'],
-  ['Alati', 'Alati za vakumiranje'],
-  ['Polazna tačka', 'Crtež, skica ili uzorak'],
-  ['Količine', 'Od pojedinačnog komada do serije'],
-  ['Proizvođač', 'Lass Projekt, porodična firma'],
+  ['Usluga', 'CNC lasersko sečenje'],
+  ['Materijali', 'Drvo, sunđer, razne vrste plastike'],
+  ['Drvo', 'Šperploča, topola, breza'],
+  ['Sečenje', '2D, po vašem nacrtu'],
+  ['Količine', 'Prototip, pojedinačni komadi, serije'],
+  ['Polazna tačka', 'Nacrt, skica, dimenzije ili fotografija']
 ];
 
-/* SVG ikonice (viewBox 0 0 120 90). "bit" je glodalo koje prati putanju. */
+const services = [
+  ['Precizno lasersko sečenje', 'Izrada različitih oblika i kontura.'],
+  ['Sečenje prema nacrtima', 'Realizacija prema vašoj tehničkoj dokumentaciji.'],
+  ['Izrada elemenata po meri', 'Prilagođavamo dimenzije i oblike vašim potrebama.'],
+  ['Prototipska izrada', 'Pojedinačni komadi i probni uzorci.'],
+  ['Serijska proizvodnja', 'Veće količine identičnih elemenata.'],
+  ['Personalizovano sečenje', 'Specifični oblici i detalji prema vašoj ideji.'],
+];
+
+/* SVG ikonice (viewBox 0 0 120 90). "bit" je laserska tačka koja prati putanju. */
 const curve = 'M12 62 C30 18 50 18 60 46 S90 76 108 28';
-const pocket = 'M34 32H86Q92 32 92 38V52Q92 58 86 58H34Q28 58 28 52V38Q28 32 34 32Z';
-const holes = [[30, 28], [60, 28], [90, 28], [30, 62], [60, 62], [90, 62]];
-const layers = [
-  { cy: 70, rx: 48, ry: 14 },
-  { cy: 57, rx: 38, ry: 11 },
-  { cy: 45, rx: 28, ry: 8 },
-  { cy: 34, rx: 18, ry: 5 },
-];
-
-const ops = [
-  {
-    t: 'Krivolinijsko sečenje',
-    p: 'Sečenje po svakoj krivini iz vašeg crteža: zaobljeni uglovi, otvori nepravilnog oblika, šabloni i obrisi. Alat prati putanju bez ručnog vođenja, pa se isti oblik ponavlja na svakom komadu.',
-    svg: `<path class="dash" d="${curve}"/><circle class="bit" cx="0" cy="0" r="3.5" style="offset-path:path('${curve}')"/>`,
-  },
-  {
-    t: '3D sečenje i oblikovanje',
-    p: 'Glodanje u više nivoa daje reljefne i zaobljene površine: modele, forme i kalupe. Oblikovanje drveta i plastike u tri dimenzije osnova je za izradu alata za vakumiranje.',
-    svg: layers
-      .map((l, i) => `<ellipse class="ly" style="animation-delay:${i * -0.5}s" cx="60" cy="${l.cy}" rx="${l.rx}" ry="${l.ry}"/>`)
-      .join(''),
-  },
-  {
-    t: 'Precizno bušenje',
-    p: 'Rupe tačno na zadatom mestu i dubini: nizovi otvora, otvori za spojeve i vođice. Preciznim bušenjem svaki komad dobija isti raspored, što olakšava sklapanje.',
-    svg:
-      `<path class="ln" d="M10 12H110V78H10Z"/>` +
-      holes.map(([x, y], i) => `<circle class="hole" style="animation-delay:${i * -0.4}s" cx="${x}" cy="${y}" r="6"/>`).join(''),
-  },
-  {
-    t: 'Glodanje kontura i džepova',
-    p: 'Izrada udubljenja, žlebova i ležišta u koje proizvod tačno naleže. Koristi se za nosače, šablone i uloške, a moguće je i na aluminijumu.',
-    svg: `<path class="ln" d="M12 14H108V76H12Z"/><path class="dash" d="${pocket}"/><circle class="bit" cx="0" cy="0" r="3.5" style="offset-path:path('${pocket}')"/>`,
-  },
-];
+const rounded = 'M42 34H78Q86 34 86 42V52Q86 60 78 60H42Q34 60 34 52V42Q34 34 42 34Z';
+const circle = 'M60 24A21 21 0 1 1 60 66A21 21 0 1 1 60 24Z';
+const bit = (p) => `<circle class="bit" cx="0" cy="0" r="3.5" style="offset-path:path('${p}')"/>`;
 
 const materials = [
-  ['Drvo', 'Modeli, kalupi, šabloni, nosači, table i dekorativni elementi', 'Obrada drveta po svakoj vašoj zamisli, uključujući krivolinijsko sečenje. Vrstu ploče ili drveta biramo prema nameni.'],
-  ['Plastika', 'Kalupi, modeli, nosači, ploče sečene po meri', 'Obrada plastike na CNC mašini daje čiste ivice i tačne mere. Vrsta plastike zavisi od namene, a savetujemo vas pri izboru.'],
-  ['Aluminijum', 'Trajniji alati, nosači i delovi po crtežu', 'CNC obrada aluminijuma je pravi izbor kada je alat izložen većem opterećenju ili se koristi duže.'],
-];
-
-const vacSteps = [
-  ['Kalup', 'Na CNC mašini izglodamo kalup prema vašem proizvodu.'],
-  ['Zagrevanje', 'Plastična folija se zagreva dok ne omekša.'],
-  ['Vakumiranje', 'Vakuum navlači foliju na kalup i ona preuzima njegov oblik.'],
-];
-
-const uses = [
-  { t: 'Alati za vakumiranje i ambalažu', p: 'Kalupi za vakumiranje blistera, uložaka i posuda, kao i pomoćni alati za štancanje i pakovanje.' },
-  { t: 'Prototipovi i modeli', p: 'Model ili probni komad pre serijske proizvodnje: lako proverite oblik i mere, pa ispravke radite pre veće investicije.' },
-  { t: 'Industrija i radionice', p: 'Nosači, šabloni, vođice i delovi od plastike i aluminijuma po crtežu, pojedinačno ili u serijama.' },
-  { t: 'Reklama, enterijer i dekor', p: 'Obrada drveta za table, logotipe, stalke i dekorativne elemente nepravilnog oblika, uz krivolinijsko sečenje.' },
-];
-
-const howTo = [
-  ['Odaberite materijal', 'Drvo, plastika ili aluminijum. Ako niste sigurni, opišite nam namenu komada i mi predlažemo odgovarajući materijal.'],
-  ['Pripremite crtež ili uzorak', 'Najbrže radimo po tehničkom crtežu (DXF, DWG ili STEP), ali dovoljna je i skica sa merama ili fizički uzorak.'],
-  ['Navedite mere i debljinu', 'Dužina, širina i debljina u milimetrima, kao i dubine glodanja i prečnike rupa, ako ih ima.'],
-  ['Opišite namenu', 'Da li je komad alat za vakumiranje, nosač ili dekor, i koliko će biti opterećen. Od toga zavisi izbor materijala.'],
-  ['Javite količinu', 'Pojedinačni komad ili serija: količina utiče na izbor materijala i na cenu po komadu.'],
+  {
+    t: 'Drvo',
+    p: 'Sečemo ploče od šperploče, topole i breze. Odgovara za elemente po meri, makete i dekorativne oblike.',
+    svg:
+      `<path class="ln" d="M12 14H108V76H12Z"/>` +
+      `<path class="grain" d="M12 30C40 24 70 36 108 28"/><path class="grain" d="M12 46C42 40 72 52 108 44"/><path class="grain" d="M12 62C40 56 72 68 108 60"/>` +
+      `<path class="dash" d="${curve}"/>${bit(curve)}`,
+  },
+  {
+    t: 'Sunđer',
+    p: 'Sunđer sečen po obliku proizvoda drži proizvod na mestu u kutiji tokom transporta.',
+    svg:
+      `<path class="ln" d="M12 14H108V76H12Z"/>` +
+      [[22, 24], [44, 22], [96, 26], [24, 66], [92, 64], [70, 68], [100, 46], [20, 44]]
+        .map(([x, y]) => `<circle class="pore" cx="${x}" cy="${y}" r="3"/>`)
+        .join('') +
+      `<path class="dash" d="${rounded}"/>${bit(rounded)}`,
+  },
+  {
+    t: 'Plastika',
+    p: 'Razne vrste plastike, sečene u oblik i dimenziju koje zadate nacrtom.',
+    svg:
+      `<path class="ln" d="M12 14H108V76H12Z"/>` +
+      `<path class="gloss" d="M24 76L60 14M40 76L76 14"/>` +
+      `<path class="dash" d="${circle}"/>${bit(circle)}`,
+  },
 ];
 
 const why = [
-  ['Izrada po meri', 'Radimo po vašem crtežu, uzorku ili zamisli, bez ograničenja na standardne oblike.'],
-  ['Višedecenijsko iskustvo', 'Dugogodišnje iskustvo u izradi alata za štancanje i oblikovanju materijala.'],
-  ['Savremene mašine', 'Radionica opremljena savremenim mašinama za jednostavne i za zahtevnije radove.'],
-  ['Više materijala', 'Drvo, plastika i aluminijum obrađuju se na jednom mestu.'],
-  ['Sve na jednom mestu', 'Uz CNC obradu radimo alate za štancanje, prosecanje, kaširanje i kartonske kutije po meri.'],
-  ['Isporuka širom Srbije', 'Dostupni smo kupcima na celoj teritoriji Srbije.'],
+  ['Visoka preciznost', 'CNC tehnologija omogućava tačno sečenje prema zadatim dimenzijama.'],
+  ['Fleksibilnost', 'Prilagođavamo se različitim oblicima, zahtevima i količinama.'],
+  ['Ponovljivost', 'Identični elementi u serijskoj proizvodnji.'],
+  ['Profesionalan pristup', 'Svaki projekat posmatramo prema nameni i tehničkim zahtevima.'],
+  ['Rešenja po meri', 'Od jednostavnih elemenata do složenijih projekata.'],
+  ['Porodična firma', 'Višegodišnje iskustvo i kvalitet koji nas izdvaja na tržištu.'],
 ];
 
-const steps = [
-  ['Pošaljete zahtev', 'Crtež, skica ili uzorak, materijal i količina.'],
-  ['Predlažemo rešenje', 'Materijal, način obrade i dogovor o roku.'],
-  ['CNC obrada', 'Izrađujemo vaše komade ili alat za vakumiranje.'],
-  ['Isporuka širom Srbije', 'Rok i način isporuke dogovaramo unapred.'],
+const howTo = [
+  ['Pošaljite nacrt ili ideju', 'Tehnička dokumentacija, skica, dimenzije ili fotografija željenog elementa.'],
+  ['Navedite materijal i količinu', 'Drvo (šperploča, topola, breza), sunđer ili plastika, i da li vam treba jedan komad ili serija.'],
+  ['Dobijate ponudu', 'Razmatramo vaš zahtev i pripremamo odgovarajuću ponudu.'],
 ];
 
 const faq = [
-  { q: 'Šta radite na CNC mašinama?', a: 'Na CNC mašinama radimo obradu drveta, plastike i aluminijuma po meri: krivolinijsko i 3D sečenje, oblikovanje, glodanje kontura i džepova i precizno bušenje. Takođe izrađujemo alate za vakumiranje.' },
-  { q: 'Koje materijale obrađujete?', a: 'Obrađujemo drvo, plastiku i aluminijum. Vrstu materijala biramo prema nameni i opterećenju komada, pa nam javite čemu komad služi, a mi predlažemo odgovarajuće rešenje.' },
-  { q: 'Šta su alati za vakumiranje?', a: 'Alati za vakumiranje su kalupi na koje se vakuumom navlači zagrejana plastična folija, pa ona preuzima njihov oblik. Tako nastaju vakumirana ambalaža, blisteri, ulošci i posude. Što je kalup precizniji, to je precizniji i gotov komad.' },
-  { q: 'Od čega se prave alati za vakumiranje?', a: 'Alate za vakumiranje izrađujemo CNC obradom drveta, plastike ili aluminijuma. Drvo i plastika su pogodni za prototipove i manje serije, a aluminijum kada je alat izložen većem opterećenju. Pomoći ćemo vam da izaberete.' },
-  { q: 'Šta mi je potrebno za ponudu za CNC obradu?', a: 'Dovoljan je crtež (DXF, DWG ili STEP), skica sa merama ili uzorak, uz podatak o materijalu, debljini i količini. Ako nemate crtež, opišite nam komad i predložićemo rešenje.' },
-  { q: 'Da li radite pojedinačne komade?', a: 'Da. CNC obradu radimo po vašoj zamisli, od pojedinačnog komada i prototipa do većih količina. Količina utiče na izbor materijala i cenu po komadu.' },
-  { q: 'Šta je krivolinijsko i 3D sečenje?', a: 'Krivolinijsko sečenje je sečenje po zakrivljenim linijama i obrisima iz crteža, a 3D sečenje je glodanje u više nivoa kojim se dobijaju reljefne i zaobljene površine. Oba služe za izradu modela, formi i kalupa.' },
-  { q: 'Da li radite i kartonske kutije i alate za štancanje?', a: 'Da. Pored CNC obrade, izrađujemo kartonske kutije po meri, alate za štancanje kartonske ambalaže, pet folije, sunđera i gume, prosecanje na štancni i kaširanje kartona i papira.' },
-  { q: 'Da li isporučujete širom Srbije?', a: 'Da. Dostupni smo kupcima na celoj teritoriji Srbije. Rok i način isporuke dogovaramo unapred.' },
+  { q: 'Šta je CNC lasersko sečenje?', a: 'To je sečenje materijala laserom koji prati putanju zadatu na računaru. Tako se dobijaju tačni oblici i konture prema vašem nacrtu, a isti element može da se ponovi onoliko puta koliko je potrebno.' },
+  { q: 'Koje materijale sečete na CNC laseru?', a: 'Sečemo drvo (šperploča, topola i breza), sunđer i razne vrste plastike.' },
+  { q: 'Da li je sečenje 2D ili 3D?', a: 'Lasersko sečenje koje radimo je 2D. Materijal se seče ravno, po konturi iz vašeg nacrta.' },
+  { q: 'Da li radite pojedinačne komade ili samo serije?', a: 'Radimo i jedno i drugo. Prototipska izrada obuhvata pojedinačne komade i probne uzorke, a serijska proizvodnja veće količine identičnih elemenata.' },
+  { q: 'Šta mi je potrebno za ponudu?', a: 'Dovoljna je tehnička dokumentacija, skica, dimenzije ili fotografija željenog elementa. Navedite i materijal i količinu.' },
+  { q: 'Da li izrađujete i kartonske kutije?', a: 'Da. Pored sečenja na CNC laseru izrađujemo kartonske kutije po meri, kartonske ploče, alate za štancanje, prosecanje na štancni i kaširanje kartona i papira.' },
 ];
 
 /* ---------- Strukturirani podaci (FAQ se renderuje iz istog niza) ---------- */
@@ -125,14 +99,14 @@ const ld = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Početna', item: home },
-      { '@type': 'ListItem', position: 2, name: 'CNC obrada drveta, plastike i aluminijuma', item: canonical },
+      { '@type': 'ListItem', position: 2, name: 'Usluge sečenja na CNC laseru', item: canonical },
     ],
   },
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: 'CNC obrada drveta, plastike i aluminijuma, alati za vakumiranje',
-    serviceType: 'CNC obrada',
+    name: 'Usluge sečenja na CNC laseru',
+    serviceType: 'CNC lasersko sečenje',
     description,
     url: canonical,
     areaServed: { '@type': 'Country', name: 'Srbija' },
@@ -150,7 +124,7 @@ const ld = [
 ];
 ---
 
-<Layout title={title} metaDescription={description} ogTitle='CNC obrada drveta, plastike i aluminijuma - Lass Projekt' canonical={canonical}>
+<Layout title={title} metaDescription={description} ogTitle='Usluge sečenja na CNC laseru - Lass Projekt' canonical={canonical}>
   <script type='application/ld+json' set:html={JSON.stringify(ld)} is:inline />
 
   <!-- ================= HERO ================= -->
@@ -167,16 +141,16 @@ const ld = [
     <div class='wrap hero-grid'>
       <div class='hero-copy'>
         <h1 id='cnc-title' class='tk-title'>
-          <span class='l1'>CNC obrada drveta,</span>
-          <span class='l2'>plastike i aluminijuma</span>
+          <span class='l1'>Usluge sečenja</span>
+          <span class='l2'>na CNC laseru</span>
         </h1>
         <p class='lead'>
-          CNC obrada po vašem crtežu ili zamisli: krivolinijsko i 3D sečenje, oblikovanje, precizno bušenje i izrada
-          alata za vakumiranje. Porodična firma Lass Projekt, sa višedecenijskim iskustvom u izradi alata.
+          Preciznost bez kompromisa. U Lass Projektu sečemo drvo, sunđer i razne vrste plastike na CNC laseru, prema
+          vašim nacrtima, dimenzijama i zahtevima.
         </p>
         <div class='cta'>
           <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
-          <a class='btn btn-ghost' href='#sta-radimo'>Šta radimo</a>
+          <a class='btn btn-ghost' href='#sta-nudimo'>Šta nudimo</a>
         </div>
       </div>
 
@@ -185,7 +159,7 @@ const ld = [
           <div class='frame-in'>
             <Image
               src={hero}
-              alt='CNC obrada drveta i plastike - Lass Projekt'
+              alt='Lasersko sečenje na CNC laseru - Lass Projekt'
               widths={[480, 720, 960, 1200]}
               sizes='(max-width: 900px) 100vw, 46vw'
               format='webp'
@@ -197,9 +171,9 @@ const ld = [
           </div>
         </div>
         <ul class='chips' aria-label='Ključne osobine'>
-          <li>Drvo, plastika, aluminijum</li>
-          <li>Krivolinijsko i 3D sečenje</li>
-          <li>Izrada po vašoj meri</li>
+          <li>Drvo, sunđer, plastika</li>
+          <li>Prototipi i serije</li>
+          <li>Izrada po vašem nacrtu</li>
         </ul>
       </div>
     </div>
@@ -213,17 +187,15 @@ const ld = [
       <div class='answer reveal'>
         <div>
           <span class='eyebrow'>Ukratko</span>
-          <h2 id='sta-je'>Šta je CNC obrada?</h2>
+          <h2 id='sta-je'>Šta je CNC lasersko sečenje?</h2>
           <p class='big-p'>
-            CNC obrada je izrada komada na <strong>mašini kojom upravlja računar</strong>: alat se kreće tačno po
-            zadatoj putanji i uklanja materijal dok ne dobije oblik iz crteža. Zato CNC obrada drveta, plastike i
-            aluminijuma daje ponovljive i tačne komade, bilo da je reč o jednom prototipu ili o seriji. Lass Projekt
-            koristi CNC mašine za izradu alata za vakumiranje i za obradu drveta, plastike i aluminijuma po meri, uz
-            krivolinijsko i 3D sečenje i precizno bušenje.
+            CNC lasersko sečenje je <strong>sečenje materijala laserom koji prati putanju zadatu na računaru</strong>.
+            Tako se dobijaju tačni oblici, konture i detalji prema vašem nacrtu. U Lass Projektu sečenje na CNC
+            laseru radimo na drvetu, sunđeru i raznim vrstama plastike. Sečenje je 2D: materijal se seče ravno, po
+            konturi iz nacrta.
           </p>
           <p class='big-p'>
-            Pored toga, već decenijama izrađujemo alate za štancanje kartonske ambalaže, pa dobro poznajemo šta znači
-            kada se mera mora poklopiti do kraja.
+            Radimo pojedinačne komade i probne uzorke, ali i veće količine identičnih elemenata.
           </p>
         </div>
         <dl class='facts'>
@@ -238,24 +210,24 @@ const ld = [
     </div>
   </section>
 
-  <!-- ================= ŠTA RADIMO ================= -->
-  <section class='sec' id='sta-radimo' aria-labelledby='radimo-title'>
+  <!-- ================= ŠTA NUDIMO ================= -->
+  <section class='sec' id='sta-nudimo' aria-labelledby='nudimo-title'>
     <div class='wrap'>
       <header class='head reveal'>
-        <span class='eyebrow'>Mogućnosti</span>
-        <h2 id='radimo-title'>Šta sve radimo na CNC mašinama</h2>
+        <span class='eyebrow'>Usluge</span>
+        <h2 id='nudimo-title'>Šta nudimo: lasersko sečenje po meri</h2>
         <p>
-          Četiri osnovne operacije pokrivaju većinu zahteva. Svaka može da stoji sama ili da se kombinuje na istom
-          komadu, a rezultat je komad izrađen po meri.
+          Koristeći CNC tehnologiju, realizujemo različite oblike, konture i detalje prema dostavljenim nacrtima,
+          dimenzijama i zahtevima. Bilo da vam treba jednostavan element, složen oblik ili veći broj identičnih
+          komada, važni su nam preciznost, kvalitet i pouzdana realizacija.
         </p>
       </header>
 
-      <div class='two'>
-        {ops.map((o) => (
-          <article class='card reveal'>
-            <svg class='section-svg' viewBox='0 0 120 90' aria-hidden='true' set:html={o.svg} />
-            <h3>{o.t}</h3>
-            <p>{o.p}</p>
+      <div class='why six'>
+        {services.map(([t, d]) => (
+          <article class='reveal'>
+            <h3>{t}</h3>
+            <p>{d}</p>
           </article>
         ))}
       </div>
@@ -267,121 +239,52 @@ const ld = [
     <div class='wrap'>
       <header class='head reveal'>
         <span class='eyebrow'>Materijali</span>
-        <h2 id='mat-title'>CNC obrada drveta, plastike i aluminijuma</h2>
-        <p>
-          Materijal biramo prema nameni komada, a ne obrnuto. Evo kako se tri osnovna materijala koja obrađujemo
-          razlikuju u primeni.
-        </p>
+        <h2 id='mat-title'>Šta sečemo na CNC laseru</h2>
+        <p>Drvo, sunđer i razne vrste plastike. Sečenje na CNC laseru uvek je prema vašem nacrtu.</p>
       </header>
 
-      <div class='table-wrap reveal'>
-        <table>
-          <caption>Materijali za CNC obradu: poređenje</caption>
-          <thead>
-            <tr><th scope='col'>Materijal</th><th scope='col'>Šta izrađujemo</th><th scope='col'>Napomena</th></tr>
-          </thead>
-          <tbody>
-            {materials.map(([a, b, c]) => (
-              <tr><th scope='row'>{a}</th><td>{b}</td><td>{c}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <div class='after reveal'>
-        <p>
-          Obrada plastike na CNC mašini traži drugačiji pristup od obrade drveta: brzina i alat podešavaju se prema
-          vrsti materijala, kako bi ivice ostale čiste, a mere tačne. Isto važi i za CNC obradu aluminijuma, gde je
-          važna stabilnost komada tokom glodanja. Zato nam je uvek najvažnije da znamo čemu komad služi.
-        </p>
-        <p>
-          Izrada po meri kod nas nije samo obrada po gotovom crtežu. Ako imate samo ideju ili uzorak, pomažemo da se
-          od njih dobije komad koji se može izraditi, bilo da je reč o nosaču, šablonu ili o alatima za vakumiranje
-          vaše ambalaže.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ALATI ZA VAKUMIRANJE ================= -->
-  <section class='sec' id='vakumiranje' aria-labelledby='vak-title'>
-    <div class='wrap'>
-      <div class='vac'>
-        <div class='vac-copy reveal'>
-          <span class='eyebrow'>Alati za vakumiranje</span>
-          <h2 id='vak-title'>Alati za vakumiranje po vašem proizvodu</h2>
-          <p>
-            Vakumiranje je postupak u kojem se zagrejana plastična folija vakuumom navlači na kalup i dobija njegov
-            oblik. Tako nastaju vakumirana ambalaža, blisteri, ulošci i posude. Kvalitet gotovog komada zavisi od
-            kalupa: svaki detalj na alatu prenosi se na foliju, pa su tačne mere i glatke površine presudne.
-          </p>
-          <p>
-            Zato alate za vakumiranje izrađujemo CNC obradom, glodanjem drveta, plastike ili aluminijuma, prema vašem
-            crtežu, uzorku ili samom proizvodu. Materijal alata biramo prema tiražu: drvo i plastika za prototipove i
-            manje serije, a aluminijum kada je alat izložen većem opterećenju.
-          </p>
-          <p>
-            Kao proizvođač alata za štancanje vakumirane ambalaže, pet folije, sunđera i gume, poznajemo ceo put
-            ambalaže: od oblika proizvoda i kalupa za vakumiranje do noža kojim se gotov komad štanca. Sve rešavate na
-            jednom mestu, što štedi vreme.
-          </p>
-        </div>
-
-        <aside class='card vac-card reveal'>
-          <svg class='vac-svg' viewBox='0 0 240 90' aria-hidden='true'>
-            <path class='ln' d='M10 78H230' />
-            <path class='ln' d='M70 78V58Q70 48 80 48H160Q170 48 170 58V78' />
-            <path class='dash' d='M10 28H58C70 28 72 46 82 46H158C168 46 170 28 182 28H230' />
-            <path class='tick' d='M30 42v12m-5-5 5 5 5-5M210 42v12m-5-5 5 5 5-5' />
-          </svg>
-          <h3>Kako nastaje vakumirana ambalaža</h3>
-          <ol class='mini'>
-            {vacSteps.map(([t, d]) => (
-              <li>
-                <strong>{t}</strong>
-                <span>{d}</span>
-              </li>
-            ))}
-          </ol>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <div class='flute' aria-hidden='true'></div>
-
-  <!-- ================= PRIMENA ================= -->
-  <section class='sec' aria-labelledby='primena-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Primena</span>
-        <h2 id='primena-title'>Gde se koristi CNC obrada po meri</h2>
-        <p>
-          Od kalupa za ambalažu do dekora za enterijer: izrada po meri znači da komad prilagođavamo vama, a ne
-          obrnuto.
-        </p>
-      </header>
-
-      <div class='uses'>
-        {uses.map((u, i) => (
-          <article class='use reveal'>
-            <span class='use-n' aria-hidden='true'>0{i + 1}</span>
-            <h3>{u.t}</h3>
-            <p>{u.p}</p>
+      <div class='two three'>
+        {materials.map((m) => (
+          <article class='card reveal'>
+            <svg class='section-svg' viewBox='0 0 120 90' aria-hidden='true' set:html={m.svg} />
+            <h3>{m.t}</h3>
+            <p>{m.p}</p>
           </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- ================= SAVET (HOW-TO) ================= -->
+  <div class='flute' aria-hidden='true'></div>
+
+  <!-- ================= ZAŠTO MI ================= -->
+  <section class='sec' aria-labelledby='zasto-title'>
+    <div class='wrap'>
+      <header class='head reveal'>
+        <span class='eyebrow'>Zašto Lass Projekt</span>
+        <h2 id='zasto-title'>Zašto odabrati Lass Projekt?</h2>
+        <p>Vaša ideja, naša preciznost. Svaki projekat posmatramo u skladu sa njegovom namenom.</p>
+      </header>
+
+      <div class='why six'>
+        {why.map(([t, d]) => (
+          <article class='reveal'>
+            <h3>{t}</h3>
+            <p>{d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KAKO DO PONUDE ================= -->
   <section class='sec' aria-labelledby='savet-title'>
     <div class='wrap'>
       <header class='head reveal'>
-        <span class='eyebrow'>Stručni savet</span>
-        <h2 id='savet-title'>Kako pripremiti zahtev za CNC obradu u 5 koraka</h2>
+        <span class='eyebrow'>Kako do ponude</span>
+        <h2 id='savet-title'>Imate nacrt, skicu ili ideju?</h2>
         <p>
-          Savet proizvodnog tima Lass Projekt, koji svakodnevno radi alate i obradu materijala po meri. Ažurirano:
+          Pošaljite nam ono što imate, a mi ćemo razmotriti zahtev. Ažurirano:
           <time datetime={updated.iso}>{updated.label}</time>
         </p>
       </header>
@@ -396,45 +299,12 @@ const ld = [
     </div>
   </section>
 
-  <!-- ================= ZAŠTO MI ================= -->
-  <section class='sec' aria-labelledby='zasto-title'>
-    <div class='wrap'>
-      <header class='head reveal'>
-        <span class='eyebrow'>Zašto Lass Projekt</span>
-        <h2 id='zasto-title'>Zašto odabrati Lass Projekt?</h2>
-        <p>
-          Dobra CNC obrada počinje dobrim crtežom i završava se tačnim komadom. Između je iskustvo, a njega nam
-          ne nedostaje.
-        </p>
-      </header>
-
-      <div class='why six'>
-        {why.map(([t, d]) => (
-          <article class='reveal'>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </article>
-        ))}
-      </div>
-
-      <ol class='steps'>
-        {steps.map(([t, d], i) => (
-          <li class='reveal'>
-            <span class='step-n' aria-hidden='true'>{i + 1}</span>
-            <h3>{t}</h3>
-            <p>{d}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
   <!-- ================= FAQ ================= -->
   <section class='sec' aria-labelledby='faq-title'>
     <div class='wrap narrow'>
       <header class='head reveal'>
         <span class='eyebrow'>Česta pitanja</span>
-        <h2 id='faq-title'>Pitanja o CNC obradi i alatima za vakumiranje</h2>
+        <h2 id='faq-title'>Pitanja o sečenju na CNC laseru</h2>
       </header>
       <div class='faq'>
         {faq.map((f) => (
@@ -451,10 +321,11 @@ const ld = [
   <section class='sec last' aria-labelledby='cta-title'>
     <div class='wrap'>
       <div class='final reveal'>
-        <h2 id='cta-title'>Treba vam CNC obrada po meri?</h2>
+        <h2 id='cta-title'>Vaša ideja. Naša preciznost.</h2>
         <p>
-          Pošaljite crtež, skicu ili uzorak, uz materijal i količinu. Javićemo vam se sa predlogom obrade drveta,
-          plastike ili aluminijuma, odnosno alata za vakumiranje.
+          Pošaljite tehničku dokumentaciju, dimenzije ili fotografiju željenog elementa. Razmotrićemo vaš zahtev i
+          pripremiti odgovarajuću ponudu za lasersko sečenje. Lass Projekt pruža usluge sečenja na CNC laseru za
+          različite potrebe industrije, proizvodnje i pojedinačnih projekata.
         </p>
         <a class='btn btn-primary' href='/#ponuda'>Zatražite ponudu</a>
       </div>
@@ -463,11 +334,6 @@ const ld = [
 </Layout>
 
 <style is:global>
-  @property --tfold {
-    syntax: '<length>';
-    inherits: true;
-    initial-value: 14px;
-  }
   @keyframes cnc-travel {
     from {
       offset-distance: 0%;
@@ -1254,16 +1120,14 @@ const ld = [
   }
 
   /* SVG ikonice (ubacuju se preko set:html, pa su selektori global) */
-  .section-svg :global(.ln),
-  .vac-svg .ln {
+  .section-svg :global(.ln) {
     fill: none;
     stroke: var(--gold);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .section-svg :global(.dash),
-  .vac-svg .dash {
+  .section-svg :global(.dash) {
     fill: none;
     stroke: var(--amber);
     stroke-width: 2;
@@ -1271,13 +1135,6 @@ const ld = [
     stroke-linejoin: round;
     stroke-dasharray: 5 6;
     animation: cnc-dash 1.4s linear infinite;
-  }
-  .vac-svg .tick {
-    fill: none;
-    stroke: var(--ember);
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
   .section-svg :global(.bit) {
     fill: var(--ember);
@@ -1299,64 +1156,8 @@ const ld = [
     animation: cnc-pulse 2.4s ease-in-out infinite;
   }
 
-  .after {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-500);
-    margin-top: var(--space-500);
-  }
-  @media (max-width: 900px) {
-    .after {
-      grid-template-columns: 1fr;
-    }
-  }
 
   /* Alati za vakumiranje */
-  .vac {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: var(--space-600);
-    align-items: start;
-  }
-  .vac-copy {
-    display: grid;
-    gap: var(--space-300);
-  }
-  .vac-copy .eyebrow {
-    margin: 0;
-  }
-  .vac-svg {
-    width: 100%;
-    height: auto;
-    overflow: hidden;
-  }
-  .mini {
-    display: grid;
-    gap: var(--space-300);
-    margin: var(--space-200) 0 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: m;
-  }
-  .mini li {
-    position: relative;
-    display: grid;
-    gap: 0.15rem;
-    padding: 0 0 0 2.4rem;
-    counter-increment: m;
-    font-size: var(--fs-200);
-  }
-  .mini li::before {
-    content: counter(m);
-    position: absolute;
-    left: 0;
-    top: 0;
-    font: 400 var(--fs-400) / 1 var(--ff-heading);
-    background: var(--gradient-brand);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
 
   @media (max-width: 1024px) {
     .why.six {
@@ -1365,6 +1166,35 @@ const ld = [
   }
   @media (max-width: 700px) {
     .why.six {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .section-svg :global(.grain) {
+    fill: none;
+    stroke: var(--gold);
+    stroke-opacity: 0.35;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+  .section-svg :global(.pore) {
+    fill: none;
+    stroke: var(--gold);
+    stroke-opacity: 0.45;
+    stroke-width: 1.5;
+  }
+  .section-svg :global(.gloss) {
+    fill: none;
+    stroke: var(--gold);
+    stroke-opacity: 0.3;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .two.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 900px) {
+    .two.three {
       grid-template-columns: 1fr;
     }
   }
